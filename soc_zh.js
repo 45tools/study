@@ -864,6 +864,9 @@ const units=[
  {id:"pair",s:"soc",g:"pair",pair:true,n:{ja:"组み合わせカード",en:"Match pairs",["zh-Hant"]:"配对卡"},gr:"1",k:"math",ref:X("中1社会の全単元から|From all Grade 7 social studies units|国一社会全部单元"),
   parts:PAIRS.map((_,i)=>i+1),pn:Object.fromEntries(PAIRS.map((s,i)=>[i+1,X(s[0])])),sk:Object.fromEntries(PAIRS.map((s,i)=>[i+1,TB(s[1],...s[2])])),
   pairs:Object.fromEntries(PAIRS.map((s,i)=>[i+1,s[1].map(r=>[X(r[0]),X(r[1]),r[2]?X(r[2]):""])]))},
+ {id:"karuta",s:"soc",g:"karuta",kar:true,n:{ja:"カルタ",en:"Karuta",["zh-Hant"]:"歌留多"},gr:"1",k:"math",ref:X("中1社会の全単元から|From all Grade 7 social studies units|国一社会全部单元"),
+  parts:PAIRS.map((_,i)=>i+1),pn:Object.fromEntries(PAIRS.map((s,i)=>[i+1,X(s[0])])),sk:Object.fromEntries(PAIRS.map((s,i)=>[i+1,[]])),
+  pairs:Object.fromEntries(PAIRS.map((s,i)=>[i+1,s[1].map(r=>[X(r[0]),X(r[1]),r[2]?X(r[2]):""])]))},
 ];
 // 问题を作る（MATH.make と同じ。変な选択肢が出ないよう作り直しつき）
 function make(fn){ for(let i=0;i<20;i++){ try{ const g=fn(); if(g&&(g.opts||g.wrongs.length>=3)&&!g.wrongs.some(w=>w.v===g.ans)) return g; }catch(e){} } return fn(); }
