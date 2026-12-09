@@ -216,6 +216,8 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 .mc.pc.up{background:var(--accent);color:#fff}.mc.pc.got{opacity:.3;box-shadow:inset 0 0 0 2px var(--ok)}
 .kread{margin:0 0 12px;padding:14px 16px;border-radius:16px;background:var(--accent);color:#fff;font-size:20px;font-weight:800;line-height:1.35;text-align:center;box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 60%,#000)}.kread small{display:block;font-size:12px;opacity:.85;margin-bottom:4px}
 .mc.kc{font-size:15px;min-height:62px;line-height:1.25;font-family:"M PLUS Rounded 1c",sans-serif}.mc.kc.got{visibility:hidden}.mc.kc.ans{box-shadow:inset 0 0 0 3px var(--ok)}
+#uBody.kar .mode,#uBody.kar .ubtns,#uBody.kar .tlrow,#uBody.kar .urec span:last-child{display:none}
+body[data-g="en"]{--accent:var(--c-math)}
 .mmsg{text-align:center;font-size:14px;font-weight:700;min-height:24px;margin-top:8px;color:var(--muted)}
 
 /* シート */
@@ -295,7 +297,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
   <label class="mi"><span data-i="langLbl"></span>
     <select id="lang" aria-label="Language"><option value="ja">日本語</option><option value="en">English</option><option value="zh-Hant">繁體中文</option><option value="zh">简体中文</option></select></label>
   <button class="mi" id="srcBtn" style="font-size:13px"><span data-i="srcTitle"></span></button>
-  <div class="mi" style="min-height:30px;font-size:12px;color:var(--muted)">45tools · ver 2026.12.10-1</div>
+  <div class="mi" style="min-height:30px;font-size:12px;color:var(--muted)">45tools · ver 2026.12.10-2</div>
   <a class="mi accent" id="supportLink" target="_blank" rel="noopener"><i class="ic" data-ic="heart"></i><span data-i="support"></span></a>
 </div>
 
@@ -382,15 +384,15 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 <div class="toast" id="toast"></div>
 <audio id="au" preload="auto" playsinline></audio>
 
-<script src="data.js?v=2026.12.10-1"></script>
-<script src="math_i18n.js?v=2026.12.10-1"></script>
-<script src="math.js?v=2026.12.10-1"></script>
-<script>/* 理科：簡体字は sci_zh.js（build.py が変換） */(()=>{ let l=null; try{ l=JSON.parse(localStorage.getItem("s_lang")); }catch(e){} const n=(navigator.language||"").toLowerCase(); const zh=l?l==="zh":n.startsWith("zh")&&!/(tw|hk|mo|hant)/.test(n); document.write('<script src="'+(zh?"sci_zh.js":"sci.js")+'?v=2026.12.10-1"><\/script>'); })();</script>
-<script>/* 社会：簡体字は soc_zh.js（build.py が変換） */(()=>{ let l=null; try{ l=JSON.parse(localStorage.getItem("s_lang")); }catch(e){} const n=(navigator.language||"").toLowerCase(); const zh=l?l==="zh":n.startsWith("zh")&&!/(tw|hk|mo|hant)/.test(n); document.write('<script src="'+(zh?"soc_zh.js":"soc.js")+'?v=2026.12.10-1"><\/script>'); })();</script>
-<script src="jpn.js?v=2026.12.10-1"></script><!-- 国語は簡体字に変換しない（日本語の漢字まで変わるため）。簡体字の人にも繁体字の説明が出る -->
+<script src="data.js?v=2026.12.10-2"></script>
+<script src="math_i18n.js?v=2026.12.10-2"></script>
+<script src="math.js?v=2026.12.10-2"></script>
+<script>/* 理科：簡体字は sci_zh.js（build.py が変換） */(()=>{ let l=null; try{ l=JSON.parse(localStorage.getItem("s_lang")); }catch(e){} const n=(navigator.language||"").toLowerCase(); const zh=l?l==="zh":n.startsWith("zh")&&!/(tw|hk|mo|hant)/.test(n); document.write('<script src="'+(zh?"sci_zh.js":"sci.js")+'?v=2026.12.10-2"><\/script>'); })();</script>
+<script>/* 社会：簡体字は soc_zh.js（build.py が変換） */(()=>{ let l=null; try{ l=JSON.parse(localStorage.getItem("s_lang")); }catch(e){} const n=(navigator.language||"").toLowerCase(); const zh=l?l==="zh":n.startsWith("zh")&&!/(tw|hk|mo|hant)/.test(n); document.write('<script src="'+(zh?"soc_zh.js":"soc.js")+'?v=2026.12.10-2"><\/script>'); })();</script>
+<script src="jpn.js?v=2026.12.10-2"></script><!-- 国語は簡体字に変換しない（日本語の漢字まで変わるため）。簡体字の人にも繁体字の説明が出る -->
 <script>
 /* ===== 設定 ===== */
-const APP_VER="2026.12.10-1";
+const APP_VER="2026.12.10-2";
 const RELEASE="2026-11-29T07:00:00+09:00";   // この時刻まではお知らせだけ（?preview=1 で中を見られる）
 const SUPPORT_URL="https://ofuse.me/45tools";
 const CHANNEL_URL="https://www.youtube.com/@Isensei_Lab/playlists";  // 伊先生Labの再生リスト一覧
@@ -594,6 +596,29 @@ const G=D.items.gram.map(r=>({id:r[0],k:"gram",p:r[1],en:r[2],ja:r[3],b:r[4],ch:
 const ANT=(()=>{ const pairs=[]; for(const o of V.adj){ if(o.pip&&o.w<o.ant){ const x=V.adj.find(z=>z.p===o.p&&z.w===o.ant); if(x) pairs.push([o,x]); } }
   const sets=[]; for(let i=0;i<pairs.length;i+=6) sets.push(pairs.slice(i,i+6)); if(sets.length>1&&sets[sets.length-1].length<4){ const l=sets.pop(); sets[sets.length-1].push(...l); } return sets; })();
 U.ant.parts=ANT.map((_,i)=>i+1);
+
+// 英語のカルタ：不規則動詞（原形→過去形・過去分詞）・反対語・日本語の意味→英単語
+const EKAR=(()=>{ const L3=(ja,en,zh)=>lang==="ja"?ja:lang==="en"?en:zh, vja=w=>{ const o=V.verb.find(z=>z.w===w); return o?o.ja:""; };
+  // [原形, 過去形, 過去分詞]
+  const IRR=[["say","said","said"],["have","had","had"],["make","made","made"],["think","thought","thought"],["buy","bought","bought"],["bring","brought","brought"],["teach","taught","taught"],["catch","caught","caught"],["feel","felt","felt"],["keep","kept","kept"],["leave","left","left"],["meet","met","met"],["sleep","slept","slept"],["send","sent","sent"],["spend","spent","spent"],["lend","lent","lent"],["build","built","built"],["lose","lost","lost"],["find","found","found"],["hold","held","held"],["hear","heard","heard"],["sell","sold","sold"],["tell","told","told"],["pay","paid","paid"],["stand","stood","stood"],["understand","understood","understood"],["sit","sat","sat"],["lead","led","led"],["win","won","won"],["get","got","got / gotten"],
+    ["go","went","gone"],["give","gave","given"],["write","wrote","written"],["choose","chose","chosen"],["grow","grew","grown"],["do","did","done"],["draw","drew","drawn"],["drink","drank","drunk"],["wear","wore","worn"],["speak","spoke","spoken"],["drive","drove","driven"],["ring","rang","rung"],["throw","threw","thrown"],["ride","rode","ridden"],["eat","ate","eaten"],["wake","woke","woken"],["begin","began","begun"],["take","took","taken"],["sing","sang","sung"],["swim","swam","swum"],["fall","fell","fallen"],["forget","forgot","forgotten"],["know","knew","known"],["see","saw","seen"],["fly","flew","flown"],["rise","rose","risen"],["be","was / were","been"],
+    ["come","came","come"],["run","ran","run"],["cut","cut","cut"],["hurt","hurt","hurt"],["let","let","let"],["put","put","put"],["read","read","read"],["quit","quit","quit"],["spread","spread","spread"]];
+  const note=r=>`${r[0]}${vja(r[0])?"（"+vja(r[0])+"）":""} – ${r[1]} – ${r[2]}`;
+  const abb=IRR.filter(r=>r[1]===r[2]&&r[0]!==r[1]&&r[0]!=="come"&&r[0]!=="run"), abc=IRR.filter(r=>r[1]!==r[2]&&r[0]!==r[2]), same=IRR.filter(r=>r[0]===r[1]||r[0]===r[2]);
+  const ant=[]; for(const s of ANT) for(const [a,b] of s) ant.push([a.w,b.w,`${a.w}（${a.ja}） ⇔ ${b.w}（${b.ja}）`]);
+  const mean=(src,lo,hi)=>src.filter(o=>o.p>=lo&&o.p<=hi).map(o=>[o.ja,o.w,o.ex?`${o.w}：${o.ex}`:""]);
+  const SETS=[
+    [L3("不規則動詞：過去形（過去分詞も同じ形）","Irregular verbs: past (same as past participle)","不規則動詞：過去式（與過去分詞同形）"),abb.map(r=>[r[0],r[1],note(r)])],
+    [L3("不規則動詞：過去形（過去分詞は別の形）","Irregular verbs: past (different past participle)","不規則動詞：過去式（過去分詞不同形）"),abc.map(r=>[r[0],r[1],note(r)])],
+    [L3("不規則動詞：過去分詞","Irregular verbs: past participle","不規則動詞：過去分詞"),abc.map(r=>[r[0],r[2],note(r)])],
+    [L3("不規則動詞：形が変わらない・もとにもどる","Irregular verbs: same form / back to base","不規則動詞：形態不變、變回原形"),same.map(r=>[r[0],`${r[1]} – ${r[2]}`,note(r)])],
+    [L3("反対語","Opposites","反義詞"),ant],
+    [L3("意味→動詞（Part 1〜25）","Meaning → verb (Parts 1–25)","意思→動詞（Part 1〜25）"),mean(V.verb,1,25)],
+    [L3("意味→動詞（Part 26〜50）","Meaning → verb (Parts 26–50)","意思→動詞（Part 26〜50）"),mean(V.verb,26,50)],
+    [L3("意味→形容詞","Meaning → adjective","意思→形容詞"),mean(V.adj,1,999)]];
+  return {id:"ekaruta",s:"en",g:"karuta",kar:true,k:"math",gr:"1-3",n:{ja:"カルタ",en:"Karuta",["zh-Hant"]:"歌留多"},ref:L3("中学で習う不規則動詞・単語","Irregular verbs and words from junior high","國中學的不規則動詞與單字"),
+    parts:SETS.map((_,i)=>i+1),pn:Object.fromEntries(SETS.map((x,i)=>[i+1,x[0]])),sk:Object.fromEntries(SETS.map((_,i)=>[i+1,[]])),pairs:Object.fromEntries(SETS.map((x,i)=>[i+1,x[1]]))}; })();
+UNITS.push(EKAR); U[EKAR.id]=EKAR;
 // 教科：数学は公開日が決まるまでプレビューだけで表示
 const SUBJECTS=[{id:"en",n:"sEn",rel:null},{id:"math",n:"sMath",rel:"2026-12-06T07:00:00+09:00"},{id:"sci",n:"sSci",rel:"2026-12-13T07:00:00+09:00"},{id:"soc",n:"sSoc",rel:"2026-12-20T07:00:00+09:00"},{id:"jpn",n:"sJpn",rel:"2026-12-27T07:00:00+09:00"}];
 const subjOpen=x=>!x.rel||PREVIEW||(x.rel!=="preview"&&Date.now()>=Date.parse(x.rel));
@@ -636,7 +661,7 @@ function todayVideos(){ const d=dayN(nowDay()), out=[]; if(SUBJ()!=="en") return
   for(const s of SCHED){ const i=d-dayN(s.from); if(i>=0&&i<s.n){ const p=s.p0+i; const u=unitOfPart(s.vk,p); if(u) out.push({u,p,at:s.at,key:`${s.vk}_${String(p).padStart(2,"0")}`}); } } return out; }
 function examInfo(){ const e=store.get("s_exam",EXAMS[0][0]); const left=dayN(e)-dayN(nowDay()); return {e,left}; }
 function planToday(){ const {left}=examInfo(); if(left<=0) return [];
-  const tracks=SUBJ()==="en"?[UNITS.filter(u=>u.k==="gram"), UNITS.filter(u=>u.g==="voc"&&u.k!=="ant")]:[UNITS.filter(u=>u.s===SUBJ())]; const out=[];
+  const tracks=SUBJ()==="en"?[UNITS.filter(u=>u.k==="gram"), UNITS.filter(u=>u.g==="voc"&&u.k!=="ant")]:[UNITS.filter(u=>u.s===SUBJ()&&!u.kar)]; const out=[];
   const done=store.get("s_plan",{}); const td=today();
   for(const us of tracks){ const rest=[]; for(const u of us) for(const p of u.parts) if(!REC.stamped(u,p)||done[u.id+":"+p]===td) rest.push({u,p});
     const per=Math.max(1,Math.ceil(rest.length/left)); out.push(...rest.slice(0,per)); }
@@ -645,7 +670,7 @@ function renderHome(){ const sj=SUBJ(); document.body.dataset.g=sj==="en"?"quiz"
   const vis=SUBJECTS.filter(subjOpen); const seg=$("#subjSeg"); seg.hidden=vis.length<2;
   seg.innerHTML=vis.map(x=>`<button data-sj="${x.id}" class="${x.id===sj?"on":""}">${esc(t(x.n))}</button>`).join("");
   $$("#subjSeg [data-sj]").forEach(b=>b.onclick=()=>{ store.set("s_subj",b.dataset.sj); renderHome(); });
-  const GM=sj!=="en"?[["tf",sj==="sci"?"--c-sci":sj==="soc"?"--c-soc":sj==="jpn"?"--c-jpn":"--c-math","bolt","gTf"],["mc","--c-listen","check","gMc"],...(sj==="sci"?[["sort","--c-memo","cards","gSort"]]:sj==="soc"?[["pair","--c-memo","cards","gPair"],["karuta","--c-quiz","cards","gKaruta"]]:sj==="jpn"?[["kana","--c-memo","cards","gKana"]]:[])]:[["quiz","--c-quiz","bolt","gQuiz"],["listen","--c-listen","ear","gListen"],["memo","--c-memo","cards","gMemo"]];
+  const GM=sj!=="en"?[["tf",sj==="sci"?"--c-sci":sj==="soc"?"--c-soc":sj==="jpn"?"--c-jpn":"--c-math","bolt","gTf"],["mc","--c-listen","check","gMc"],...(sj==="sci"?[["sort","--c-memo","cards","gSort"]]:sj==="soc"?[["pair","--c-memo","cards","gPair"],["karuta","--c-quiz","cards","gKaruta"]]:sj==="jpn"?[["kana","--c-memo","cards","gKana"],["karuta","--c-quiz","cards","gKaruta"]]:[])]:[["quiz","--c-quiz","bolt","gQuiz"],["listen","--c-listen","ear","gListen"],["memo","--c-memo","cards","gMemo"],["karuta","--c-math","cards","gKaruta"]];
   $("#games").innerHTML=GM.map(([g,c,ic,k])=>`<button class="game" data-go="${g}"><span class="gi" style="--c:var(${c})"><i class="ic" data-ic="${ic}"></i></span><b>${esc(t(k))}</b></button>`).join("");
   paintIcons($("#games")); $$("#games [data-go]").forEach(b=>b.onclick=()=>goGame(b.dataset.go));
   const rows=[]; const vids=todayVideos();
@@ -682,7 +707,7 @@ function renderProg(){ const us=UNITS.filter(u=>u.s===SUBJ()); let all=0,st=0,tr
     <div class="legend"><span><i></i>${esc(t("lgNone"))}</span><span><i class="h1"></i>${t("lg1")}</span><span><i class="h2"></i>${t("lg2")}</span><span><i class="h3"></i>${t("lg3")}</span><span><i class="h4"></i>${t("lg4")}</span></div>`;
   paintIcons($("#prog")); $$("#prog [data-pp]").forEach(b=>b.onclick=()=>{ const [id,p]=b.dataset.pp.split(":"); playPart(U[id],+p); }); }
 function infBest(){ const sj=SUBJ(); return Math.max(0,...Object.entries(REC.inf).filter(([k])=>k===(sj==="en"?"mix":"mix-"+sj)||(U[k]&&U[k].s===sj)).map(([,v])=>v)); }
-function goGame(g){ if(g==="memo") return openUnit(U.ant); if(g==="sort") return openUnit(U.sort); if(g==="pair") return openUnit(U.pair); if(g==="karuta") return openUnit(U.karuta); if(g==="kana") return openUnit(U.kana); if(g==="tf"||g==="mc"){ store.set("s_mm",g); return openUnits(); }
+function goGame(g){ if(g==="memo") return openUnit(U.ant); if(g==="sort") return openUnit(U.sort); if(g==="pair") return openUnit(U.pair); if(g==="karuta") return openUnit(UNITS.find(u=>u.kar&&u.s===SUBJ())); if(g==="kana") return openUnit(U.kana); if(g==="tf"||g==="mc"){ store.set("s_mm",g); return openUnits(); }
   uTab="unit"; renderUnits(); show("units",t(g==="quiz"?"gQuiz":"gListen")); const first=$(g==="quiz"?'#uList [data-u="adj"]':'#uList [data-u="cmp"]'); if(first) first.scrollIntoView({block:"start"}); }
 
 /* ===== 単元で選ぶ ===== */
@@ -705,7 +730,7 @@ function renderUnits(){ const sj=SUBJ(); $("#uSeg").hidden=sj!=="en"; if(sj!=="e
   el.scrollTop=0; }
 function openUnits(filter){ uTab="unit"; renderUnits(); show("units",t("byUnit")); if(filter){ const f=$(`#uList .grp:nth-of-type(1)`); } }
 function openUnit(u){ curUnit=u; renderUnit(u); show("unit",uname(u)); }
-function renderUnit(u){ if(u.k==="math") return renderMathUnit(u); const memo=u.k==="ant"; document.body.dataset.g=memo?"memo":u.k==="gram"?"listen":"quiz"; const s=unitStat(u);
+function renderUnit(u){ if(u.k==="math") return renderMathUnit(u); $("#uBody").classList.remove("kar"); const memo=u.k==="ant"; document.body.dataset.g=memo?"memo":u.k==="gram"?"listen":"quiz"; const s=unitStat(u);
   const lead=memo?t("unitLeadM"):u.k==="gram"?t("unitLeadG"):t("unitLeadV");
   const th=p=>{ const o=G.find(x=>x.p===p); return o?o.th:""; };
   const grid=u.k==="gram"?`<div>${u.parts.map(p=>`<button class="unit" data-p="${p}"><span class="hm${REC.stamped(u,p)?" h4":""}"></span><span class="un"><span class="num">Part ${p}</span>　<span style="font-weight:700">${esc(th(p))}</span><small>${esc(G.find(x=>x.p===p&&x.ty==="名言")?.en||"")}</small></span><span class="ur">${REC.stamped(u,p)?"★":""}${REC.part[u.id+":"+p]!=null?`<br>${Math.round(REC.part[u.id+":"+p]*100)}%`:""}</span></button>`).join("")}</div>`
@@ -718,9 +743,9 @@ function renderUnit(u){ if(u.k==="math") return renderMathUnit(u); const memo=u.
   paintIcons($("#uBody"));
   $$("#uBody [data-p]").forEach(b=>b.onclick=()=>playPart(u,+b.dataset.p));
   if(!memo){ $("#uBody .ubtns").insertAdjacentHTML("afterend",tlRow()); paintIcons($("#uBody")); $("#uPrac").onclick=()=>startQuiz({u,items:shuffle(unitItems(u)).slice(0,10),title:uname(u)}); $("#uInf").onclick=()=>startInf({scope:u.id,items:unitItems(u),title:uname(u)}); } }
-function renderMathUnit(u){ document.body.dataset.g=u.s; const s=unitStat(u); const mm=MM();
+function renderMathUnit(u){ document.body.dataset.g=u.s; $("#uBody").classList.toggle("kar",!!u.kar); const s=unitStat(u); const mm=MM();
   const rows=u.parts.map(p=>`<button class="unit" data-p="${p}"><span class="hm${REC.stamped(u,p)?" h4":""}"></span><span class="un"><span class="num">Part ${p}</span>　<span style="font-weight:700">${esc(u.pn[p])}</span></span><span class="ur">${REC.stamped(u,p)?"★":""}${REC.part[u.id+":"+p]!=null?`<br>${Math.round(REC.part[u.id+":"+p]*100)}%`:""}</span></button>`).join("");
-  $("#uBody").innerHTML=`<div class="uhead"><p>${esc(t("grade",{g:u.gr}))}・${esc(u.ref)}</p><p>${esc(t(u.s==="sci"?(u.id==="sort"?"unitLeadSort":"unitLeadSci"):u.s==="soc"?(u.kar?"unitLeadKaruta":u.pair?"unitLeadPair":"unitLeadSoc"):u.s==="jpn"?(u.pair?"unitLeadKana":"unitLeadJpn"):"unitLeadMath"))}</p></div>
+  $("#uBody").innerHTML=`<div class="uhead"><p>${esc(t("grade",{g:u.gr}))}・${esc(u.ref)}</p><p>${esc(t(u.kar?"unitLeadKaruta":u.s==="sci"?(u.id==="sort"?"unitLeadSort":"unitLeadSci"):u.s==="soc"?(u.kar?"unitLeadKaruta":u.pair?"unitLeadPair":"unitLeadSoc"):u.s==="jpn"?(u.pair?"unitLeadKana":"unitLeadJpn"):"unitLeadMath"))}</p></div>
     <div class="urec"><span>${esc(t("acc"))} <b class="num">${s.acc&&s.acc.n>=3?s.acc.p+"%":"—"}</b></span><span>★ <b class="num">${s.st}/${s.of}</b></span><span>∞ ${esc(t("best"))} <b class="num">${REC.inf[u.id]||"—"}</b></span></div>
     <div class="mode" id="mMode"><button data-m="mc" class="${mm==="mc"?"on":""}">${esc(t("modeMc"))}</button><button data-m="tf" class="${mm==="tf"?"on":""}">${esc(t("modeTf"))}</button></div>
     <div class="ubtns"><button class="btn primary" id="uPrac"><i class="ic" data-ic="play"></i>${esc(t("practice"))}</button><button class="btn" id="uInf" style="color:var(--c-inf)"><i class="ic" data-ic="inf"></i>${esc(t("inf"))}</button></div>
