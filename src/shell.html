@@ -214,6 +214,8 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 .mc.pc{font-size:15px;min-height:66px;line-height:1.25;font-family:"M PLUS Rounded 1c",sans-serif}
 .mc.pc.pb{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--accent) 55%,transparent),0 3px 0 color-mix(in srgb,var(--accent) 35%,transparent)}
 .mc.pc.up{background:var(--accent);color:#fff}.mc.pc.got{opacity:.3;box-shadow:inset 0 0 0 2px var(--ok)}
+.kread{margin:0 0 12px;padding:14px 16px;border-radius:16px;background:var(--accent);color:#fff;font-size:20px;font-weight:800;line-height:1.35;text-align:center;box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 60%,#000)}.kread small{display:block;font-size:12px;opacity:.85;margin-bottom:4px}
+.mc.kc{font-size:15px;min-height:62px;line-height:1.25;font-family:"M PLUS Rounded 1c",sans-serif}.mc.kc.got{visibility:hidden}.mc.kc.ans{box-shadow:inset 0 0 0 3px var(--ok)}
 .mmsg{text-align:center;font-size:14px;font-weight:700;min-height:24px;margin-top:8px;color:var(--muted)}
 
 /* シート */
@@ -345,7 +347,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
   <!-- 反対語めくり -->
   <section data-pane="memo">
     <div class="qhead"><button class="btn icon" id="mQuit" aria-label="quit"><i class="ic" data-ic="x"></i></button><b class="num prog" id="mProg"></b><span class="sp"></span><b class="num" id="mTime" style="font-size:18px;color:var(--muted)"></b></div>
-    <div class="qbody"><div class="mgrid" id="mGrid"></div><div class="mmsg" id="mMsg"></div></div>
+    <div class="qbody"><div class="kread" id="mRead" hidden></div><div class="mgrid" id="mGrid"></div><div class="mmsg" id="mMsg"></div></div>
     <div class="dock" id="mDock"></div>
   </section>
 
@@ -388,7 +390,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 <script src="jpn.js?v={{VER}}"></script><!-- 国語は簡体字に変換しない（日本語の漢字まで変わるため）。簡体字の人にも繁体字の説明が出る -->
 <script>
 /* ===== 設定 ===== */
-const APP_VER="2026.11.27-5";
+const APP_VER="2026.12.10-1";
 const RELEASE="2026-11-29T07:00:00+09:00";   // この時刻まではお知らせだけ（?preview=1 で中を見られる）
 const SUPPORT_URL="https://ofuse.me/45tools";
 const CHANNEL_URL="https://www.youtube.com/@Isensei_Lab/playlists";  // 伊先生Labの再生リスト一覧
@@ -436,7 +438,7 @@ function paintIcons(r=document){ r.querySelectorAll("[data-ic]").forEach(el=>{ e
 const I18N={
  ja:{todayTitle:"今日の1分",moreTitle:"まとめて勉強する",moreNext:"続きから",moreWeak:"苦手をもう一度",streak:"連続",days:"日",progTitle:"すすみ具合",progSum:"★{a}/{b}　遊んだ{c}",infBest:"∞ 最高",gQuiz:"2秒クイズ",gListen:"聞いて埋める",gMemo:"反対語めくり",
   byUnit:"単元で選ぶ",mix:"入試ミックス",free:"登録不要・広告なし・記録はこの端末の中だけ",byUnitTab:"単元で",byPartTab:"動画のPart番号で",
-  sEn:"英語",sMath:"数学",sSci:"理科",gLife:"生命（生物）",gPart:"粒子（物質）",gEne:"エネルギー（光・音・力）",gEarth:"地球（大地）",gSort:"なかま分け",sJpn:"国語",gKotoba:"漢字・語句",gBunpo:"文法",gKoten:"古典",gKana:"かなづかい変換",unitLeadJpn:"まちがえると、選んだ答えがなぜちがうかが出ます。教科書の文章は使わず、問題はアプリのオリジナルです。",unitLeadKana:"歴史的仮名遣いと現代仮名遣いのカードが表向きに並びます。組になる2枚を続けてタップしよう（Partを選んでスタート）。",sSoc:"社会",gGeo:"地理",gHist:"歴史",gPair:"組み合わせカード",unitLeadSoc:"まちがえると、選んだ答えがなぜちがうかが出ます。時差などの計算問題は数字が毎回かわります。",unitLeadPair:"カードはすべて表向き。組になる2枚を続けてタップしよう（Partを選んでスタート）。まちがえると正しい組が出ます。",pairTap:"組になる2枚をタップしよう",pairNo:"ちがいます。「{a}」と組になるのは「{b}」",pairMiss:"まちがえた回数",pairN:"組の数",unitLeadSci:"図を見て答える問題が多めです。まちがえると、選んだ答えがなぜちがうかが出ます。計算問題の数字は毎回かわります。",unitLeadSort:"出てくることばを、2つのなかまのどちらかにすばやく分けよう（1問6秒）。",qk_sort:"どっちのなかま？",gA1:"数と式（1年）",gB1:"図形（1年）",gC1:"関数（1年）",gD1:"データの活用（1年）",gA2:"数と式（2年）",gB2:"図形（2年）",gC2:"関数（2年）",gD2:"データの活用（2年）",gA3:"数と式（3年）",gB3:"図形（3年）",gC3:"関数（3年）",gD3:"データの活用（3年）",gTf:"3秒○×",gMc:"4択",modeMc:"4択で解く",modeTf:"3秒で○×",unitLeadMath:"暗算で解ける数にしてあります（紙はいりません）。まちがえると、どこでまちがえたかが出ます。問題の数字は毎回かわります。",qkM:"答えを選ぼう",qk_calc:"計算しよう",qk_expr:"計算しよう",qk_note:"文字式で表すと？",qk_sub:"式の値は？",qk_eq:"方程式を解こう（x の値は？）",qk_word:"あてはまるものは？",qk_sys:"連立方程式を解こう",qk_trans:"式を変形しよう",qk_fig:"図や表を見て答えよう",qkTf:"正しい？",tfTrue:"正しいです。",ansIs2:"答え：",how2:"解き方：",
+  sEn:"英語",sMath:"数学",sSci:"理科",gLife:"生命（生物）",gPart:"粒子（物質）",gEne:"エネルギー（光・音・力）",gEarth:"地球（大地）",gSort:"なかま分け",sJpn:"国語",gKotoba:"漢字・語句",gBunpo:"文法",gKoten:"古典",gKana:"かなづかい変換",unitLeadJpn:"まちがえると、選んだ答えがなぜちがうかが出ます。教科書の文章は使わず、問題はアプリのオリジナルです。",unitLeadKana:"歴史的仮名遣いと現代仮名遣いのカードが表向きに並びます。組になる2枚を続けてタップしよう（Partを選んでスタート）。",sSoc:"社会",gGeo:"地理",gHist:"歴史",gPair:"組み合わせカード",gKaruta:"カルタ",unitLeadKaruta:"上の読み札を見て、下に並んだ取り札から組になる1枚をすばやく取ろう。まちがえるとお手つき（Partを選んでスタート）。",karRead:"読み札",karTap:"読み札に合う取り札をタップ",karNo:"お手つき！「{a}」の札は「{b}」",karMiss:"お手つき",karN:"札の数",unitLeadSoc:"まちがえると、選んだ答えがなぜちがうかが出ます。時差などの計算問題は数字が毎回かわります。",unitLeadPair:"カードはすべて表向き。組になる2枚を続けてタップしよう（Partを選んでスタート）。まちがえると正しい組が出ます。",pairTap:"組になる2枚をタップしよう",pairNo:"ちがいます。「{a}」と組になるのは「{b}」",pairMiss:"まちがえた回数",pairN:"組の数",unitLeadSci:"図を見て答える問題が多めです。まちがえると、選んだ答えがなぜちがうかが出ます。計算問題の数字は毎回かわります。",unitLeadSort:"出てくることばを、2つのなかまのどちらかにすばやく分けよう（1問6秒）。",qk_sort:"どっちのなかま？",gA1:"数と式（1年）",gB1:"図形（1年）",gC1:"関数（1年）",gD1:"データの活用（1年）",gA2:"数と式（2年）",gB2:"図形（2年）",gC2:"関数（2年）",gD2:"データの活用（2年）",gA3:"数と式（3年）",gB3:"図形（3年）",gC3:"関数（3年）",gD3:"データの活用（3年）",gTf:"3秒○×",gMc:"4択",modeMc:"4択で解く",modeTf:"3秒で○×",unitLeadMath:"暗算で解ける数にしてあります（紙はいりません）。まちがえると、どこでまちがえたかが出ます。問題の数字は毎回かわります。",qkM:"答えを選ぼう",qk_calc:"計算しよう",qk_expr:"計算しよう",qk_note:"文字式で表すと？",qk_sub:"式の値は？",qk_eq:"方程式を解こう（x の値は？）",qk_word:"あてはまるものは？",qk_sys:"連立方程式を解こう",qk_trans:"式を変形しよう",qk_fig:"図や表を見て答えよう",qkTf:"正しい？",tfTrue:"正しいです。",ansIs2:"答え：",how2:"解き方：",
   gVoc:"語い",gGram:"文法",gTalk:"会話",grade:"学年の目安 {g}年",grade13:"学年の目安 1〜3年",parts:"Part {a}〜{b}",stamps:"スタンプ {a}/{b}",acc:"正答率",best:"最高",
   lgNone:"まだ",lg1:"〜49%",lg2:"50〜69%",lg3:"70〜84%",lg4:"85%〜",lgTitle:"色＝正答率（苦手マップ）",
   sAdj:"形容詞クイズ",sVerb:"動詞クイズ",sNoun:"名詞クイズ（総復習）",sGram:"聞いて埋める英文法",sKaiwa:"聞いて埋める会話表現",
@@ -464,7 +466,7 @@ const I18N={
  },
  en:{todayTitle:"Today's minute",moreTitle:"Study more",moreNext:"Next up",moreWeak:"Retry a weak Part",streak:"Streak",days:"d",progTitle:"Progress",progSum:"★{a}/{b} · played {c}",infBest:"∞ Best",gQuiz:"2-sec Quiz",gListen:"Listen & Fill",gMemo:"Opposites",
   byUnit:"Choose a unit",mix:"Exam mix",free:"No sign-up · no ads · records stay on this device",byUnitTab:"By unit",byPartTab:"By video Part",
-  sEn:"English",sMath:"Math",sSci:"Science",gLife:"Life (biology)",gPart:"Particles (matter)",gEne:"Energy (light, sound, force)",gEarth:"Earth (geology)",gSort:"Sort it!",sJpn:"Japanese",gKotoba:"Kanji & words",gBunpo:"Grammar",gKoten:"Classics",gKana:"Kana spelling",unitLeadJpn:"Wrong answers explain why. Japanese words stay in Japanese; instructions and explanations are in English.",unitLeadKana:"Cards show old (historical) and modern kana spellings, all face up. Tap two that go together (pick a Part to start).",sSoc:"Social studies",gGeo:"Geography",gHist:"History",gPair:"Match pairs",unitLeadSoc:"Wrong answers explain why. Numbers in time-zone problems change every time.",unitLeadPair:"All cards are face up. Tap two cards that go together (pick a Part to start). A miss shows the right pair.",pairTap:"Tap two cards that go together",pairNo:"Not a pair. “{a}” goes with “{b}”",pairMiss:"Misses",pairN:"Pairs",unitLeadSci:"Many questions use figures. Wrong answers explain why. Numbers in calculations change every time.",unitLeadSort:"Sort each word into one of the two groups, fast (6 seconds each).",qk_sort:"Which group?",gA1:"Numbers & algebra (G1)",gB1:"Geometry (G1)",gC1:"Functions (G1)",gD1:"Data (G1)",gA2:"Numbers & algebra (G2)",gB2:"Geometry (G2)",gC2:"Functions (G2)",gD2:"Data (G2)",gA3:"Numbers & algebra (G3)",gB3:"Geometry (G3)",gC3:"Functions (G3)",gD3:"Data (G3)",gTf:"3-sec ○×",gMc:"Choose",modeMc:"Choose the answer",modeTf:"True or false in 3 s",unitLeadMath:"Numbers are small enough to solve in your head (no paper). Wrong answers show where the mistake is. Numbers change every time.",qkM:"Choose the answer",qk_calc:"Calculate",qk_expr:"Simplify",qk_note:"Write it as an expression",qk_sub:"Find the value",qk_eq:"Solve for x",qk_word:"Choose the answer",qk_sys:"Solve the system",qk_trans:"Rearrange the formula",qk_fig:"Look at the figure",qkTf:"True?",tfTrue:"This is correct.",ansIs2:"Answer: ",how2:"How: ",
+  sEn:"English",sMath:"Math",sSci:"Science",gLife:"Life (biology)",gPart:"Particles (matter)",gEne:"Energy (light, sound, force)",gEarth:"Earth (geology)",gSort:"Sort it!",sJpn:"Japanese",gKotoba:"Kanji & words",gBunpo:"Grammar",gKoten:"Classics",gKana:"Kana spelling",unitLeadJpn:"Wrong answers explain why. Japanese words stay in Japanese; instructions and explanations are in English.",unitLeadKana:"Cards show old (historical) and modern kana spellings, all face up. Tap two that go together (pick a Part to start).",sSoc:"Social studies",gGeo:"Geography",gHist:"History",gPair:"Match pairs",gKaruta:"Karuta",unitLeadKaruta:"Read the calling card at the top, then grab the matching card below as fast as you can. A wrong tap is a fault (pick a Part to start).",karRead:"Calling card",karTap:"Tap the card that matches",karNo:"Fault! “{a}” goes with “{b}”",karMiss:"Faults",karN:"Cards",unitLeadSoc:"Wrong answers explain why. Numbers in time-zone problems change every time.",unitLeadPair:"All cards are face up. Tap two cards that go together (pick a Part to start). A miss shows the right pair.",pairTap:"Tap two cards that go together",pairNo:"Not a pair. “{a}” goes with “{b}”",pairMiss:"Misses",pairN:"Pairs",unitLeadSci:"Many questions use figures. Wrong answers explain why. Numbers in calculations change every time.",unitLeadSort:"Sort each word into one of the two groups, fast (6 seconds each).",qk_sort:"Which group?",gA1:"Numbers & algebra (G1)",gB1:"Geometry (G1)",gC1:"Functions (G1)",gD1:"Data (G1)",gA2:"Numbers & algebra (G2)",gB2:"Geometry (G2)",gC2:"Functions (G2)",gD2:"Data (G2)",gA3:"Numbers & algebra (G3)",gB3:"Geometry (G3)",gC3:"Functions (G3)",gD3:"Data (G3)",gTf:"3-sec ○×",gMc:"Choose",modeMc:"Choose the answer",modeTf:"True or false in 3 s",unitLeadMath:"Numbers are small enough to solve in your head (no paper). Wrong answers show where the mistake is. Numbers change every time.",qkM:"Choose the answer",qk_calc:"Calculate",qk_expr:"Simplify",qk_note:"Write it as an expression",qk_sub:"Find the value",qk_eq:"Solve for x",qk_word:"Choose the answer",qk_sys:"Solve the system",qk_trans:"Rearrange the formula",qk_fig:"Look at the figure",qkTf:"True?",tfTrue:"This is correct.",ansIs2:"Answer: ",how2:"How: ",
   gVoc:"Vocabulary",gGram:"Grammar",gTalk:"Conversation",grade:"Grade {g} (guide)",grade13:"Grades 1–3",parts:"Part {a}–{b}",stamps:"Stamps {a}/{b}",acc:"Accuracy",best:"Best",
   lgNone:"Not yet",lg1:"–49%",lg2:"50–69%",lg3:"70–84%",lg4:"85%–",lgTitle:"Color = accuracy (weak-spot map)",
   sAdj:"Adjective Quiz",sVerb:"Verb Quiz",sNoun:"Noun Quiz (review)",sGram:"Listen & Fill Grammar",sKaiwa:"Listen & Fill Conversation",
@@ -492,7 +494,7 @@ const I18N={
  },
  "zh-Hant":{todayTitle:"今天的1分鐘",moreTitle:"一次多學一點",moreNext:"接著做",moreWeak:"再練一次弱點",streak:"連續",days:"天",progTitle:"進度",progSum:"★{a}/{b}・玩過{c}",infBest:"∞ 最高",gQuiz:"2秒測驗",gListen:"聽音填空",gMemo:"反義詞翻牌",
   byUnit:"選擇單元",mix:"考試綜合",free:"免註冊・無廣告・紀錄只存在這台裝置",byUnitTab:"依單元",byPartTab:"依影片Part",
-  sEn:"英文",sMath:"數學",sSci:"自然",gLife:"生命（生物）",gPart:"粒子（物質）",gEne:"能量（光、聲、力）",gEarth:"地球（地科）",gSort:"分類遊戲",sJpn:"國語",gKotoba:"漢字、語句",gBunpo:"文法",gKoten:"古典",gKana:"假名拼法轉換",unitLeadJpn:"答錯會說明為什麼不對。日文的詞句保留日文，題目說明與解說以中文顯示。",unitLeadKana:"歷史假名拼法與現代假名拼法的卡片全部正面朝上。連續點選可以配對的兩張（選擇Part開始）。",sSoc:"社會",gGeo:"地理",gHist:"歷史",gPair:"配對卡",unitLeadSoc:"答錯會說明為什麼不對。時差等計算題的數字每次都會變。",unitLeadPair:"卡片全部正面朝上。連續點選可以配對的兩張（選擇Part開始）。配錯會顯示正確的配對。",pairTap:"點選可以配對的兩張卡",pairNo:"不對。與「{a}」配對的是「{b}」",pairMiss:"配錯次數",pairN:"配對數",unitLeadSci:"很多題目要看圖作答。答錯會說明為什麼不對。計算題的數字每次都會變。",unitLeadSort:"把出現的詞語快速分到兩類中的一類（每題6秒）。",qk_sort:"屬於哪一類？",gA1:"數與式（1年級）",gB1:"圖形（1年級）",gC1:"函數（1年級）",gD1:"資料的運用（1年級）",gA2:"數與式（2年級）",gB2:"圖形（2年級）",gC2:"函數（2年級）",gD2:"資料的運用（2年級）",gA3:"數與式（3年級）",gB3:"圖形（3年級）",gC3:"函數（3年級）",gD3:"資料的運用（3年級）",gTf:"3秒○×",gMc:"四選一",modeMc:"四選一作答",modeTf:"3秒判斷○×",unitLeadMath:"數字都能心算（不需要紙）。答錯會顯示錯在哪裡。題目數字每次都會變。",qkM:"選出答案",qk_calc:"計算看看",qk_expr:"化簡",qk_note:"用文字式表示",qk_sub:"求式子的值",qk_eq:"解方程式（x 是多少？）",qk_word:"選出正確的答案",qk_sys:"解聯立方程式",qk_trans:"等式變形",qk_fig:"看圖表作答",qkTf:"正確嗎？",tfTrue:"這是正確的。",ansIs2:"答案：",how2:"解法：",
+  sEn:"英文",sMath:"數學",sSci:"自然",gLife:"生命（生物）",gPart:"粒子（物質）",gEne:"能量（光、聲、力）",gEarth:"地球（地科）",gSort:"分類遊戲",sJpn:"國語",gKotoba:"漢字、語句",gBunpo:"文法",gKoten:"古典",gKana:"假名拼法轉換",unitLeadJpn:"答錯會說明為什麼不對。日文的詞句保留日文，題目說明與解說以中文顯示。",unitLeadKana:"歷史假名拼法與現代假名拼法的卡片全部正面朝上。連續點選可以配對的兩張（選擇Part開始）。",sSoc:"社會",gGeo:"地理",gHist:"歷史",gPair:"配對卡",gKaruta:"歌留多",unitLeadKaruta:"看上方的讀牌，從下方排列的取牌中快速拿出配對的那一張。拿錯就是犯規（選擇Part開始）。",karRead:"讀牌",karTap:"點選與讀牌配對的取牌",karNo:"犯規！「{a}」的牌是「{b}」",karMiss:"犯規次數",karN:"牌數",unitLeadSoc:"答錯會說明為什麼不對。時差等計算題的數字每次都會變。",unitLeadPair:"卡片全部正面朝上。連續點選可以配對的兩張（選擇Part開始）。配錯會顯示正確的配對。",pairTap:"點選可以配對的兩張卡",pairNo:"不對。與「{a}」配對的是「{b}」",pairMiss:"配錯次數",pairN:"配對數",unitLeadSci:"很多題目要看圖作答。答錯會說明為什麼不對。計算題的數字每次都會變。",unitLeadSort:"把出現的詞語快速分到兩類中的一類（每題6秒）。",qk_sort:"屬於哪一類？",gA1:"數與式（1年級）",gB1:"圖形（1年級）",gC1:"函數（1年級）",gD1:"資料的運用（1年級）",gA2:"數與式（2年級）",gB2:"圖形（2年級）",gC2:"函數（2年級）",gD2:"資料的運用（2年級）",gA3:"數與式（3年級）",gB3:"圖形（3年級）",gC3:"函數（3年級）",gD3:"資料的運用（3年級）",gTf:"3秒○×",gMc:"四選一",modeMc:"四選一作答",modeTf:"3秒判斷○×",unitLeadMath:"數字都能心算（不需要紙）。答錯會顯示錯在哪裡。題目數字每次都會變。",qkM:"選出答案",qk_calc:"計算看看",qk_expr:"化簡",qk_note:"用文字式表示",qk_sub:"求式子的值",qk_eq:"解方程式（x 是多少？）",qk_word:"選出正確的答案",qk_sys:"解聯立方程式",qk_trans:"等式變形",qk_fig:"看圖表作答",qkTf:"正確嗎？",tfTrue:"這是正確的。",ansIs2:"答案：",how2:"解法：",
   gVoc:"單字",gGram:"文法",gTalk:"會話",grade:"參考年級 {g}年級",grade13:"參考年級 1〜3年級",parts:"Part {a}〜{b}",stamps:"印章 {a}/{b}",acc:"正確率",best:"最高",
   lgNone:"尚未",lg1:"〜49%",lg2:"50〜69%",lg3:"70〜84%",lg4:"85%〜",lgTitle:"顏色＝正確率（弱點地圖）",
   sAdj:"形容詞測驗",sVerb:"動詞測驗",sNoun:"名詞測驗（總複習）",sGram:"聽音填空 英文文法",sKaiwa:"聽音填空 會話表達",
@@ -615,7 +617,7 @@ function renderHome(){ const sj=SUBJ(); document.body.dataset.g=sj==="en"?"quiz"
   const vis=SUBJECTS.filter(subjOpen); const seg=$("#subjSeg"); seg.hidden=vis.length<2;
   seg.innerHTML=vis.map(x=>`<button data-sj="${x.id}" class="${x.id===sj?"on":""}">${esc(t(x.n))}</button>`).join("");
   $$("#subjSeg [data-sj]").forEach(b=>b.onclick=()=>{ store.set("s_subj",b.dataset.sj); renderHome(); });
-  const GM=sj!=="en"?[["tf",sj==="sci"?"--c-sci":sj==="soc"?"--c-soc":sj==="jpn"?"--c-jpn":"--c-math","bolt","gTf"],["mc","--c-listen","check","gMc"],...(sj==="sci"?[["sort","--c-memo","cards","gSort"]]:sj==="soc"?[["pair","--c-memo","cards","gPair"]]:sj==="jpn"?[["kana","--c-memo","cards","gKana"]]:[])]:[["quiz","--c-quiz","bolt","gQuiz"],["listen","--c-listen","ear","gListen"],["memo","--c-memo","cards","gMemo"]];
+  const GM=sj!=="en"?[["tf",sj==="sci"?"--c-sci":sj==="soc"?"--c-soc":sj==="jpn"?"--c-jpn":"--c-math","bolt","gTf"],["mc","--c-listen","check","gMc"],...(sj==="sci"?[["sort","--c-memo","cards","gSort"]]:sj==="soc"?[["pair","--c-memo","cards","gPair"],["karuta","--c-quiz","cards","gKaruta"]]:sj==="jpn"?[["kana","--c-memo","cards","gKana"]]:[])]:[["quiz","--c-quiz","bolt","gQuiz"],["listen","--c-listen","ear","gListen"],["memo","--c-memo","cards","gMemo"]];
   $("#games").innerHTML=GM.map(([g,c,ic,k])=>`<button class="game" data-go="${g}"><span class="gi" style="--c:var(${c})"><i class="ic" data-ic="${ic}"></i></span><b>${esc(t(k))}</b></button>`).join("");
   paintIcons($("#games")); $$("#games [data-go]").forEach(b=>b.onclick=()=>goGame(b.dataset.go));
   const rows=[]; const vids=todayVideos();
@@ -652,7 +654,7 @@ function renderProg(){ const us=UNITS.filter(u=>u.s===SUBJ()); let all=0,st=0,tr
     <div class="legend"><span><i></i>${esc(t("lgNone"))}</span><span><i class="h1"></i>${t("lg1")}</span><span><i class="h2"></i>${t("lg2")}</span><span><i class="h3"></i>${t("lg3")}</span><span><i class="h4"></i>${t("lg4")}</span></div>`;
   paintIcons($("#prog")); $$("#prog [data-pp]").forEach(b=>b.onclick=()=>{ const [id,p]=b.dataset.pp.split(":"); playPart(U[id],+p); }); }
 function infBest(){ const sj=SUBJ(); return Math.max(0,...Object.entries(REC.inf).filter(([k])=>k===(sj==="en"?"mix":"mix-"+sj)||(U[k]&&U[k].s===sj)).map(([,v])=>v)); }
-function goGame(g){ if(g==="memo") return openUnit(U.ant); if(g==="sort") return openUnit(U.sort); if(g==="pair") return openUnit(U.pair); if(g==="kana") return openUnit(U.kana); if(g==="tf"||g==="mc"){ store.set("s_mm",g); return openUnits(); }
+function goGame(g){ if(g==="memo") return openUnit(U.ant); if(g==="sort") return openUnit(U.sort); if(g==="pair") return openUnit(U.pair); if(g==="karuta") return openUnit(U.karuta); if(g==="kana") return openUnit(U.kana); if(g==="tf"||g==="mc"){ store.set("s_mm",g); return openUnits(); }
   uTab="unit"; renderUnits(); show("units",t(g==="quiz"?"gQuiz":"gListen")); const first=$(g==="quiz"?'#uList [data-u="adj"]':'#uList [data-u="cmp"]'); if(first) first.scrollIntoView({block:"start"}); }
 
 /* ===== 単元で選ぶ ===== */
@@ -661,7 +663,7 @@ function unitStat(u){ if(u.k==="ant"){ const n=u.parts.filter(p=>REC.stamped(u,p
   const items=unitItems(u); return {st:u.parts.filter(p=>REC.stamped(u,p)).length,of:u.parts.length,acc:REC.acc(items)}; }
 function renderUnits(){ const sj=SUBJ(); $("#uSeg").hidden=sj!=="en"; if(sj!=="en") uTab="unit"; $$("#uSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===uTab)); const el=$("#uList");
   if(uTab==="unit"){ const html=[]; let g="";
-    for(const u of UNITS.filter(u=>u.s===sj)){ if(u.g!==g){ g=u.g; html.push(`<div class="grp">${esc(t({voc:"gVoc",gram:"gGram",talk:"gTalk",A1:"gA1",B1:"gB1",C1:"gC1",D1:"gD1",A2:"gA2",B2:"gB2",C2:"gC2",D2:"gD2",A3:"gA3",B3:"gB3",C3:"gC3",D3:"gD3",life:"gLife",part:"gPart",ene:"gEne",earth:"gEarth",sort:"gSort",geo:"gGeo",hist:"gHist",pair:"gPair",kotoba:"gKotoba",bunpo:"gBunpo",koten:"gKoten",kana:"gKana"}[g]))}</div>`); }
+    for(const u of UNITS.filter(u=>u.s===sj)){ if(u.g!==g){ g=u.g; html.push(`<div class="grp">${esc(t({voc:"gVoc",gram:"gGram",talk:"gTalk",A1:"gA1",B1:"gB1",C1:"gC1",D1:"gD1",A2:"gA2",B2:"gB2",C2:"gC2",D2:"gD2",A3:"gA3",B3:"gB3",C3:"gC3",D3:"gD3",life:"gLife",part:"gPart",ene:"gEne",earth:"gEarth",sort:"gSort",geo:"gGeo",hist:"gHist",pair:"gPair",karuta:"gKaruta",kotoba:"gKotoba",bunpo:"gBunpo",koten:"gKoten",kana:"gKana"}[g]))}</div>`); }
       const s=unitStat(u); const inf=REC.inf[u.id];
       const sub=(u.gr==="1-3"?t("grade13"):t("grade",{g:u.gr}))+"・"+(u.k==="ant"?t("memoSet",{n:"1〜"+u.parts.length}):t("parts",{a:u.parts[0],b:u.parts[u.parts.length-1]}));
       html.push(`<button class="unit" data-u="${u.id}"><span class="hm ${heat(s.acc)}"></span><span class="un">${esc(uname(u))}<small>${esc(sub)}</small></span>
@@ -690,7 +692,7 @@ function renderUnit(u){ if(u.k==="math") return renderMathUnit(u); const memo=u.
   if(!memo){ $("#uBody .ubtns").insertAdjacentHTML("afterend",tlRow()); paintIcons($("#uBody")); $("#uPrac").onclick=()=>startQuiz({u,items:shuffle(unitItems(u)).slice(0,10),title:uname(u)}); $("#uInf").onclick=()=>startInf({scope:u.id,items:unitItems(u),title:uname(u)}); } }
 function renderMathUnit(u){ document.body.dataset.g=u.s; const s=unitStat(u); const mm=MM();
   const rows=u.parts.map(p=>`<button class="unit" data-p="${p}"><span class="hm${REC.stamped(u,p)?" h4":""}"></span><span class="un"><span class="num">Part ${p}</span>　<span style="font-weight:700">${esc(u.pn[p])}</span></span><span class="ur">${REC.stamped(u,p)?"★":""}${REC.part[u.id+":"+p]!=null?`<br>${Math.round(REC.part[u.id+":"+p]*100)}%`:""}</span></button>`).join("");
-  $("#uBody").innerHTML=`<div class="uhead"><p>${esc(t("grade",{g:u.gr}))}・${esc(u.ref)}</p><p>${esc(t(u.s==="sci"?(u.id==="sort"?"unitLeadSort":"unitLeadSci"):u.s==="soc"?(u.pair?"unitLeadPair":"unitLeadSoc"):u.s==="jpn"?(u.pair?"unitLeadKana":"unitLeadJpn"):"unitLeadMath"))}</p></div>
+  $("#uBody").innerHTML=`<div class="uhead"><p>${esc(t("grade",{g:u.gr}))}・${esc(u.ref)}</p><p>${esc(t(u.s==="sci"?(u.id==="sort"?"unitLeadSort":"unitLeadSci"):u.s==="soc"?(u.kar?"unitLeadKaruta":u.pair?"unitLeadPair":"unitLeadSoc"):u.s==="jpn"?(u.pair?"unitLeadKana":"unitLeadJpn"):"unitLeadMath"))}</p></div>
     <div class="urec"><span>${esc(t("acc"))} <b class="num">${s.acc&&s.acc.n>=3?s.acc.p+"%":"—"}</b></span><span>★ <b class="num">${s.st}/${s.of}</b></span><span>∞ ${esc(t("best"))} <b class="num">${REC.inf[u.id]||"—"}</b></span></div>
     <div class="mode" id="mMode"><button data-m="mc" class="${mm==="mc"?"on":""}">${esc(t("modeMc"))}</button><button data-m="tf" class="${mm==="tf"?"on":""}">${esc(t("modeTf"))}</button></div>
     <div class="ubtns"><button class="btn primary" id="uPrac"><i class="ic" data-ic="play"></i>${esc(t("practice"))}</button><button class="btn" id="uInf" style="color:var(--c-inf)"><i class="ic" data-ic="inf"></i>${esc(t("inf"))}</button></div>
@@ -702,7 +704,7 @@ function renderMathUnit(u){ document.body.dataset.g=u.s; const s=unitStat(u); co
   $("#uPrac").onclick=()=>startQuiz({u,items:rep10(unitItems(u)),title:uname(u)});
   $("#uInf").onclick=()=>startInf({scope:u.id,items:unitItems(u),title:uname(u)}); }
 function memoLabel(i){ const ps=[...new Set(ANT[i].map(x=>x[0].p))]; return ps.length>1?t("memoFrom",{a:ps[0],b:ps[ps.length-1]}):t("memoFrom1",{a:ps[0]}); }
-function playPart(u,p){ if(u.k==="ant") return startMemo(p); if(u.pair) return startPair(u,p); if(u.k==="math") return startQuiz({u,p,items:rep10(unitItems(u,p)),title:`${uname(u)} Part ${p}`}); startQuiz({u,p,items:unitItems(u,p),title:`${uname(u)} Part ${p}`}); }  // Partは動画と同じ順番（前回の○×と同じ問題で比べられる）
+function playPart(u,p){ if(u.k==="ant") return startMemo(p); if(u.kar) return startKaruta(u,p); if(u.pair) return startPair(u,p); if(u.k==="math") return startQuiz({u,p,items:rep10(unitItems(u,p)),title:`${uname(u)} Part ${p}`}); startQuiz({u,p,items:unitItems(u,p),title:`${uname(u)} Part ${p}`}); }  // Partは動画と同じ順番（前回の○×と同じ問題で比べられる）
 
 /* ===== 問題を作る ===== */
 const REV=()=>store.get("s_rev",false);
@@ -819,7 +821,7 @@ function startMemo(n){ const set=ANT[n-1]; if(!set) return; const cards=shuffle(
   M={n,cards,up:[],got:0,moves:0,t0:Date.now(),lock:false,id:Math.random()}; document.body.dataset.g="memo"; show("memo",`${t("gMemo")} ${t("memoSet",{n})}`);
   $("#mGrid").innerHTML=cards.map((c,i)=>`<button class="mc" data-m="${i}"><span>${esc(c.o.w)}<small></small></span></button>`).join("");
   $("#mGrid").style.gridTemplateColumns=`repeat(${cards.length>12?4:3},minmax(0,1fr))`;
-  $$("#mGrid [data-m]").forEach(b=>b.onclick=()=>flip(+b.dataset.m,b)); $("#mMsg").textContent=t("memoTap"); $("#mDock").innerHTML=""; memoHead();
+  $$("#mGrid [data-m]").forEach(b=>b.onclick=()=>flip(+b.dataset.m,b)); $("#mMsg").textContent=t("memoTap"); $("#mDock").innerHTML=""; $("#mRead").hidden=true; memoHead();
   clearInterval(memoTick); memoTick=setInterval(()=>{ if(M&&pane==="memo") $("#mTime").textContent=Math.floor((Date.now()-M.t0)/1000)+"s"; },500); }
 let memoTick=0;
 function memoHead(){ $("#mProg").textContent=`${M.got}/${M.cards.length/2}`; }
@@ -834,7 +836,7 @@ async function memoDone(){ const m=M; clearInterval(memoTick); const sec=Math.ro
   await wait(700); if(M!==m) return; M=null;
   showResult({title:`${t("gMemo")} ${t("memoSet",{n:m.n})}`,big:m.moves,bigLbl:t("memoMoves"),isNew:first||m.moves<prev,newLbl:first?t("stampGet"):t("newBest"),marks:[],
     stats:[[t("best"),REC.memo[m.n]],[t("resTime"),sec+"s"],[t("memoClear"),`${m.cards.length/2}`]],miss:[],share:`${t("memoMoves")} ${m.moves}`,retry:()=>startMemo(m.n)}); }
-function quitMemo(){ clearInterval(memoTick); M=null; P=null; hush(); back(); }
+function quitMemo(){ clearInterval(memoTick); M=null; P=null; K=null; hush(); back(); }
 
 /* ===== 組み合わせカード（社会）：すべて表向き。左の札（A）と右の札（B）を1枚ずつ選んで組にする。正答率＝そろえた組÷(組＋まちがい) ===== */
 let P=null;
@@ -844,7 +846,7 @@ function startPair(u,p){ const rows=u.pairs[p]; if(!rows) return; const pk=[],sa
   M=null; P={u,p,pk,cards,sel:null,got:0,miss:0,marks:[],bad:[],t0:Date.now(),lock:false,id:Math.random()}; document.body.dataset.g=u.s; show("memo",`${u.pn[p]}`);
   $("#mGrid").innerHTML=cards.map((c,i)=>`<button class="mc pc${c.s?" pb":""}" data-m="${i}"><span>${esc(c.t)}</span></button>`).join("");
   $("#mGrid").style.gridTemplateColumns="repeat(3,minmax(0,1fr))";
-  $$("#mGrid [data-m]").forEach(b=>b.onclick=()=>pairTap(+b.dataset.m,b)); $("#mMsg").textContent=t("pairTap"); $("#mDock").innerHTML=""; pairHead();
+  $$("#mGrid [data-m]").forEach(b=>b.onclick=()=>pairTap(+b.dataset.m,b)); $("#mMsg").textContent=t("pairTap"); $("#mDock").innerHTML=""; $("#mRead").hidden=true; pairHead();
   clearInterval(memoTick); memoTick=setInterval(()=>{ if(P&&pane==="memo") $("#mTime").textContent=Math.floor((Date.now()-P.t0)/1000)+"s"; },500); }
 function pairHead(){ $("#mProg").textContent=`${P.got}/${P.pk.length}`; }
 async function pairTap(i,b){ if(!P||P.lock||b.classList.contains("got")) return; const c=P.cards[i];
@@ -861,6 +863,29 @@ async function pairDone(){ const z=P; clearInterval(memoTick); const sec=Math.ro
   REC.touchDay(); REC.save(); sfx.win(); await wait(700); if(P!==z) return; P=null; const pc=Math.round(acc*100)+"%";
   showResult({title:`${t(z.u.s==="jpn"?"gKana":"gPair")}・${z.u.pn[z.p]}`,big:pc,bigLbl:t("resScore"),isNew:stamp,newLbl:t("stampGet"),marks:z.marks,
     stats:[[t("pairMiss"),z.miss],[t("resTime"),sec+"s"],[t("pairN"),z.pk.length]],miss:z.bad.map(i=>({k:"mq",h:esc(z.pk[i][0]),ans:esc(z.pk[i][1])})),share:pc,retry:()=>startPair(z.u,z.p)}); }
+
+/* ===== カルタ（社会）：読み札（A）を見て、並んだ取り札（B）から正しい1枚をすばやく取る。まちがい＝お手つき。正答率＝取った札÷(取った札＋お手つき) ===== */
+let K=null;
+function startKaruta(u,p){ const rows=u.pairs[p]; if(!rows) return; const pk=[],sa=new Set(),sb=new Set();
+  for(const r of shuffle(rows.slice())){ if(pk.length>=8) break; if(sa.has(r[0])||sb.has(r[1])) continue; sa.add(r[0]); sb.add(r[1]); pk.push(r); }
+  M=null; P=null; K={u,p,pk,order:shuffle(pk.map((_,i)=>i)),cur:0,got:0,miss:0,marks:[],bad:[],t0:Date.now(),lock:false,id:Math.random()}; document.body.dataset.g=u.s; show("memo",`${u.pn[p]}`);
+  const cards=shuffle(pk.map((r,i)=>({t:r[1],pi:i})));
+  $("#mGrid").innerHTML=cards.map(c=>`<button class="mc kc" data-k="${c.pi}"><span>${esc(c.t)}</span></button>`).join("");
+  $("#mGrid").style.gridTemplateColumns="repeat(2,minmax(0,1fr))";
+  $$("#mGrid [data-k]").forEach(b=>b.onclick=()=>karTap(+b.dataset.k,b)); $("#mRead").hidden=false; $("#mDock").innerHTML=""; $("#mMsg").textContent=t("karTap");
+  karRead(); clearInterval(memoTick); memoTick=setInterval(()=>{ if(K&&pane==="memo") $("#mTime").textContent=Math.floor((Date.now()-K.t0)/1000)+"s"; },500); }
+function karRead(){ const r=K.pk[K.order[K.cur]]; $("#mRead").innerHTML=`<small>${esc(t("karRead"))}</small>${esc(r[0])}`; $("#mProg").textContent=`${K.got}/${K.pk.length}`; }
+async function karTap(pi,b){ if(!K||K.lock||b.classList.contains("got")) return; const want=K.order[K.cur],r=K.pk[want],id=K.id;
+  if(pi===want){ K.got++; K.marks.push(true); sfx.ok(); b.classList.add("got"); $("#mMsg").textContent=`${r[0]} ＝ ${r[1]}${r[2]?"　"+r[2]:""}`; K.cur++;
+    if(K.cur>=K.order.length){ $("#mProg").textContent=`${K.got}/${K.pk.length}`; return karDone(); } karRead(); return; }
+  K.lock=true; K.miss++; K.marks.push(false); sfx.ng(); b.classList.add("bad"); if(!K.bad.includes(want)) K.bad.push(want);
+  const ok=$(`#mGrid [data-k="${want}"]`); ok&&ok.classList.add("ans"); $("#mMsg").textContent=t("karNo",{a:r[0],b:r[1]});
+  await wait(1200); if(!K||K.id!==id) return; b.classList.remove("bad"); ok&&ok.classList.remove("ans"); K.lock=false; }
+async function karDone(){ const z=K; clearInterval(memoTick); const sec=Math.round((Date.now()-z.t0)/1000),acc=z.got/(z.got+z.miss),k=z.u.id+":"+z.p,before=REC.stamped(z.u,z.p);
+  REC.part[k]=Math.max(REC.part[k]||0,acc); const stamp=!before&&REC.stamped(z.u,z.p); if(stamp){ const pl=store.get("s_plan",{}); pl[k]=today(); store.set("s_plan",pl); }
+  REC.touchDay(); REC.save(); sfx.win(); await wait(700); if(K!==z) return; K=null; const pc=Math.round(acc*100)+"%";
+  showResult({title:`${t("gKaruta")}・${z.u.pn[z.p]}`,big:pc,bigLbl:t("resScore"),isNew:stamp,newLbl:t("stampGet"),marks:z.marks,
+    stats:[[t("karMiss"),z.miss],[t("resTime"),sec+"s"],[t("karN"),z.pk.length]],miss:z.bad.map(i=>({k:"mq",h:esc(z.pk[i][0]),ans:esc(z.pk[i][1])})),share:pc,retry:()=>startKaruta(z.u,z.p)}); }
 
 /* ===== メニュー・設定 ===== */
 function openMenu(on){ $("#menu").hidden=!on; $("#scrim").hidden=!on; $("#menuBtn").setAttribute("aria-expanded",on?"true":"false"); }
