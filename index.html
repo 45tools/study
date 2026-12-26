@@ -171,7 +171,9 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 .chs.tf{grid-template-columns:repeat(2,minmax(0,1fr))}
 .chs.tf .ch{min-height:84px;font-size:40px;font-family:"Fredoka",sans-serif}
 .ch.m{font-family:"Fredoka","M PLUS Rounded 1c",sans-serif;font-size:20px}
-.ch.m.lg{font-size:16px;font-family:"M PLUS Rounded 1c",sans-serif;text-align:left;padding:10px 14px}
+.ch.m.tx{font-size:17px;font-family:"M PLUS Rounded 1c",sans-serif;padding:10px 12px}
+.ch,.mc{text-align:center;text-wrap:balance}
+.nb{display:inline-block}
 .qm.wd{font-size:clamp(17px,4.8vw,21px);font-family:"M PLUS Rounded 1c",sans-serif}
 .qm svg.fig{display:block;max-width:100%;height:auto;max-height:42vh;margin:8px auto 2px}
 .fig .g{stroke:var(--line);stroke-width:1}.fig .ax{stroke:var(--ink);stroke-width:1.6}.fig .dl{stroke:var(--ink);stroke-width:1.3;stroke-dasharray:4 3;fill:none}
@@ -202,7 +204,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 .dock .btn{flex:1;max-width:420px}
 
 /* 反対語めくり */
-.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px auto 0;width:100%;max-width:440px}
+.mgrid{display:grid;grid-auto-rows:1fr;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px auto 0;width:100%;max-width:440px}
 .mc{border:0;border-radius:14px;min-height:84px;padding:6px;font-size:18px;font-weight:800;line-height:1.2;color:var(--ink);background:var(--panel);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c-memo) 40%,transparent),0 3px 0 color-mix(in srgb,var(--c-memo) 30%,transparent);word-break:break-word;font-family:"Fredoka","M PLUS Rounded 1c",sans-serif}
 .mc span{display:block}
 .mc.up{background:var(--c-memo);color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--c-memo) 60%,#000)}
@@ -215,7 +217,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 .mc.pc.pb{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--accent) 55%,transparent),0 3px 0 color-mix(in srgb,var(--accent) 35%,transparent)}
 .mc.pc.up{background:var(--accent);color:#fff}.mc.pc.got{opacity:.3;box-shadow:inset 0 0 0 2px var(--ok)}
 .kread{margin:0 0 12px;padding:14px 16px;border-radius:16px;background:var(--accent);color:#fff;font-size:20px;font-weight:800;line-height:1.35;text-align:center;box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 60%,#000)}.kread small{display:block;font-size:12px;opacity:.85;margin-bottom:4px}
-.mc.kc{font-size:15px;min-height:62px;line-height:1.25;font-family:"M PLUS Rounded 1c",sans-serif}.mc.kc.got{visibility:hidden}.mc.kc.ans{box-shadow:inset 0 0 0 3px var(--ok)}
+.mc.kc{font-size:16px;min-height:66px;padding:6px 8px;line-height:1.3;font-family:"M PLUS Rounded 1c",sans-serif}.mc.kc.got{visibility:hidden}.mc.kc.ans{box-shadow:inset 0 0 0 3px var(--ok)}
 #uBody.kar .mode,#uBody.kar .ubtns,#uBody.kar .tlrow,#uBody.kar .urec span:last-child{display:none}
 body[data-g="en"]{--accent:var(--c-math)}
 .mmsg{text-align:center;font-size:14px;font-weight:700;min-height:24px;margin-top:8px;color:var(--muted)}
@@ -297,7 +299,7 @@ body[data-g="en"]{--accent:var(--c-math)}
   <label class="mi"><span data-i="langLbl"></span>
     <select id="lang" aria-label="Language"><option value="ja">日本語</option><option value="en">English</option><option value="zh-Hant">繁體中文</option><option value="zh">简体中文</option></select></label>
   <button class="mi" id="srcBtn" style="font-size:13px"><span data-i="srcTitle"></span></button>
-  <div class="mi" style="min-height:30px;font-size:12px;color:var(--muted)">45tools · ver 2026.12.10-3</div>
+  <div class="mi" style="min-height:30px;font-size:12px;color:var(--muted)">45tools · ver 2026.12.27-1</div>
   <a class="mi accent" id="supportLink" target="_blank" rel="noopener"><i class="ic" data-ic="heart"></i><span data-i="support"></span></a>
 </div>
 
@@ -384,15 +386,15 @@ body[data-g="en"]{--accent:var(--c-math)}
 <div class="toast" id="toast"></div>
 <audio id="au" preload="auto" playsinline></audio>
 
-<script src="data.js?v=2026.12.10-3"></script>
-<script src="math_i18n.js?v=2026.12.10-3"></script>
-<script src="math.js?v=2026.12.10-3"></script>
-<script>/* 理科：簡体字は sci_zh.js（build.py が変換） */(()=>{ let l=null; try{ l=JSON.parse(localStorage.getItem("s_lang")); }catch(e){} const n=(navigator.language||"").toLowerCase(); const zh=l?l==="zh":n.startsWith("zh")&&!/(tw|hk|mo|hant)/.test(n); document.write('<script src="'+(zh?"sci_zh.js":"sci.js")+'?v=2026.12.10-3"><\/script>'); })();</script>
-<script>/* 社会：簡体字は soc_zh.js（build.py が変換） */(()=>{ let l=null; try{ l=JSON.parse(localStorage.getItem("s_lang")); }catch(e){} const n=(navigator.language||"").toLowerCase(); const zh=l?l==="zh":n.startsWith("zh")&&!/(tw|hk|mo|hant)/.test(n); document.write('<script src="'+(zh?"soc_zh.js":"soc.js")+'?v=2026.12.10-3"><\/script>'); })();</script>
-<script src="jpn.js?v=2026.12.10-3"></script><!-- 国語は簡体字に変換しない（日本語の漢字まで変わるため）。簡体字の人にも繁体字の説明が出る -->
+<script src="data.js?v=2026.12.27-1"></script>
+<script src="math_i18n.js?v=2026.12.27-1"></script>
+<script src="math.js?v=2026.12.27-1"></script>
+<script>/* 理科：簡体字は sci_zh.js（build.py が変換） */(()=>{ let l=null; try{ l=JSON.parse(localStorage.getItem("s_lang")); }catch(e){} const n=(navigator.language||"").toLowerCase(); const zh=l?l==="zh":n.startsWith("zh")&&!/(tw|hk|mo|hant)/.test(n); document.write('<script src="'+(zh?"sci_zh.js":"sci.js")+'?v=2026.12.27-1"><\/script>'); })();</script>
+<script>/* 社会：簡体字は soc_zh.js（build.py が変換） */(()=>{ let l=null; try{ l=JSON.parse(localStorage.getItem("s_lang")); }catch(e){} const n=(navigator.language||"").toLowerCase(); const zh=l?l==="zh":n.startsWith("zh")&&!/(tw|hk|mo|hant)/.test(n); document.write('<script src="'+(zh?"soc_zh.js":"soc.js")+'?v=2026.12.27-1"><\/script>'); })();</script>
+<script src="jpn.js?v=2026.12.27-1"></script><!-- 国語は簡体字に変換しない（日本語の漢字まで変わるため）。簡体字の人にも繁体字の説明が出る -->
 <script>
 /* ===== 設定 ===== */
-const APP_VER="2026.12.10-3";
+const APP_VER="2026.12.27-1";
 const RELEASE="2026-11-29T07:00:00+09:00";   // この時刻まではお知らせだけ（?preview=1 で中を見られる）
 const SUPPORT_URL="https://ofuse.me/45tools";
 const CHANNEL_URL="https://www.youtube.com/@Isensei_Lab/playlists";  // 伊先生Labの再生リスト一覧
@@ -440,7 +442,7 @@ function paintIcons(r=document){ r.querySelectorAll("[data-ic]").forEach(el=>{ e
 const I18N={
  ja:{todayTitle:"今日の1分",moreTitle:"まとめて勉強する",moreNext:"続きから",moreWeak:"苦手をもう一度",streak:"連続",days:"日",progTitle:"すすみ具合",progSum:"★{a}/{b}　遊んだ{c}",infBest:"∞ 最高",gQuiz:"2秒クイズ",gListen:"聞いて埋める",gMemo:"反対語めくり",
   byUnit:"単元で選ぶ",mix:"入試ミックス",free:"登録不要・広告なし・記録はこの端末の中だけ",byUnitTab:"単元で",byPartTab:"動画のPart番号で",
-  sEn:"英語",sMath:"数学",sSci:"理科",gLife:"生命（生物）",gPart:"粒子（物質）",gEne:"エネルギー（光・音・力）",gEarth:"地球（大地）",gSort:"なかま分け",sJpn:"国語",gKotoba:"漢字・語句",gBunpo:"文法",gKoten:"古典",gKana:"かなづかい変換",unitLeadJpn:"まちがえると、選んだ答えがなぜちがうかが出ます。教科書の文章は使わず、問題はアプリのオリジナルです。",unitLeadKana:"歴史的仮名遣いと現代仮名遣いのカードが表向きに並びます。組になる2枚を続けてタップしよう（Partを選んでスタート）。",sSoc:"社会",gGeo:"地理",gHist:"歴史",gPair:"組み合わせカード",gKaruta:"カルタ",unitLeadKaruta:"上の読み札を見て、下に並んだ取り札から組になる1枚をすばやく取ろう。まちがえるとお手つき（Partを選んでスタート）。",karRead:"読み札",karTap:"読み札に合う取り札をタップ",karNo:"お手つき！「{a}」の札は「{b}」",karMiss:"お手つき",karN:"札の数",unitLeadSoc:"まちがえると、選んだ答えがなぜちがうかが出ます。時差などの計算問題は数字が毎回かわります。",unitLeadPair:"カードはすべて表向き。組になる2枚を続けてタップしよう（Partを選んでスタート）。まちがえると正しい組が出ます。",pairTap:"組になる2枚をタップしよう",pairNo:"ちがいます。「{a}」と組になるのは「{b}」",pairMiss:"まちがえた回数",pairN:"組の数",unitLeadSci:"図を見て答える問題が多めです。まちがえると、選んだ答えがなぜちがうかが出ます。計算問題の数字は毎回かわります。",unitLeadSort:"出てくることばを、2つのなかまのどちらかにすばやく分けよう（1問6秒）。",qk_sort:"どっちのなかま？",gA1:"数と式（1年）",gB1:"図形（1年）",gC1:"関数（1年）",gD1:"データの活用（1年）",gA2:"数と式（2年）",gB2:"図形（2年）",gC2:"関数（2年）",gD2:"データの活用（2年）",gA3:"数と式（3年）",gB3:"図形（3年）",gC3:"関数（3年）",gD3:"データの活用（3年）",gTf:"3秒○×",gMc:"4択",modeMc:"4択で解く",modeTf:"3秒で○×",unitLeadMath:"暗算で解ける数にしてあります（紙はいりません）。まちがえると、どこでまちがえたかが出ます。問題の数字は毎回かわります。",qkM:"答えを選ぼう",qk_calc:"計算しよう",qk_expr:"計算しよう",qk_note:"文字式で表すと？",qk_sub:"式の値は？",qk_eq:"方程式を解こう（x の値は？）",qk_word:"あてはまるものは？",qk_sys:"連立方程式を解こう",qk_trans:"式を変形しよう",qk_fig:"図や表を見て答えよう",qkTf:"正しい？",tfTrue:"正しいです。",ansIs2:"答え：",how2:"解き方：",
+  sEn:"英語",sMath:"数学",sSci:"理科",gLife:"生命（生物）",gPart:"粒子（物質）",gEne:"エネルギー（光・音・力）",gEarth:"地球（大地）",gSort:"なかま分け",sJpn:"国語",gKotoba:"漢字・語句",gBunpo:"文法",gKoten:"古典",gKana:"かなづかい変換",unitLeadJpn:"まちがえると、選んだ答えがなぜちがうかが出ます。教科書の文章は使わず、問題はアプリのオリジナルです。",unitLeadKana:"歴史的仮名遣いと現代仮名遣いのカードが表向きに並びます。組になる2枚を続けてタップしよう（Partを選んでスタート）。",sSoc:"社会",gGeo:"地理",gHist:"歴史",gPair:"組み合わせカード",gKaruta:"カルタ",unitLeadKaruta:"上の読み札を見て、下に並んだ取り札から組になる1枚をすばやく取ろう。まちがえるとお手つき（Partを選んでスタート）。",karRead:"読み札",karTap:"読み札に合う取り札をタップ",karNo:"お手つき！「{a}」の札は「{b}」",karMiss:"お手つき",karN:"札の数",unitLeadSoc:"まちがえると、選んだ答えがなぜちがうかが出ます。時差などの計算問題は数字が毎回かわります。",unitLeadPair:"カードはすべて表向き。組になる2枚を続けてタップしよう（Partを選んでスタート）。まちがえると正しい組が出ます。",pairTap:"組になる2枚をタップしよう",pairNo:"ちがいます。「{a}」と組になるのは「{b}」",pairMiss:"まちがえた回数",pairN:"組の数",unitLeadSci:"図を見て答える問題が多めです。まちがえると、選んだ答えがなぜちがうかが出ます。計算問題の数字は毎回かわります。",unitLeadSort:"出てくることばを、2つのなかまのどちらかにすばやく分けよう（1問6秒）。",qk_sort:"どっちのなかま？",gA1:"数と式（1年）",gB1:"図形（1年）",gC1:"関数（1年）",gD1:"データの活用（1年）",gA2:"数と式（2年）",gB2:"図形（2年）",gC2:"関数（2年）",gD2:"データの活用（2年）",gA3:"数と式（3年）",gB3:"図形（3年）",gC3:"関数（3年）",gD3:"データの活用（3年）",gTf:"○×クイズ",gMc:"4択",modeMc:"4択で解く",modeTf:"○×で解く",unitLeadMath:"暗算で解ける数にしてあります（紙はいりません）。まちがえると、どこでまちがえたかが出ます。問題の数字は毎回かわります。",qkM:"答えを選ぼう",qk_calc:"計算しよう",qk_expr:"計算しよう",qk_note:"文字式で表すと？",qk_sub:"式の値は？",qk_eq:"方程式を解こう（x の値は？）",qk_word:"あてはまるものは？",qk_sys:"連立方程式を解こう",qk_trans:"式を変形しよう",qk_fig:"図や表を見て答えよう",qkTf:"正しい？",tfTrue:"正しいです。",ansIs2:"答え：",how2:"解き方：",
   gVoc:"語い",gGram:"文法",gTalk:"会話",grade:"学年の目安 {g}年",grade13:"学年の目安 1〜3年",parts:"Part {a}〜{b}",stamps:"スタンプ {a}/{b}",acc:"正答率",best:"最高",
   lgNone:"まだ",lg1:"〜49%",lg2:"50〜69%",lg3:"70〜84%",lg4:"85%〜",lgTitle:"色＝正答率（苦手マップ）",
   sAdj:"形容詞クイズ",sVerb:"動詞クイズ",sNoun:"名詞クイズ（総復習）",sGram:"聞いて埋める英文法",sKaiwa:"聞いて埋める会話表現",
@@ -468,7 +470,7 @@ const I18N={
  },
  en:{todayTitle:"Today's minute",moreTitle:"Study more",moreNext:"Next up",moreWeak:"Retry a weak Part",streak:"Streak",days:"d",progTitle:"Progress",progSum:"★{a}/{b} · played {c}",infBest:"∞ Best",gQuiz:"2-sec Quiz",gListen:"Listen & Fill",gMemo:"Opposites",
   byUnit:"Choose a unit",mix:"Exam mix",free:"No sign-up · no ads · records stay on this device",byUnitTab:"By unit",byPartTab:"By video Part",
-  sEn:"English",sMath:"Math",sSci:"Science",gLife:"Life (biology)",gPart:"Particles (matter)",gEne:"Energy (light, sound, force)",gEarth:"Earth (geology)",gSort:"Sort it!",sJpn:"Japanese",gKotoba:"Kanji & words",gBunpo:"Grammar",gKoten:"Classics",gKana:"Kana spelling",unitLeadJpn:"Wrong answers explain why. Japanese words stay in Japanese; instructions and explanations are in English.",unitLeadKana:"Cards show old (historical) and modern kana spellings, all face up. Tap two that go together (pick a Part to start).",sSoc:"Social studies",gGeo:"Geography",gHist:"History",gPair:"Match pairs",gKaruta:"Karuta",unitLeadKaruta:"Read the calling card at the top, then grab the matching card below as fast as you can. A wrong tap is a fault (pick a Part to start).",karRead:"Calling card",karTap:"Tap the card that matches",karNo:"Fault! “{a}” goes with “{b}”",karMiss:"Faults",karN:"Cards",unitLeadSoc:"Wrong answers explain why. Numbers in time-zone problems change every time.",unitLeadPair:"All cards are face up. Tap two cards that go together (pick a Part to start). A miss shows the right pair.",pairTap:"Tap two cards that go together",pairNo:"Not a pair. “{a}” goes with “{b}”",pairMiss:"Misses",pairN:"Pairs",unitLeadSci:"Many questions use figures. Wrong answers explain why. Numbers in calculations change every time.",unitLeadSort:"Sort each word into one of the two groups, fast (6 seconds each).",qk_sort:"Which group?",gA1:"Numbers & algebra (G1)",gB1:"Geometry (G1)",gC1:"Functions (G1)",gD1:"Data (G1)",gA2:"Numbers & algebra (G2)",gB2:"Geometry (G2)",gC2:"Functions (G2)",gD2:"Data (G2)",gA3:"Numbers & algebra (G3)",gB3:"Geometry (G3)",gC3:"Functions (G3)",gD3:"Data (G3)",gTf:"3-sec ○×",gMc:"Choose",modeMc:"Choose the answer",modeTf:"True or false in 3 s",unitLeadMath:"Numbers are small enough to solve in your head (no paper). Wrong answers show where the mistake is. Numbers change every time.",qkM:"Choose the answer",qk_calc:"Calculate",qk_expr:"Simplify",qk_note:"Write it as an expression",qk_sub:"Find the value",qk_eq:"Solve for x",qk_word:"Choose the answer",qk_sys:"Solve the system",qk_trans:"Rearrange the formula",qk_fig:"Look at the figure",qkTf:"True?",tfTrue:"This is correct.",ansIs2:"Answer: ",how2:"How: ",
+  sEn:"English",sMath:"Math",sSci:"Science",gLife:"Life (biology)",gPart:"Particles (matter)",gEne:"Energy (light, sound, force)",gEarth:"Earth (geology)",gSort:"Sort it!",sJpn:"Japanese",gKotoba:"Kanji & words",gBunpo:"Grammar",gKoten:"Classics",gKana:"Kana spelling",unitLeadJpn:"Wrong answers explain why. Japanese words stay in Japanese; instructions and explanations are in English.",unitLeadKana:"Cards show old (historical) and modern kana spellings, all face up. Tap two that go together (pick a Part to start).",sSoc:"Social studies",gGeo:"Geography",gHist:"History",gPair:"Match pairs",gKaruta:"Karuta",unitLeadKaruta:"Read the calling card at the top, then grab the matching card below as fast as you can. A wrong tap is a fault (pick a Part to start).",karRead:"Calling card",karTap:"Tap the card that matches",karNo:"Fault! “{a}” goes with “{b}”",karMiss:"Faults",karN:"Cards",unitLeadSoc:"Wrong answers explain why. Numbers in time-zone problems change every time.",unitLeadPair:"All cards are face up. Tap two cards that go together (pick a Part to start). A miss shows the right pair.",pairTap:"Tap two cards that go together",pairNo:"Not a pair. “{a}” goes with “{b}”",pairMiss:"Misses",pairN:"Pairs",unitLeadSci:"Many questions use figures. Wrong answers explain why. Numbers in calculations change every time.",unitLeadSort:"Sort each word into one of the two groups, fast (6 seconds each).",qk_sort:"Which group?",gA1:"Numbers & algebra (G1)",gB1:"Geometry (G1)",gC1:"Functions (G1)",gD1:"Data (G1)",gA2:"Numbers & algebra (G2)",gB2:"Geometry (G2)",gC2:"Functions (G2)",gD2:"Data (G2)",gA3:"Numbers & algebra (G3)",gB3:"Geometry (G3)",gC3:"Functions (G3)",gD3:"Data (G3)",gTf:"True / False",gMc:"Choose",modeMc:"Choose the answer",modeTf:"True or false",unitLeadMath:"Numbers are small enough to solve in your head (no paper). Wrong answers show where the mistake is. Numbers change every time.",qkM:"Choose the answer",qk_calc:"Calculate",qk_expr:"Simplify",qk_note:"Write it as an expression",qk_sub:"Find the value",qk_eq:"Solve for x",qk_word:"Choose the answer",qk_sys:"Solve the system",qk_trans:"Rearrange the formula",qk_fig:"Look at the figure",qkTf:"True?",tfTrue:"This is correct.",ansIs2:"Answer: ",how2:"How: ",
   gVoc:"Vocabulary",gGram:"Grammar",gTalk:"Conversation",grade:"Grade {g} (guide)",grade13:"Grades 1–3",parts:"Part {a}–{b}",stamps:"Stamps {a}/{b}",acc:"Accuracy",best:"Best",
   lgNone:"Not yet",lg1:"–49%",lg2:"50–69%",lg3:"70–84%",lg4:"85%–",lgTitle:"Color = accuracy (weak-spot map)",
   sAdj:"Adjective Quiz",sVerb:"Verb Quiz",sNoun:"Noun Quiz (review)",sGram:"Listen & Fill Grammar",sKaiwa:"Listen & Fill Conversation",
@@ -496,7 +498,7 @@ const I18N={
  },
  "zh-Hant":{todayTitle:"今天的1分鐘",moreTitle:"一次多學一點",moreNext:"接著做",moreWeak:"再練一次弱點",streak:"連續",days:"天",progTitle:"進度",progSum:"★{a}/{b}・玩過{c}",infBest:"∞ 最高",gQuiz:"2秒測驗",gListen:"聽音填空",gMemo:"反義詞翻牌",
   byUnit:"選擇單元",mix:"考試綜合",free:"免註冊・無廣告・紀錄只存在這台裝置",byUnitTab:"依單元",byPartTab:"依影片Part",
-  sEn:"英文",sMath:"數學",sSci:"自然",gLife:"生命（生物）",gPart:"粒子（物質）",gEne:"能量（光、聲、力）",gEarth:"地球（地科）",gSort:"分類遊戲",sJpn:"國語",gKotoba:"漢字、語句",gBunpo:"文法",gKoten:"古典",gKana:"假名拼法轉換",unitLeadJpn:"答錯會說明為什麼不對。日文的詞句保留日文，題目說明與解說以中文顯示。",unitLeadKana:"歷史假名拼法與現代假名拼法的卡片全部正面朝上。連續點選可以配對的兩張（選擇Part開始）。",sSoc:"社會",gGeo:"地理",gHist:"歷史",gPair:"配對卡",gKaruta:"歌留多",unitLeadKaruta:"看上方的讀牌，從下方排列的取牌中快速拿出配對的那一張。拿錯就是犯規（選擇Part開始）。",karRead:"讀牌",karTap:"點選與讀牌配對的取牌",karNo:"犯規！「{a}」的牌是「{b}」",karMiss:"犯規次數",karN:"牌數",unitLeadSoc:"答錯會說明為什麼不對。時差等計算題的數字每次都會變。",unitLeadPair:"卡片全部正面朝上。連續點選可以配對的兩張（選擇Part開始）。配錯會顯示正確的配對。",pairTap:"點選可以配對的兩張卡",pairNo:"不對。與「{a}」配對的是「{b}」",pairMiss:"配錯次數",pairN:"配對數",unitLeadSci:"很多題目要看圖作答。答錯會說明為什麼不對。計算題的數字每次都會變。",unitLeadSort:"把出現的詞語快速分到兩類中的一類（每題6秒）。",qk_sort:"屬於哪一類？",gA1:"數與式（1年級）",gB1:"圖形（1年級）",gC1:"函數（1年級）",gD1:"資料的運用（1年級）",gA2:"數與式（2年級）",gB2:"圖形（2年級）",gC2:"函數（2年級）",gD2:"資料的運用（2年級）",gA3:"數與式（3年級）",gB3:"圖形（3年級）",gC3:"函數（3年級）",gD3:"資料的運用（3年級）",gTf:"3秒○×",gMc:"四選一",modeMc:"四選一作答",modeTf:"3秒判斷○×",unitLeadMath:"數字都能心算（不需要紙）。答錯會顯示錯在哪裡。題目數字每次都會變。",qkM:"選出答案",qk_calc:"計算看看",qk_expr:"化簡",qk_note:"用文字式表示",qk_sub:"求式子的值",qk_eq:"解方程式（x 是多少？）",qk_word:"選出正確的答案",qk_sys:"解聯立方程式",qk_trans:"等式變形",qk_fig:"看圖表作答",qkTf:"正確嗎？",tfTrue:"這是正確的。",ansIs2:"答案：",how2:"解法：",
+  sEn:"英文",sMath:"數學",sSci:"自然",gLife:"生命（生物）",gPart:"粒子（物質）",gEne:"能量（光、聲、力）",gEarth:"地球（地科）",gSort:"分類遊戲",sJpn:"國語",gKotoba:"漢字、語句",gBunpo:"文法",gKoten:"古典",gKana:"假名拼法轉換",unitLeadJpn:"答錯會說明為什麼不對。日文的詞句保留日文，題目說明與解說以中文顯示。",unitLeadKana:"歷史假名拼法與現代假名拼法的卡片全部正面朝上。連續點選可以配對的兩張（選擇Part開始）。",sSoc:"社會",gGeo:"地理",gHist:"歷史",gPair:"配對卡",gKaruta:"歌留多",unitLeadKaruta:"看上方的讀牌，從下方排列的取牌中快速拿出配對的那一張。拿錯就是犯規（選擇Part開始）。",karRead:"讀牌",karTap:"點選與讀牌配對的取牌",karNo:"犯規！「{a}」的牌是「{b}」",karMiss:"犯規次數",karN:"牌數",unitLeadSoc:"答錯會說明為什麼不對。時差等計算題的數字每次都會變。",unitLeadPair:"卡片全部正面朝上。連續點選可以配對的兩張（選擇Part開始）。配錯會顯示正確的配對。",pairTap:"點選可以配對的兩張卡",pairNo:"不對。與「{a}」配對的是「{b}」",pairMiss:"配錯次數",pairN:"配對數",unitLeadSci:"很多題目要看圖作答。答錯會說明為什麼不對。計算題的數字每次都會變。",unitLeadSort:"把出現的詞語快速分到兩類中的一類（每題6秒）。",qk_sort:"屬於哪一類？",gA1:"數與式（1年級）",gB1:"圖形（1年級）",gC1:"函數（1年級）",gD1:"資料的運用（1年級）",gA2:"數與式（2年級）",gB2:"圖形（2年級）",gC2:"函數（2年級）",gD2:"資料的運用（2年級）",gA3:"數與式（3年級）",gB3:"圖形（3年級）",gC3:"函數（3年級）",gD3:"資料的運用（3年級）",gTf:"○×判斷",gMc:"四選一",modeMc:"四選一作答",modeTf:"用○×作答",unitLeadMath:"數字都能心算（不需要紙）。答錯會顯示錯在哪裡。題目數字每次都會變。",qkM:"選出答案",qk_calc:"計算看看",qk_expr:"化簡",qk_note:"用文字式表示",qk_sub:"求式子的值",qk_eq:"解方程式（x 是多少？）",qk_word:"選出正確的答案",qk_sys:"解聯立方程式",qk_trans:"等式變形",qk_fig:"看圖表作答",qkTf:"正確嗎？",tfTrue:"這是正確的。",ansIs2:"答案：",how2:"解法：",
   gVoc:"單字",gGram:"文法",gTalk:"會話",grade:"參考年級 {g}年級",grade13:"參考年級 1〜3年級",parts:"Part {a}〜{b}",stamps:"印章 {a}/{b}",acc:"正確率",best:"最高",
   lgNone:"尚未",lg1:"〜49%",lg2:"50〜69%",lg3:"70〜84%",lg4:"85%〜",lgTitle:"顏色＝正確率（弱點地圖）",
   sAdj:"形容詞測驗",sVerb:"動詞測驗",sNoun:"名詞測驗（總複習）",sGram:"聽音填空 英文文法",sKaiwa:"聽音填空 會話表達",
@@ -523,7 +525,7 @@ const I18N={
   shareTxt:"45 Study {u} {s}",
  },"zh":{todayTitle:"今天的1分钟",moreTitle:"一次多学一点",moreNext:"接着做",moreWeak:"再练一次弱点",streak:"连续",days:"天",progTitle:"进度",progSum:"★{a}/{b}・玩过{c}",infBest:"∞ 最高",gQuiz:"2秒测验",gListen:"听音填空",gMemo:"反义词翻牌",
   byUnit:"选择单元",mix:"考试综合",free:"免注册・无广告・纪录只存在这台设备",byUnitTab:"依单元",byPartTab:"依视频Part",
-  sEn:"英文",sMath:"数学",sSci:"自然",gLife:"生命（生物）",gPart:"粒子（物质）",gEne:"能量（光、声、力）",gEarth:"地球（地科）",gSort:"分类游戏",sJpn:"国语",gKotoba:"汉字、语句",gBunpo:"文法",gKoten:"古典",gKana:"假名拼法转换",unitLeadJpn:"答错会说明为什么不对。日文的词句保留日文，题目说明与解说以中文显示。",unitLeadKana:"历史假名拼法与现代假名拼法的卡片全部正面朝上。连续点击可以配对的两张（选择Part开始）。",sSoc:"社会",gGeo:"地理",gHist:"历史",gPair:"配对卡",gKaruta:"歌留多",unitLeadKaruta:"看上方的读牌，从下方排列的取牌中快速拿出配对的那一张。拿错就是犯规（选择Part开始）。",karRead:"读牌",karTap:"点击与读牌配对的取牌",karNo:"犯规！「{a}」的牌是「{b}」",karMiss:"犯规次数",karN:"牌数",unitLeadSoc:"答错会说明为什么不对。时差等计算题的数字每次都会变。",unitLeadPair:"卡片全部正面朝上。连续点击可以配对的两张（选择Part开始）。配错会显示正确的配对。",pairTap:"点击可以配对的两张卡",pairNo:"不对。与「{a}」配对的是「{b}」",pairMiss:"配错次数",pairN:"配对数",unitLeadSci:"很多题目要看图作答。答错会说明为什么不对。计算题的数字每次都会变。",unitLeadSort:"把出现的词语快速分到两类中的一类（每题6秒）。",qk_sort:"属于哪一类？",gA1:"数与式（1年级）",gB1:"图形（1年级）",gC1:"函数（1年级）",gD1:"数据的运用（1年级）",gA2:"数与式（2年级）",gB2:"图形（2年级）",gC2:"函数（2年级）",gD2:"数据的运用（2年级）",gA3:"数与式（3年级）",gB3:"图形（3年级）",gC3:"函数（3年级）",gD3:"数据的运用（3年级）",gTf:"3秒○×",gMc:"四选一",modeMc:"四选一作答",modeTf:"3秒判断○×",unitLeadMath:"数字都能心算（不需要纸）。答错会显示错在哪里。题目数字每次都会变。",qkM:"选出答案",qk_calc:"计算看看",qk_expr:"化简",qk_note:"用文本式表示",qk_sub:"求式子的值",qk_eq:"解方程序（x 是多少？）",qk_word:"选出正确的答案",qk_sys:"解联立方程序",qk_trans:"等式变形",qk_fig:"看图表作答",qkTf:"正确吗？",tfTrue:"这是正确的。",ansIs2:"答案：",how2:"解法：",
+  sEn:"英文",sMath:"数学",sSci:"自然",gLife:"生命（生物）",gPart:"粒子（物质）",gEne:"能量（光、声、力）",gEarth:"地球（地科）",gSort:"分类游戏",sJpn:"国语",gKotoba:"汉字、语句",gBunpo:"文法",gKoten:"古典",gKana:"假名拼法转换",unitLeadJpn:"答错会说明为什么不对。日文的词句保留日文，题目说明与解说以中文显示。",unitLeadKana:"历史假名拼法与现代假名拼法的卡片全部正面朝上。连续点击可以配对的两张（选择Part开始）。",sSoc:"社会",gGeo:"地理",gHist:"历史",gPair:"配对卡",gKaruta:"歌留多",unitLeadKaruta:"看上方的读牌，从下方排列的取牌中快速拿出配对的那一张。拿错就是犯规（选择Part开始）。",karRead:"读牌",karTap:"点击与读牌配对的取牌",karNo:"犯规！「{a}」的牌是「{b}」",karMiss:"犯规次数",karN:"牌数",unitLeadSoc:"答错会说明为什么不对。时差等计算题的数字每次都会变。",unitLeadPair:"卡片全部正面朝上。连续点击可以配对的两张（选择Part开始）。配错会显示正确的配对。",pairTap:"点击可以配对的两张卡",pairNo:"不对。与「{a}」配对的是「{b}」",pairMiss:"配错次数",pairN:"配对数",unitLeadSci:"很多题目要看图作答。答错会说明为什么不对。计算题的数字每次都会变。",unitLeadSort:"把出现的词语快速分到两类中的一类（每题6秒）。",qk_sort:"属于哪一类？",gA1:"数与式（1年级）",gB1:"图形（1年级）",gC1:"函数（1年级）",gD1:"数据的运用（1年级）",gA2:"数与式（2年级）",gB2:"图形（2年级）",gC2:"函数（2年级）",gD2:"数据的运用（2年级）",gA3:"数与式（3年级）",gB3:"图形（3年级）",gC3:"函数（3年级）",gD3:"数据的运用（3年级）",gTf:"○×判断",gMc:"四选一",modeMc:"四选一作答",modeTf:"用○×作答",unitLeadMath:"数字都能心算（不需要纸）。答错会显示错在哪里。题目数字每次都会变。",qkM:"选出答案",qk_calc:"计算看看",qk_expr:"化简",qk_note:"用文本式表示",qk_sub:"求式子的值",qk_eq:"解方程序（x 是多少？）",qk_word:"选出正确的答案",qk_sys:"解联立方程序",qk_trans:"等式变形",qk_fig:"看图表作答",qkTf:"正确吗？",tfTrue:"这是正确的。",ansIs2:"答案：",how2:"解法：",
   gVoc:"单字",gGram:"文法",gTalk:"会话",grade:"参考年级 {g}年级",grade13:"参考年级 1〜3年级",parts:"Part {a}〜{b}",stamps:"印章 {a}/{b}",acc:"正确率",best:"最高",
   lgNone:"尚未",lg1:"〜49%",lg2:"50〜69%",lg3:"70〜84%",lg4:"85%〜",lgTitle:"颜色＝正确率（弱点地图）",
   sAdj:"形容词测验",sVerb:"动词测验",sNoun:"名词测验（总复习）",sGram:"听音填空 英文文法",sKaiwa:"听音填空 会话表达",
@@ -626,7 +628,7 @@ UNITS.forEach(u=>u.s=u.s||"en");
 for(const mu of [...MATH.units,...SCI.units,...SOC.units,...JPN.units]){ UNITS.push(mu); U[mu.id]=mu; for(const p of mu.parts) mu.sk[p].forEach((fn,i)=>{ const id=`m-${mu.id}-${p}-${i}`; IT[id]={id,k:"math",u:mu.id,p,fn}; }); }
 const SUBJ=()=>{ const v=store.get("s_subj","en"); const x=SUBJECTS.find(z=>z.id===v); return x&&subjOpen(x)?v:"en"; };
 const subjOf=o=>{ const u=unitOfItem(o); return u?u.s:"en"; };
-const MM=()=>store.get("s_mm","mc");   // 数学：4択(mc) か 3秒○×(tf)
+const MM=()=>store.get("s_mm","mc");   // 数学：4択(mc) か ○×(tf)
 const rep10=a=>{ const out=[]; while(out.length<10) out.push(...shuffle(a.slice())); return out.slice(0,10); };
 function unitItems(u,p){ if(u.k==="ant") return []; if(u.k==="math") return Object.values(IT).filter(o=>o.k==="math"&&o.u===u.id&&(p==null||o.p===p)); const src=u.k==="gram"?G:V[u.k]; return src.filter(o=>u.parts.includes(o.p)&&(p==null||o.p===p)); }
 const unitOfItem=o=>o.k==="math"?U[o.u]:o.k==="gram"?UNITS.find(u=>u.k==="gram"&&u.parts.includes(o.p)):U[o.k];
@@ -800,9 +802,15 @@ function startTimer(sec){ const bar=$("#qTbar i"); clearTimeout(Z.tt); const mul
   bar.style.transition="none"; bar.style.transform="scaleX(1)"; void bar.offsetWidth; bar.style.transition=`transform ${sec}s linear`; bar.style.transform="scaleX(0)";
   const id=Z.id, q=Z.q; Z.tt=setTimeout(()=>{ if(Z&&Z.id===id&&Z.q===q&&!q.done) answer(null); },sec*1000); }
 function stopTimer(){ clearTimeout(Z.tt); const bar=$("#qTbar i"); const w=getComputedStyle(bar).transform; bar.style.transition="none"; bar.style.transform=w==="none"?"scaleX(1)":w; }
+/* 選択肢の見た目は1問ごとに決める（1つでも長ければ全部1列）。「（…）」は途中で折り返さず、かたまりで次の行へ */
+const plain=h=>String(h).replace(/<svg[\s\S]*?<\/svg>/g,"").replace(/<[^>]*>/g,"").trim();
+const chLong=q=>q.ch.some(c=>plain(c.t).length>(subjOf(q.o)==="math"?9:8));
+const brk=h=>/[<&]/.test(h)?h:h.replace(/（[^（）]{1,14}）/g,m=>`<span class="nb">${m}</span>`);
+/* ○×の制限時間：文を読む時間（日本語・中国語は1文字0.15秒、英語は0.07秒）＋考える4秒。図や表があれば＋2秒。7〜15秒 */
+const tfSec=q=>{ const s=plain(q.stmt), cjk=(s.match(/[\u3040-\u30ff\u3400-\u9fff]/g)||[]).length; return Math.min(15,Math.max(7,Math.ceil(4+cjk*.15+(s.length-cjk)*.07+(/<svg|<table/.test(q.stmt)?2:0)))); };
 async function ask(){ const o=curItem(); const q=mkQ(o); Z.q=q; Z.qt=Date.now(); headQ(); const body=$("#qBody");
   if(q.kind==="m"){ body.innerHTML=`<div class="qcard"><div class="qk">${esc(t(q.tf?"qkTf":"qk_"+q.g.kind))}</div><div class="qm${q.tf||q.g.kind!=="calc"?" st":""}${/word|fig|sys|trans/.test(q.g.kind)?" wd":""}">${q.tf?q.stmt:q.g.q}</div></div>
-      <div class="chs ${q.tf?"tf":q.g.opts?"v srt2":q.ch.some(c=>c.t.replace(/<[^>]*>/g,"").length>9)?"one":"v"}">${q.ch.map((c,i)=>`<button class="ch m${!q.g.opts&&c.t.replace(/<[^>]*>/g,"").length>9?" lg":""}" data-c="${i}">${c.t}</button>`).join("")}</div><div id="qFb"></div>`; }
+      <div class="chs ${q.tf?"tf":q.g.opts?"v srt2":chLong(q)?"one":"v"}">${q.ch.map((c,i)=>`<button class="ch m${!q.tf&&!q.g.opts&&(chLong(q)||subjOf(o)!=="math")?" tx":""}" data-c="${i}">${q.tf?c.t:brk(c.t)}</button>`).join("")}</div><div id="qFb"></div>`; }
   else if(q.kind==="v"){ body.innerHTML=`<div class="qcard"><div class="qk">${esc(t(q.rev?"qkVr":"qkV"))}</div><div class="qw">${esc(q.rev?o.ja:o.w)}</div>${q.rev?"":`<button class="btn icon replay" id="qRe" aria-label="${esc(t("replay"))}"><i class="ic" data-ic="speaker"></i></button>`}</div>
       <div class="chs v">${q.ch.map((c,i)=>`<button class="ch" data-c="${i}">${esc(c.t)}</button>`).join("")}</div><div id="qFb"></div>`; }
   else { body.innerHTML=`<div class="qcard"><div class="qk">${esc(t(q.rev?"qkGr":"qkG"))}</div>${q.rev?`<div class="qj big" style="margin-top:6px">${esc(o.ja)}</div>`:""}<div class="qs">${sentHTML(o,false)}</div>${q.rev?"":`<button class="btn icon replay" id="qRe" aria-label="${esc(t("replay"))}"><i class="ic" data-ic="speaker"></i></button>`}</div>
@@ -812,7 +820,7 @@ async function ask(){ const o=curItem(); const q=mkQ(o); Z.q=q; Z.qt=Date.now();
   const re=$("#qRe"); if(re) re.onclick=()=>say(q.audio,q.text);
   $("#qDock").innerHTML=`<button class="btn" id="qSkip">${esc(t("skip"))}</button>`; $("#qSkip").onclick=()=>answer(null);
   const id=Z.id;
-  if(q.kind==="m"){ startTimer(q.tf?3:(q.g.sec||20)); }
+  if(q.kind==="m"){ startTimer(q.tf?tfSec(q):(q.g.sec||20)); }
   else if(q.kind==="v"){ if(!q.rev) say(q.audio,q.text); startTimer(2); }
   else if(q.rev){ startTimer(8); }
   else { const bar=$("#qTbar i"); bar.style.transition="none"; bar.style.transform="scaleX(1)"; await say(q.audio,q.text); if(Z&&Z.id===id&&Z.q===q&&!q.done) startTimer(4); } }
@@ -897,7 +905,7 @@ function startPair(u,p){ const rows=u.pairs[p]; if(!rows) return; const pk=[],sa
   for(const r of shuffle(rows.slice())){ if(pk.length>=6) break; if(sa.has(r[0])||sb.has(r[1])) continue; sa.add(r[0]); sb.add(r[1]); pk.push(r); }
   const cards=shuffle(pk.flatMap((r,i)=>[{s:0,t:r[0],pi:i},{s:1,t:r[1],pi:i}]));
   M=null; P={u,p,pk,cards,sel:null,got:0,miss:0,marks:[],bad:[],t0:Date.now(),lock:false,id:Math.random()}; document.body.dataset.g=u.s; show("memo",`${u.pn[p]}`);
-  $("#mGrid").innerHTML=cards.map((c,i)=>`<button class="mc pc${c.s?" pb":""}" data-m="${i}"><span>${esc(c.t)}</span></button>`).join("");
+  $("#mGrid").innerHTML=cards.map((c,i)=>`<button class="mc pc${c.s?" pb":""}" data-m="${i}"><span>${brk(esc(c.t))}</span></button>`).join("");
   $("#mGrid").style.gridTemplateColumns="repeat(3,minmax(0,1fr))";
   $$("#mGrid [data-m]").forEach(b=>b.onclick=()=>pairTap(+b.dataset.m,b)); $("#mMsg").textContent=t("pairTap"); $("#mDock").innerHTML=""; $("#mRead").hidden=true; pairHead();
   clearInterval(memoTick); memoTick=setInterval(()=>{ if(P&&pane==="memo") $("#mTime").textContent=Math.floor((Date.now()-P.t0)/1000)+"s"; },500); }
@@ -923,7 +931,7 @@ function startKaruta(u,p){ const rows=u.pairs[p]; if(!rows) return; const pk=[],
   for(const r of shuffle(rows.slice())){ if(pk.length>=8) break; if(sa.has(r[0])||sb.has(r[1])) continue; sa.add(r[0]); sb.add(r[1]); pk.push(r); }
   M=null; P=null; K={u,p,pk,order:shuffle(pk.map((_,i)=>i)),cur:0,got:0,miss:0,marks:[],bad:[],t0:Date.now(),lock:false,id:Math.random()}; document.body.dataset.g=u.s; show("memo",`${u.pn[p]}`);
   const cards=shuffle(pk.map((r,i)=>({t:r[1],pi:i})));
-  $("#mGrid").innerHTML=cards.map(c=>`<button class="mc kc" data-k="${c.pi}"><span>${esc(c.t)}</span></button>`).join("");
+  $("#mGrid").innerHTML=cards.map(c=>`<button class="mc kc" data-k="${c.pi}"><span>${brk(esc(c.t))}</span></button>`).join("");
   $("#mGrid").style.gridTemplateColumns="repeat(2,minmax(0,1fr))";
   $$("#mGrid [data-k]").forEach(b=>b.onclick=()=>karTap(+b.dataset.k,b)); $("#mRead").hidden=false; $("#mDock").innerHTML=""; $("#mMsg").textContent=t("karTap");
   karRead(); clearInterval(memoTick); memoTick=setInterval(()=>{ if(K&&pane==="memo") $("#mTime").textContent=Math.floor((Date.now()-K.t0)/1000)+"s"; },500); }
