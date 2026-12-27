@@ -44,5 +44,6 @@ const units=[
 ];
 // 問題を作る（SOC.make と同じ。同音異義語など選択肢が3つの問題もあるので、誤答は2つ以上）
 function make(fn){ for(let i=0;i<20;i++){ try{ const g=fn(); if(g&&g.wrongs.length>=2&&!g.wrongs.some(w=>w.v===g.ans)) return g; }catch(e){} } return fn(); }
+if(LG===0) units.push(...U23);   // 中2・中3は日本語だけ（55_g23.js）
 return {units,make};
 })();

@@ -19,6 +19,17 @@ UNITS = [
     ("verb", "voc", "動詞", "Verbs", "動詞", "1-3", "verb", range(1, 51), "verb"),
     ("noun", "voc", "名詞（総復習）", "Nouns (review)", "名詞（總複習）", "1-3", "noun", range(1, 27), "noun"),
     ("ant", "voc", "反対語", "Opposites", "反義詞", "1-3", "ant", range(1, 49), "adj"),
+    ("be1", "gram", "be動詞", "Be verbs", "be動詞", "1", "gram", range(55, 56), "kiso"),
+    ("do1", "gram", "一般動詞・3人称単数", "Present simple", "一般動詞・第三人稱單數", "1", "gram", range(56, 58), "kiso"),
+    ("wh1", "gram", "疑問詞", "Question words", "疑問詞", "1", "gram", range(58, 60), "kiso"),
+    ("noun1", "gram", "名詞・代名詞", "Nouns & pronouns", "名詞・代名詞", "1", "gram", range(60, 62), "kiso"),
+    ("can1", "gram", "命令文・can", "Imperatives & can", "祈使句・can", "1", "gram", range(62, 63), "kiso"),
+    ("ing1", "gram", "現在進行形", "Present continuous", "現在進行式", "1", "gram", range(63, 64), "kiso"),
+    ("past1", "gram", "過去形・過去進行形", "Past tenses", "過去式・過去進行式", "1", "gram", range(64, 67), "kiso"),
+    ("fut2", "gram", "未来の文", "Future", "未來式", "2", "gram", range(67, 69), "kiso"),
+    ("the2", "gram", "There is 〜", "There is / are", "There is 〜", "2", "gram", range(69, 70), "kiso"),
+    ("conj2", "gram", "接続詞", "Conjunctions", "連接詞", "2", "gram", range(70, 72), "kiso"),
+    ("pat2", "gram", "文型", "Sentence patterns", "句型", "2", "gram", range(72, 74), "kiso"),
     ("cmp", "gram", "比較", "Comparisons", "比較", "2", "gram", range(1, 7), "gram"),
     ("inf", "gram", "不定詞", "To-infinitives", "不定詞", "2", "gram", range(7, 13), "gram"),
     ("itis", "gram", "It is 〜 to …", "It is ... to ...", "It is 〜 to …", "2", "gram", range(13, 15), "gram"),
@@ -60,6 +71,21 @@ for fn in ("20_nyushi_grammar_part01-36.csv", "21_nyushi_kaiwa_part37-54.csv"):
         assert r["blank"].strip() in ch and r["blank"].strip() in r["en"], i
         gram.append([i, int(r["part"]), r["en"], r["ja"], r["blank"].strip(), ch, r["key_phrase"], r["type"], r["source"],
                      re.sub(r"（[前後]編）$", "", r["theme"]), reasons.get(i, {})])
+# 英語の基礎（中1の文法・中2の残り）：src/data/22_kiso.txt。音声ファイルはまだないので、端末の読み上げを使う
+kp, kth = 0, ""
+for ln in open(S("src", "data", "22_kiso.txt"), encoding="utf-8"):
+    ln = ln.strip()
+    m = re.match(r"## (\d+) (.+?) \| (.+)", ln)
+    if m:
+        kp, kn, kth = int(m[1]), 0, m[3]; continue
+    if not ln or ln[0] == "#": continue
+    en, ja, *ws = ln.split("｜"); kn += 1
+    b = re.search(r"\[(.+?)\]", en)
+    full = en.replace("[", "").replace("]", "")
+    ws = [w.split("：", 1) for w in ws]
+    assert full.index(b[1]) == b.start(), ("空所の前に同じつづりがある", en)
+    assert len(ws) == 2 and all(len(w) == 2 and w[0] != b[1] for w in ws), ln
+    gram.append([f"g{kp}-{kn}", kp, full, ja, b[1], [b[1]] + [w[0] for w in ws], kth, "標準", "", kth, {w[0]: w[1] for w in ws}])
 items["gram"] = gram
 
 units = [{"id": u[0], "g": u[1], "n": {"ja": u[2], "en": u[3], "zh-Hant": u[4]}, "gr": u[5], "k": u[6], "parts": list(u[7]), "vk": u[8]} for u in UNITS]

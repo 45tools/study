@@ -1,0 +1,172 @@
+# 英語の基礎（中1の文法・中2の残り）。1行：英文（[ ]が空所）｜訳｜誤答1：理由｜誤答2：理由
+## 55 be動詞 現在 | be動詞（am / is / are）
+I [am] from Kumamoto.｜私は熊本の出身です。｜is：主語が I のときは am。｜are：are は you や複数のときに使う。
+You [are] a good singer.｜あなたは歌が上手です。｜am：am は I のときだけ。｜is：主語が you のときは are。
+My brother [is] ten years old.｜弟は10歳です。｜am：am は I のときだけ。｜are：my brother は1人なので is。
+These [are] my shoes.｜これらは私のくつです。｜is：these は複数なので are。｜am：am は I のときだけ。
+Tom and I [are] classmates.｜トムと私は同級生です。｜am：主語は「トムと私」の2人なので are。｜is：主語は2人なので are。
+[Is] she your teacher?｜彼女はあなたの先生ですか。｜Are：主語が she のときは Is。｜Does：teacher は名詞。be動詞の疑問文にする。
+We are [not] hungry now.｜私たちは今、おなかがすいていません。｜no：be動詞の否定は not を後ろに置く。｜don't：be動詞の文に don't は使わない。
+Are you tired? — Yes, I [am].｜疲れていますか。— はい、疲れています。｜are：答えの主語は I なので am。｜do：Are you で聞かれたら be動詞で答える。
+## 56 一般動詞 現在 | 一般動詞（do / don't）
+I [play] soccer after school.｜私は放課後サッカーをします。｜am play：be動詞と一般動詞の原形は並べない。｜plays：主語が I のときは s をつけない。
+[Do] you like music?｜音楽は好きですか。｜Are：like は一般動詞なので Do で聞く。｜Does：主語が you のときは Do。
+I [don't] eat breakfast on Sundays.｜私は日曜日に朝食を食べません。｜am not：eat は一般動詞なので don't。｜doesn't：主語が I のときは don't。
+They [live] near the station.｜彼らは駅の近くに住んでいます。｜lives：主語が複数のときは s をつけない。｜are live：be動詞と一般動詞の原形は並べない。
+Do you have a pet? — No, I [don't].｜ペットを飼っていますか。— いいえ。｜am not：Do you で聞かれたら do で答える。｜not：No, I don't. の形で答える。
+We [study] English every day.｜私たちは毎日英語を勉強します。｜studies：主語が we のときは studies にしない。｜studying：be動詞なしで -ing は使えない。
+My parents [don't] drink coffee.｜両親はコーヒーを飲みません。｜doesn't：my parents は複数なので don't。｜aren't：drink は一般動詞なので don't。
+Do your friends [walk] to school?｜友達は歩いて学校に行きますか。｜walks：Do の疑問文では動詞は原形。｜walking：Do の疑問文では動詞は原形。
+## 57 3人称単数 | 3人称単数現在（does / -s）
+My sister [likes] cats.｜姉は猫が好きです。｜like：主語が3人称単数なので s をつける。｜is like：be動詞と一般動詞は並べない。
+[Does] your father cook?｜お父さんは料理をしますか。｜Do：主語が3人称単数なので Does。｜Is：cook は一般動詞なので Does。
+Ken [doesn't] watch TV.｜ケンはテレビを見ません。｜don't：主語が3人称単数なので doesn't。｜isn't：watch は一般動詞なので doesn't。
+She [has] two brothers.｜彼女には兄弟が2人います。｜have：主語が3人称単数なので has。｜haves：have の3人称単数形は has。
+Does he [speak] Chinese?｜彼は中国語を話しますか。｜speaks：Does の疑問文では動詞は原形。｜speaking：Does の疑問文では動詞は原形。
+Emi [studies] math after dinner.｜エミは夕食後に数学を勉強します。｜studys：「子音字＋y」は y を i に変えて es。｜study：主語が3人称単数なので studies。
+Our school [starts] at eight thirty.｜私たちの学校は8時30分に始まります。｜start：our school は3人称単数なので s をつける。｜is start：be動詞と一般動詞は並べない。
+He doesn't [know] my name.｜彼は私の名前を知りません。｜knows：doesn't のあとの動詞は原形。｜knowing：doesn't のあとの動詞は原形。
+## 58 疑問詞① | 疑問詞①（what / who / where / when）
+[What] do you want for lunch?｜昼食に何がほしいですか。｜Who：who は「だれ」。｜Where：where は「どこ」。
+[Where] do you live?｜どこに住んでいますか。｜When：when は「いつ」。｜What：what は「何」。
+[Who] is that tall boy?｜あの背の高い男の子はだれですか。｜Whose：whose は「だれの」。｜Which：which は「どれ、どちら」。
+[When] is your birthday?｜誕生日はいつですか。｜Where：where は「どこ」。｜Who：who は「だれ」。
+[Whose] bag is this?｜これはだれのかばんですか。｜Who：あとに名詞の bag があるので「だれの」whose。｜What：持ち主を聞くときは whose。
+[Which] do you like, tea or coffee?｜紅茶とコーヒー、どちらが好きですか。｜Who：who は「だれ」。人以外のどちらかは which。｜When：when は「いつ」。
+[What time] do you get up?｜何時に起きますか。｜What day：what day は曜日を聞く。｜How long：how long は長さや期間を聞く。
+Who [plays] the piano in your class?｜あなたのクラスでだれがピアノをひきますか。｜play：who が主語のときは3人称単数として扱う。｜does play：who が主語のとき、does は使わない。
+## 59 疑問詞② | 疑問詞②（how など）
+[How] do you go to school?｜どうやって学校に行きますか。｜What：手段は how で聞く。｜Which：which は「どれ、どちら」。
+[How many] pencils do you have?｜鉛筆を何本持っていますか。｜How much：数えられる名詞の数は how many。｜How old：how old は年齢を聞く。
+[How much] is this T-shirt?｜このTシャツはいくらですか。｜How many：値段は how much。｜How long：how long は長さや期間を聞く。
+[How old] is your school?｜あなたの学校は創立何年ですか。｜How long：古さや年齢は how old。｜How many：how many は数を聞く。
+[How long] is this bridge?｜この橋の長さはどれくらいですか。｜How many：how many は数を聞く。｜How often：how often は回数を聞く。
+[How often] do you practice?｜どれくらいの回数、練習しますか。｜How much：how much は量や値段を聞く。｜How tall：how tall は高さや身長を聞く。
+[Why] do you study English?｜なぜ英語を勉強するのですか。｜When：when は「いつ」。Because の答えには why。｜Who：who は「だれ」。
+[How about] some tea?｜お茶はいかがですか。｜How many：how many は数を聞く。｜Why do：あとに名詞だけは置けない。すすめるときは How about。
+## 60 名詞の複数形・冠詞 | 名詞の複数形・a / an / some / any
+I have three [dogs].｜犬を3匹飼っています。｜dog：three があるので複数形。｜dog's：dog's は「犬の」という意味。
+She eats [an] apple every morning.｜彼女は毎朝りんごを1つ食べます。｜a：母音の音で始まる語の前は an。｜some：some のあとなら apples と複数形にする。
+There are five [children] in the park.｜公園に子どもが5人います。｜childs：child の複数形は不規則で children。｜child：five があるので複数形。
+I need [some] water.｜水がいくらか必要です。｜a：water は数えられない名詞なので a はつけない。｜many：many は数えられる名詞に使う。
+Do you have [any] questions?｜何か質問はありますか。｜a：questions は複数形なので a はつけない。｜much：much は数えられない名詞に使う。
+We visited two [cities] last year.｜私たちは去年2つの市を訪れました。｜citys：「子音字＋y」は y を i に変えて es。｜city：two があるので複数形。
+I don't have [any] money.｜お金をまったく持っていません。｜many：money は数えられない名詞なので many は使わない。｜a：money は数えられない名詞。
+He drinks [a lot of] milk.｜彼は牛乳をたくさん飲みます。｜many：milk は数えられない名詞なので many は使わない。｜a：milk は数えられない名詞。
+## 61 代名詞 | 代名詞（I / my / me / mine）
+This is my friend. I like [him] very much.｜こちらは私の友達です。彼がとても好きです。｜he：動詞の目的語なので him。｜his：his は「彼の、彼のもの」。
+[Her] name is Yuki.｜彼女の名前はユキです。｜She：「彼女の」は her。｜Hers：hers は「彼女のもの」。
+This umbrella is [mine].｜このかさは私のものです。｜my：my のあとには名詞が必要。｜me：me は「私を、私に」。
+Please help [us].｜私たちを手伝ってください。｜we：動詞の目的語なので us。｜our：our は「私たちの」。
+Look at [them].｜彼らを見て。｜they：前置詞のあとは目的格 them。｜their：their は「彼らの」。
+Is this pen [yours]?｜このペンはあなたのものですか。｜your：your のあとには名詞が必要。｜you：「あなたのもの」は yours。
+My dog wags [its] tail.｜私の犬はしっぽを振ります。｜it's：it's は it is の短縮形。｜it：「それの」は its。
+[Their] house is very big.｜彼らの家はとても大きいです。｜They：「彼らの」は their。｜Them：them は「彼らを、彼らに」。
+## 62 命令文・can | 命令文・can
+[Open] your textbook, please.｜教科書を開いてください。｜Opens：命令文は動詞の原形で始める。｜Opening：命令文は動詞の原形で始める。
+[Don't] run here.｜ここで走ってはいけません。｜Not：「〜するな」は Don't ＋ 動詞の原形。｜Aren't：run は一般動詞なので Don't。
+[Be] quiet in the library.｜図書館では静かにしなさい。｜Is：be動詞の命令文は原形 Be で始める。｜Do：quiet は形容詞なので Be。
+[Let's] play cards.｜トランプをしましょう。｜Let：「〜しよう」と誘うときは Let's。｜We：誘うときは Let's ＋ 動詞の原形。
+My brother can [swim] fast.｜兄は速く泳げます。｜swims：can のあとの動詞は原形。｜swimming：can のあとの動詞は原形。
+[Can] you play the guitar?｜ギターをひけますか。｜Are：play は一般動詞。「できる」は can。｜Does：主語が you なので Does は使わない。
+I [can't] read this kanji.｜私はこの漢字が読めません。｜am not：「できない」は can't ＋ 動詞の原形。｜doesn't：主語が I のときは使わない。
+[Can I] use your pen?｜ペンを使ってもいいですか。｜Can you：自分がしてよいかをたずねるときは Can I。｜Am I：use は一般動詞なので Can I。
+## 63 現在進行形 | 現在進行形
+I am [doing] my homework now.｜私は今、宿題をしています。｜do：be動詞＋動詞の -ing 形。｜does：be動詞＋動詞の -ing 形。
+She [is] talking on the phone.｜彼女は電話で話しています。｜does：進行形は be動詞を使う。｜are：主語が she なので is。
+[Are] you listening to me?｜私の話を聞いていますか。｜Do：進行形の疑問文は be動詞で始める。｜Is：主語が you なので Are。
+Look! The dog is [running].｜見て。犬が走っています。｜runing：run は n を重ねて running。｜runs：is があるので -ing 形。
+We [aren't] watching TV now.｜私たちは今テレビを見ていません。｜don't：進行形の否定は be動詞＋not。｜isn't：主語が we なので aren't。
+He is [writing] a letter.｜彼は手紙を書いています。｜writeing：e で終わる語は e をとって ing。｜write：is があるので -ing 形。
+What [are] you doing?｜何をしているのですか。｜do：doing があるので進行形。be動詞を使う。｜is：主語が you なので are。
+I [know] him well.｜彼をよく知っています。｜am knowing：know のような状態を表す動詞は、ふつう進行形にしない。｜am know：be動詞と一般動詞の原形は並べない。
+## 64 過去形① 規則・不規則 | 過去形①（規則動詞・不規則動詞）
+I [watched] a movie yesterday.｜昨日、映画を見ました。｜watch：yesterday があるので過去形。｜am watched：be動詞は不要。
+We [went] to Kyoto last month.｜先月、京都に行きました。｜goed：go の過去形は不規則で went。｜go：last month があるので過去形。
+She [studied] hard last night.｜彼女は昨夜、一生懸命勉強しました。｜studyed：「子音字＋y」は y を i に変えて ed。｜studies：last night があるので過去形。
+The bus [stopped] suddenly.｜バスは突然止まりました。｜stoped：stop は p を重ねて ed。｜stopping：be動詞なしで -ing は使えない。
+He [bought] a new bike two days ago.｜彼は2日前に新しい自転車を買いました。｜buyed：buy の過去形は bought。｜buys：two days ago があるので過去形。
+My grandmother [made] this cake.｜祖母がこのケーキを作りました。｜maked：make の過去形は made。｜making：be動詞なしで -ing は使えない。
+I [saw] a rainbow this morning.｜今朝、にじを見ました。｜seed：see の過去形は saw。｜seen：seen は過去分詞。have などと使う。
+They [came] home at six yesterday.｜彼らは昨日6時に帰宅しました。｜comed：come の過去形は came。｜come：yesterday があるので過去形。
+## 65 過去形② did / was | 過去形②（did / was / were）
+[Did] you sleep well last night?｜昨夜はよく眠れましたか。｜Do：last night があるので Did。｜Were：sleep は一般動詞なので Did。
+I [didn't] eat lunch today.｜今日は昼食を食べませんでした。｜wasn't：eat は一般動詞なので didn't。｜not：一般動詞の過去の否定は didn't。
+Did she [call] you?｜彼女はあなたに電話しましたか。｜called：Did の疑問文では動詞は原形。｜calls：Did の疑問文では動詞は原形。
+It [was] sunny yesterday.｜昨日は晴れでした。｜is：yesterday があるので過去形。｜were：主語が it なので was。
+We [were] tired after the game.｜試合のあと、私たちは疲れていました。｜was：主語が we なので were。｜did：tired は形容詞なので be動詞。
+[Were] you at home then?｜そのとき家にいましたか。｜Did：動詞がないので be動詞で聞く。｜Was：主語が you なので Were。
+He didn't [go] to school yesterday.｜彼は昨日学校に行きませんでした。｜went：didn't のあとの動詞は原形。｜goes：didn't のあとの動詞は原形。
+Where [did] you find it?｜どこでそれを見つけましたか。｜were：find は一般動詞なので did。｜was：find は一般動詞なので did。
+## 66 過去進行形 | 過去進行形
+I [was] taking a bath then.｜そのときお風呂に入っていました。｜did：進行形は be動詞を使う。｜were：主語が I なので was。
+They were [playing] tennis at three.｜3時に彼らはテニスをしていました。｜played：「〜していた」は were ＋ -ing 形。｜play：were のあとは -ing 形。
+[Were] you sleeping at ten?｜10時に寝ていましたか。｜Did：sleeping があるので be動詞で聞く。｜Was：主語が you なので Were。
+She [wasn't] listening to me.｜彼女は私の話を聞いていませんでした。｜didn't：listening があるので be動詞＋not。｜weren't：主語が she なので wasn't。
+What [were] you doing last night?｜昨夜何をしていましたか。｜did：doing があるので be動詞を使う。｜are：last night があるので過去形。
+It was [raining] when I got up.｜起きたとき、雨が降っていました。｜rained：was のあとは -ing 形。｜rains：was のあとは -ing 形。
+My father was [reading] a newspaper.｜父は新聞を読んでいました。｜read：was のあとは -ing 形。｜reads：was のあとは -ing 形。
+He was [using] the computer at that time.｜彼はそのときコンピューターを使っていました。｜useing：e で終わる語は e をとって ing。｜used：「〜していた」は was ＋ -ing 形。
+## 67 未来① be going to | 未来の文①（be going to）
+I'm [going to] visit my uncle tomorrow.｜明日おじを訪ねるつもりです。｜go to：be going to ＋ 動詞の原形。｜will：I'm があるので will は続けられない。
+She is going to [buy] a new bag.｜彼女は新しいかばんを買うつもりです。｜buys：going to のあとの動詞は原形。｜buying：going to のあとの動詞は原形。
+[Are] you going to join us?｜私たちに加わるつもりですか。｜Do：be going to の疑問文は be動詞で始める。｜Will：going to があるので be動詞で始める。
+We [aren't] going to play today.｜私たちは今日、試合をしません。｜don't：be going to の否定は be動詞＋not。｜won't：going to があるので be動詞＋not。
+What are you [going to] do next Sunday?｜次の日曜日に何をするつもりですか。｜go to：be going to ＋ 動詞の原形。｜went to：be going to ＋ 動詞の原形。
+It is [going to] rain soon.｜もうすぐ雨が降りそうです。｜go to：be going to ＋ 動詞の原形。｜will：is と will は並べられない。
+How long are you going to [stay] here?｜ここにどれくらい滞在するつもりですか。｜staying：going to のあとの動詞は原形。｜stayed：going to のあとの動詞は原形。
+My friends [are] going to come here.｜友達がここに来る予定です。｜is：my friends は複数なので are。｜will：going to の前は be動詞。
+## 68 未来② will | 未来の文②（will）
+I [will] help you.｜手伝いますよ。｜am：help は原形。be動詞とは並べられない。｜going to：going to の前には be動詞が必要。
+It will [be] cloudy tomorrow.｜明日はくもりでしょう。｜is：will のあとは原形 be。｜was：will のあとは原形 be。
+She will [come] back soon.｜彼女はすぐもどるでしょう。｜comes：will のあとの動詞は原形。｜coming：will のあとの動詞は原形。
+[Will] he win the race?｜彼はレースに勝つでしょうか。｜Does：答え方や訳から、未来のことなので Will。｜Is：win は動詞の原形なので Will。
+I [won't] tell anyone.｜だれにも言いません。｜willn't：will not の短縮形は won't。｜am not：tell は原形なので won't。
+Will you be free tonight? — No, I [won't].｜今夜はひまですか。— いいえ。｜don't：Will で聞かれたら will で答える。｜am not：Will で聞かれたら will で答える。
+We will [have] a test next week.｜来週テストがあります。｜has：will のあとの動詞は原形。｜had：will のあとの動詞は原形。
+My brother [will be] fifteen next year.｜弟は来年15歳になります。｜will is：will のあとは原形 be。｜was：next year があるので未来の文。
+## 69 There is | There is / are 〜
+There [is] a cat under the table.｜テーブルの下に猫がいます。｜are：a cat は単数なので is。｜has：「〜がある、いる」は There is。
+There [are] two parks near my house.｜家の近くに公園が2つあります。｜is：two parks は複数なので are。｜have：「〜がある」は There are。
+[Is] there a bank around here?｜このあたりに銀行はありますか。｜Are：a bank は単数なので Is。｜Does：There is の疑問文は Is there。
+There [was] a big tree here ten years ago.｜10年前、ここに大きな木がありました。｜is：ten years ago があるので過去形。｜were：a big tree は単数なので was。
+There [aren't] any students in the room.｜部屋に生徒は1人もいません。｜isn't：students は複数なので aren't。｜don't：There are の否定は aren't。
+Are there any books on the desk? — Yes, there [are].｜机の上に本はありますか。— はい、あります。｜is：books は複数なので are。｜do：Are there で聞かれたら there are で答える。
+There [were] many people at the festival yesterday.｜昨日、祭りにはたくさんの人がいました。｜was：people は複数なので were。｜are：yesterday があるので過去形。
+How many rooms [are there] in your house?｜家にはいくつ部屋がありますか。｜there are：疑問文なので are there の順。｜is there：rooms は複数なので are there。
+## 70 接続詞① | 接続詞①（when / if / because）
+[When] I got home, my mother was cooking.｜家に着いたとき、母は料理をしていました。｜If：if は「もし〜なら」。｜Because：because は「〜なので」。
+[If] it rains tomorrow, I will stay home.｜もし明日雨なら、家にいます。｜When：確かでない条件は if。｜But：but は「しかし」。
+I was late [because] I missed the bus.｜バスに乗りおくれたので、遅刻しました。｜so：so のあとには結果がくる。｜if：if は「もし〜なら」。
+If it [is] sunny, let's go hiking.｜晴れたら、ハイキングに行こう。｜will be：条件を表す if のあとは、未来のことも現在形。｜be：主語 it に合わせて is。
+I was tired, [so] I went to bed early.｜疲れていたので、早く寝ました。｜because：because のあとには理由がくる。｜or：or は「または」。
+Wash your hands [before] you eat.｜食べる前に手を洗いなさい。｜after：after は「〜したあとで」。｜because：because は「〜なので」。
+Call me when you [arrive] at the station.｜駅に着いたら電話して。｜will arrive：時を表す when のあとは、未来のことも現在形。｜arriving：主語 you のあとには動詞が必要。
+Hurry up, [or] you will miss the train.｜急がないと、電車に乗りおくれるよ。｜and：命令文＋and は「そうすれば」。｜so：命令文＋or で「そうしないと」。
+## 71 接続詞② that | 接続詞②（that など）
+I think [that] this book is interesting.｜この本はおもしろいと思います。｜what：「〜ということ」は that。｜when：when は「〜のとき」。
+I [hope that] you will get well soon.｜早くよくなるといいですね。｜hope to：あとに「主語＋動詞」が続くので that。｜hope for：あとに「主語＋動詞」が続くので that。
+Do you know [that] he can speak French?｜彼がフランス語を話せることを知っていますか。｜who：「〜ということ」は that。｜because：because は「〜なので」。
+I'm [sure that] she will win.｜きっと彼女が勝つと思います。｜sure of：あとに「主語＋動詞」が続くので that。｜sure to：I'm sure to win だと「私が勝つ」。あとに文は置けない。
+I'm glad [that] you like it.｜気に入ってもらえてうれしいです。｜what：うれしい理由を続けるときは that。｜to：to のあとは動詞の原形。
+He says [he is] busy.｜彼は忙しいと言っています。｜him is：that のあとの文の主語は he。｜is he：that のあとは「主語＋動詞」の順。
+[Though] it was raining, we played soccer.｜雨が降っていたけれど、サッカーをしました。｜Because：because は「〜なので」。｜If：if は「もし〜なら」。
+I don't think [he is] angry.｜彼は怒っていないと思います。｜is he：that のあとは「主語＋動詞」の順。｜his：「主語＋動詞」が必要。
+## 72 文型① | 文型①（look / become / give）
+You [look] tired today.｜今日は疲れているように見えます。｜look at：look at は「〜を見る」。形容詞の前は look。｜see：see は「〜が見える」。「〜に見える」は look。
+She [became] a doctor.｜彼女は医者になりました。｜looked：look のあとは形容詞。名詞なら look like。｜gave：give は「あたえる」。
+This soup [tastes] good.｜このスープはおいしいです。｜tastes like：like のあとは名詞。｜eats：スープは「食べる」ことをしない。「〜な味がする」は taste。
+He gave [me a present].｜彼は私にプレゼントをくれました。｜a present me：「人＋もの」の順。｜my a present：「私に」は me。
+I will show [you my photos].｜写真を見せましょう。｜my photos you：「人＋もの」の順。｜your my photos：「あなたに」は you。
+She teaches English [to] us.｜彼女は私たちに英語を教えています。｜for：teach は to を使う。｜at：「人に」は to。
+My father made a chair [for] me.｜父は私にいすを作ってくれました。｜to：make や buy は for を使う。｜of：「〜のために」は for。
+That [sounds] interesting.｜それはおもしろそうですね。｜hears：「〜に聞こえる」は sound。｜sounds like：like のあとは名詞。形容詞の前は sound。
+## 73 文型② | 文型②（call / make / want 人 to）
+We [call him] Ken.｜私たちは彼をケンと呼びます。｜call he：call のあとは目的格 him。｜call to him：「AをBと呼ぶ」は call A B。
+The news made [me happy].｜その知らせは私をうれしくさせました。｜happy me：「make＋人＋形容詞」の順。｜me happily：「〜の状態にする」は形容詞。
+They named [the dog] Hana.｜彼らはその犬をハナと名づけました。｜to the dog：「AをBと名づける」は name A B。｜the dog's：the dog's は「その犬の」。
+Please keep [the door open].｜ドアを開けたままにしてください。｜open the door：「keep＋もの＋形容詞」の順。｜the door opens：keep A B のBは形容詞 open。
+I want you [to come] with me.｜いっしょに来てほしいです。｜come：「want＋人＋to 動詞の原形」。｜coming：「want＋人＋to 動詞の原形」。
+My mother told me [to clean] my room.｜母は私に部屋をそうじするように言いました。｜clean：「tell＋人＋to 動詞の原形」。｜cleaned：「tell＋人＋to 動詞の原形」。
+She asked [me to] help her.｜彼女は私に手伝ってくれるようたのみました。｜to me：「ask＋人＋to 動詞の原形」の順。｜my to：「私に」は me。
+Let me [introduce] myself.｜自己紹介をさせてください。｜to introduce：「let＋人＋動詞の原形」。to は不要。｜introducing：「let＋人＋動詞の原形」。

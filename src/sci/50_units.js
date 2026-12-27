@@ -34,5 +34,6 @@ const units=[
 ];
 // 問題を作る（MATH.make と同じ。変な選択肢が出ないよう作り直しつき）
 function make(fn){ for(let i=0;i<20;i++){ try{ const g=fn(); if(g&&(g.opts||g.wrongs.length>=3)&&!g.wrongs.some(w=>w.v===g.ans)) return g; }catch(e){} } return fn(); }
+if(LG===0) units.push(...U23);   // 中2・中3は日本語だけ（45_g23.js）
 return {units,make};
 })();
