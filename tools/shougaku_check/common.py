@@ -1,6 +1,6 @@
 import http.server,threading,os,sys,json,datetime
 from playwright.sync_api import sync_playwright
-NEW=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))));OLD=os.path.expanduser('~/projects/45tools/study');O=os.environ.get('SHOT','/tmp/study-shot');os.makedirs(O,exist_ok=True);root={'d':NEW};bad=[]
+NEW=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))));OLD=os.environ.get('OLD') or os.path.expanduser('~/projects/45tools/study');O=os.environ.get('SHOT','/tmp/study-shot');os.makedirs(O,exist_ok=True);root={'d':NEW};bad=[]
 class H(http.server.SimpleHTTPRequestHandler):
     def translate_path(s,p): return os.path.join(root['d'],p.split('?')[0].lstrip('/') or 'index.html')
     def log_message(s,*a): pass
