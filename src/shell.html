@@ -18,16 +18,16 @@
 :root{
   --bg:#FFF6EE; --dot:#FBE6D4; --panel:#FFFFFF; --ink:#2A2233; --muted:#6F6680; --line:#F0DDCC; --soft:#FFF1E6;
   --strong:#2A2233; --strong-ink:#FFFFFF; --danger:#E5484D; --star:#FFB21E; --ok:#1DA563;
-  --c-quiz:#F26B1D; --c-listen:#2F6FEB; --c-memo:#9B5CF6; --c-inf:#E5484D; --c-math:#12A594; --c-sci:#3E9B3A; --c-soc:#C06A1F; --c-jpn:#B83A5E; --c-mus:#8A4FD0; --c-art:#C2447F; --c-hpe:#2F7FC1; --c-tec:#5B7A1F;
+  --c-quiz:#F26B1D; --c-listen:#2F6FEB; --c-memo:#9B5CF6; --c-inf:#E5484D; --c-math:#12A594; --c-sci:#3E9B3A; --c-soc:#C06A1F; --c-jpn:#B83A5E; --c-ekan:#23769A; --c-mus:#8A4FD0; --c-art:#C2447F; --c-hpe:#2F7FC1; --c-tec:#5B7A1F;
   --h0:#E9E2EE; --h1:#F2857A; --h2:#FFB45C; --h3:#F2D24B; --h4:#4CC27F;
   --accent:#F26B1D; --accent-ink:#FFFFFF;
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#17141D; --dot:#221D2B; --panel:#211C29; --ink:#F2EEF7; --muted:#A99FB8; --line:#3A3246; --soft:#2B2434; --strong:#F2EEF7; --strong-ink:#17141D;
-    --danger:#FF6B6F; --star:#FFC23D; --ok:#3CCB84; --c-quiz:#FF8A45; --c-listen:#6E9BFF; --c-memo:#B38BFF; --c-inf:#FF6B6F; --c-math:#2CC4AE; --c-sci:#6CC665; --c-soc:#EFA25A; --c-jpn:#F07FA0; --c-mus:#B98CF2; --c-art:#F08CBC; --c-hpe:#74B6F0; --c-tec:#A8C765;
+    --danger:#FF6B6F; --star:#FFC23D; --ok:#3CCB84; --c-quiz:#FF8A45; --c-listen:#6E9BFF; --c-memo:#B38BFF; --c-inf:#FF6B6F; --c-math:#2CC4AE; --c-sci:#6CC665; --c-soc:#EFA25A; --c-jpn:#F07FA0; --c-ekan:#56B4DA; --c-mus:#B98CF2; --c-art:#F08CBC; --c-hpe:#74B6F0; --c-tec:#A8C765;
     --h0:#332B3E; --h1:#C9574F; --h2:#D98A35; --h3:#C9AA2E; --h4:#2FA466; --accent:#FF8A45; color-scheme:dark; }
 }
-body[data-g="listen"]{--accent:var(--c-listen)} body[data-g="memo"]{--accent:var(--c-memo)} body[data-g="inf"]{--accent:var(--c-inf)} body[data-g="math"]{--accent:var(--c-math)} body[data-g="sci"]{--accent:var(--c-sci)} body[data-g="soc"]{--accent:var(--c-soc)} body[data-g="jpn"]{--accent:var(--c-jpn)} body[data-g="mus"]{--accent:var(--c-mus)} body[data-g="art"]{--accent:var(--c-art)} body[data-g="hpe"]{--accent:var(--c-hpe)} body[data-g="tec"]{--accent:var(--c-tec)}
+body[data-g="listen"]{--accent:var(--c-listen)} body[data-g="memo"]{--accent:var(--c-memo)} body[data-g="inf"]{--accent:var(--c-inf)} body[data-g="math"]{--accent:var(--c-math)} body[data-g="sci"]{--accent:var(--c-sci)} body[data-g="soc"]{--accent:var(--c-soc)} body[data-g="jpn"]{--accent:var(--c-jpn)} body[data-g="ekan"]{--accent:var(--c-ekan)} body[data-g="mus"]{--accent:var(--c-mus)} body[data-g="art"]{--accent:var(--c-art)} body[data-g="hpe"]{--accent:var(--c-hpe)} body[data-g="tec"]{--accent:var(--c-tec)}
 #subjSeg.many{display:grid;grid-template-columns:repeat(5,1fr)} #subjSeg.many button{min-width:0;padding:0 2px;font-size:13px}
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%;background:var(--bg);height:100%;overflow:hidden}
@@ -218,6 +218,17 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 .mode button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .dock{flex:none;display:flex;justify-content:center;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
 .dock .btn{flex:1;max-width:420px}
+.lvseg{flex:none;margin:0 0 0 4px} .lvseg button{min-height:36px;padding:0 10px;font-size:13px;white-space:nowrap}
+.misb{width:100%;justify-content:center;margin-top:6px;white-space:normal;line-height:1.3;padding:6px 12px} .misb small{font-size:11.5px;color:var(--muted);font-weight:700} .misb.none{color:var(--muted);border-color:var(--line)}
+#egSeg button{padding:0 2px;min-width:0}
+.kt{color:var(--accent);border-bottom:3px solid var(--accent);font-weight:800} .qm ruby rt{font-size:.5em;font-weight:700} .qm small{font-size:.75em}
+.wr{flex:1;min-height:140px;margin-top:8px;display:grid;place-items:center;container-type:size} #kc{width:min(100cqw,100cqh);height:min(100cqw,100cqh);background:var(--panel);border:2px solid var(--line);border-radius:14px;touch-action:none;display:block}
+.wm{flex:none;height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12.5px;line-height:1.35;font-weight:700} .wm span{word-break:auto-phrase} .wm b{font-size:min(16px,4.3vw)} .wm .ok{color:var(--ok)} .wm .ng{color:var(--danger)} .wm .mid{color:var(--accent)} .wm small{font-size:11.5px;color:var(--muted)}
+.kself{display:flex;align-items:center;gap:6px;min-height:36px} .kself input{width:20px;height:20px;accent-color:var(--accent)}
+body[data-g="ekan"] .dock .btn,.dock:has(#kNo) .btn,.dock:has(#kRe) .btn{min-width:0;padding:0 4px} .dock:has(#kNo){gap:6px} .dock #kNo{flex:1.35}
+@media (max-height:600px){ .wm{height:58px} .wm small{font-size:10.5px} .kself{min-height:32px} .wr{margin-top:6px} }
+@media (max-height:480px) and (orientation:landscape){ .qbody:has(.wr){display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:0 10px;overflow:hidden} .qbody:has(.wr) .wr{grid-column:2;grid-row:1/3;min-height:0;margin:0} }
+.kpn{letter-spacing:.12em;font-size:15px!important;color:var(--ink)!important} .ksn{font-size:14px;font-weight:700} .ksn b{font-size:24px} .ksr{display:flex;gap:14px;align-items:center;padding:8px 4px;border-bottom:1px dashed var(--line);font-size:14px} .ksr b{width:3em}
 
 /* 反対語めくり */
 .mgrid{display:grid;grid-auto-rows:1fr;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px auto 0;width:100%;max-width:440px}
@@ -294,6 +305,7 @@ label.mi>span{flex:0 0 auto;max-width:58%}
 <div class="bar">
   <button class="btn icon" id="backBtn" aria-label="back" hidden><i class="ic" data-ic="back"></i></button>
   <div class="brand" id="brand"><i>45</i>Study</div>
+  <div class="seg lvseg" id="lvSeg" hidden><button data-lv="jh">中学</button><button data-lv="es">小学校</button></div>
   <div class="ttl" id="barTitle"></div>
   <div class="sp"></div>
   <button class="btn icon" id="menuBtn" aria-label="menu" aria-expanded="false"><i class="ic" data-ic="menu"></i></button>
@@ -327,9 +339,11 @@ label.mi>span{flex:0 0 auto;max-width:58%}
   <!-- ホーム -->
   <section data-pane="home" class="home">
     <div class="seg subj" id="subjSeg" hidden></div>
+    <div class="seg subj" id="egSeg" hidden></div>
     <div class="card today">
       <h3><i class="ic" data-ic="sun"></i><span data-i="todayTitle"></span></h3>
       <div id="todayList"></div>
+      <button class="btn line misb" id="misBtn"></button>
     </div>
     <div class="card more">
       <h3><i class="ic" data-ic="play"></i><span data-i="moreTitle"></span></h3>
@@ -337,7 +351,7 @@ label.mi>span{flex:0 0 auto;max-width:58%}
       <div class="games" id="games"></div>
       <div class="hbtns">
         <button class="btn line" id="toUnits"><i class="ic" data-ic="map"></i><span data-i="byUnit"></span></button>
-        <button class="btn line" id="toMix" style="--accent:var(--c-inf)"><i class="ic" data-ic="inf"></i><span data-i="mix"></span></button>
+        <button class="btn line" id="toMix" style="--accent:var(--c-inf)"><i class="ic" data-ic="inf"></i><span id="mixLbl" data-i="mix"></span></button>
       </div>
     </div>
     <div class="hrow">
@@ -420,9 +434,10 @@ label.mi>span{flex:0 0 auto;max-width:58%}
 <script>/* 社会：簡体字は soc_zh.js（build.py が変換） */(()=>{ let l=null; try{ l=JSON.parse(localStorage.getItem("s_lang")); }catch(e){} const n=(navigator.language||"").toLowerCase(); const zh=l?l==="zh":n.startsWith("zh")&&!/(tw|hk|mo|hant)/.test(n); document.write('<script src="'+(zh?"soc_zh.js":"soc.js")+'?v={{VER}}"><\/script>'); })();</script>
 <script src="jpn.js?v={{VER}}"></script><!-- 国語は簡体字に変換しない（日本語の漢字まで変わるため）。簡体字の人にも繁体字の説明が出る -->
 <script src="skl.js?v={{VER}}"></script>
+<script src="ele.js?v={{VER}}"></script><!-- 小学校（日本語だけ）。漢字の形のデータ kanst.js は書き取りを始めたときに読む -->
 <script>
 /* ===== 設定 ===== */
-const APP_VER="2026.12.27-5";
+const APP_VER="2026.12.28-1";
 const RELEASE="2026-11-29T07:00:00+09:00";   // この時刻まではお知らせだけ（?preview=1 で中を見られる）
 const SUPPORT_URL="https://ofuse.me/45tools";
 const CHANNEL_URL="https://www.youtube.com/@Isensei_Lab/playlists";  // 伊先生Labの再生リスト一覧
@@ -453,6 +468,7 @@ const ICONS={
  map:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
  inf:'<path d="M12 12C9.6 8.6 8 7.2 6 7.2a4.8 4.8 0 0 0 0 9.6c2 0 3.6-1.4 6-4.8s4-4.8 6-4.8a4.8 4.8 0 0 1 4.6 3.4" stroke-width="2.8"/><path d="M12 12c2.4 3.4 4 4.8 6 4.8" stroke-width="2.8"/><path d="M23.2 7.2l-.5 3.6-3.5-1" stroke-width="2.4"/>',
  play:'<path d="M8 5.2v13.6L19 12z" fill="currentColor"/>',
+ write:'<path d="M4 20l1-4.200L16.200 4.600a1.700 1.700 0 0 1 2.400 0l.800.800a1.700 1.700 0 0 1 0 2.400L8.200 19z"/><path d="M14 7l3 3"/><path d="M13 20h7"/>',
  repeat:'<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.6 4.6v3.8h-3.8"/>',
  next:'<path d="M5 12h14M13 6l6 6-6 6"/>',
  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
@@ -469,7 +485,7 @@ function paintIcons(r=document){ r.querySelectorAll("[data-ic]").forEach(el=>{ e
 
 /* ===== 文言 ===== */
 const I18N={
- ja:{mdTitle:"メダル",mdAll:"全部見る",mdB:"銅",mdS:"銀",mdG:"金",mdg1:"中1",mdg2:"中2",mdg3:"中3",mdgx:"共通",mdTalk:"会話",mdNextS:"{g}の{m}まで あと★{n}こ",mdNextG:"{g}の金まで あと満点{n}こ",mdSubjAll:"この教科のメダルは全部そろいました！",mdRuleB:"半分のPartで★（8割以上）",mdRuleS:"全部のPartで★（8割以上）",mdRuleG:"全部のPartで満点",mdOf:"コンプリートまで あと{n}こ",mdDone:"コンプリート達成！ 全部のメダルを集めました",mdGet:"{g} {m}メダル獲得！",mdPast:"これまでの記録でメダル{n}こ獲得！",mdKeep:"一度とったメダルは消えません。Partは「すすみ具合」のタイルや「単元で選ぶ」から遊べます。",todayTitle:"今日の1分",moreTitle:"まとめて勉強する",moreNext:"続きから",moreWeak:"苦手をもう一度",streak:"連続",days:"日",progTitle:"すすみ具合",progSum:"★{a}/{b}　遊んだ{c}",infBest:"∞ 最高",gQuiz:"2秒クイズ",gListen:"聞いて埋める",gMemo:"反対語めくり",
+ ja:{qk_yomi:"色のついた漢字の読みは？",qkKaki:"色のついたところを漢字で書こう",sEkan:"漢字",gEkan:"漢字",gKaki:"書き取り",gYomi:"漢字の読み",mixEs:"学年ミックス",planEs:"つぎのPart",misT:"まちがい復習",misN:"{n}問（{s}）",misNext:"次は{d}に{n}問",misNone:"まちがえた問題はありません",mdTitle:"メダル",mdAll:"全部見る",mdB:"銅",mdS:"銀",mdG:"金",mdg1:"中1",mdg2:"中2",mdg3:"中3",mdgx:"共通",mdTalk:"会話",mdNextS:"{g}の{m}まで あと★{n}こ",mdNextG:"{g}の金まで あと満点{n}こ",mdSubjAll:"この教科のメダルは全部そろいました！",mdRuleB:"半分のPartで★（8割以上）",mdRuleS:"全部のPartで★（8割以上）",mdRuleG:"全部のPartで満点",mdOf:"コンプリートまで あと{n}こ",mdDone:"コンプリート達成！ 全部のメダルを集めました",mdGet:"{g} {m}メダル獲得！",mdPast:"これまでの記録でメダル{n}こ獲得！",mdKeep:"一度とったメダルは消えません。Partは「すすみ具合」のタイルや「単元で選ぶ」から遊べます。",todayTitle:"今日の1分",moreTitle:"まとめて勉強する",moreNext:"続きから",moreWeak:"苦手をもう一度",streak:"連続",days:"日",progTitle:"すすみ具合",progSum:"★{a}/{b}　遊んだ{c}",infBest:"∞ 最高",gQuiz:"2秒クイズ",gListen:"聞いて埋める",gMemo:"反対語めくり",
   byUnit:"単元で選ぶ",mix:"入試ミックス",free:"登録不要・広告なし・記録はこの端末の中だけ",byUnitTab:"単元で",byPartTab:"動画のPart番号で",
   sEn:"英語",sMath:"数学",sSci:"理科",gLife:"生命（生物）",gPart:"粒子（物質）",gEne:"エネルギー（光・音・力）",gEarth:"地球（大地）",gSort:"なかま分け",sJpn:"国語",sMus:"音楽",sArt:"美術",sHpe:"保体",sTec:"技・家",fullOn:"先行表示をオンにしました（公開前の単元も全部出ます）",fullOff:"先行表示をオフにしました",gKotoba:"漢字・語句",gBunpo:"文法",gKoten:"古典",gY1:"中1",gY2:"中2",gY3:"中3",gKana:"かなづかい変換",unitLeadJpn:"まちがえると、選んだ答えがなぜちがうかが出ます。教科書の文章は使わず、問題はアプリのオリジナルです。",unitLeadKana:"歴史的仮名遣いと現代仮名遣いのカードが表向きに並びます。組になる2枚を続けてタップしよう（Partを選んでスタート）。",sSoc:"社会",gGeo:"地理",gHist:"歴史",gPair:"組み合わせカード",gKaruta:"カルタ",unitLeadKaruta:"上の読み札を見て、下に並んだ取り札から組になる1枚をすばやく取ろう。まちがえるとお手つき（Partを選んでスタート）。",karRead:"読み札",karTap:"読み札に合う取り札をタップ",karNo:"お手つき！「{a}」の札は「{b}」",karMiss:"お手つき",karN:"札の数",unitLeadSoc:"まちがえると、選んだ答えがなぜちがうかが出ます。時差などの計算問題は数字が毎回かわります。",unitLeadPair:"カードはすべて表向き。組になる2枚を続けてタップしよう（Partを選んでスタート）。まちがえると正しい組が出ます。",pairTap:"組になる2枚をタップしよう",pairNo:"ちがいます。「{a}」と組になるのは「{b}」",pairMiss:"まちがえた回数",pairN:"組の数",unitLeadSci:"図を見て答える問題が多めです。まちがえると、選んだ答えがなぜちがうかが出ます。計算問題の数字は毎回かわります。",unitLeadSort:"出てくることばを、2つのなかまのどちらかにすばやく分けよう（1問6秒）。",qk_sort:"どっちのなかま？",gA1:"数と式（1年）",gB1:"図形（1年）",gC1:"関数（1年）",gD1:"データの活用（1年）",gA2:"数と式（2年）",gB2:"図形（2年）",gC2:"関数（2年）",gD2:"データの活用（2年）",gA3:"数と式（3年）",gB3:"図形（3年）",gC3:"関数（3年）",gD3:"データの活用（3年）",gTf:"○×クイズ",gMc:"4択",modeMc:"4択で解く",modeTf:"○×で解く",unitLeadMath:"暗算で解ける数にしてあります（紙はいりません）。まちがえると、どこでまちがえたかが出ます。問題の数字は毎回かわります。",qkM:"答えを選ぼう",qk_calc:"計算しよう",qk_expr:"計算しよう",qk_note:"文字式で表すと？",qk_sub:"式の値は？",qk_eq:"方程式を解こう（x の値は？）",qk_word:"あてはまるものは？",qk_sys:"連立方程式を解こう",qk_trans:"式を変形しよう",qk_fig:"図や表を見て答えよう",qkTf:"正しい？",tfTrue:"正しいです。",ansIs2:"答え：",how2:"解き方：",
   gVoc:"語い",gGram:"文法",gTalk:"会話",grade:"学年の目安 {g}年",grade13:"学年の目安 1〜3年",parts:"Part {a}〜{b}",stamps:"スタンプ {a}/{b}",acc:"正答率",best:"最高",
@@ -493,11 +509,11 @@ const I18N={
   rev:"日本語→英語",
   howTitle:"45 Study の使い方",
   how:"<p>YouTube「伊先生Lab」の英語ショートと<b>同じ番号・同じ文</b>で遊べる、1日1分の学習ゲームです。登録はいらず、記録はこの端末の中だけに保存されます。</p><h3>⚡ 2秒クイズ</h3>単語を見て、2秒で意味を選びます。動画と同じテンポで「すぐ思い出せる」まで練習できます。前回の自分の結果（○×）が上に出るので、前回の自分と勝負しよう。<h3>🎧 聞いて埋める</h3>英文を聞いて（　）に入る語句を選びます。まちがえると、えらんだ答えがなぜちがうのかが出ます。<h3>🃏 反対語めくり</h3>big ⇔ small のような反対の意味の2枚をそろえる神経衰弱です。<h3>∞ 無限モード・入試ミックス</h3>まちがえるまで続きます。入試ミックスは、遊んだことのある単元をまぜて出します（入試ではどの文法を使うか自分で見分ける力が必要です）。<h3>今日の1分・1周プラン・復習</h3>ホームには、その日に動画で公開された回、入試日から逆算した「今日やる単元」、まちがえた問題の復習（1日・3日・1週間後）が出ます。<h3>苦手マップ・スタンプ</h3>「単元で選ぶ」の色は正答率です。8割以上とれたPartにはスタンプ（★）がつきます。<h3>メダル</h3>教科と学年ごとに、半分のPartで★なら銅、全部のPartで★なら銀、全部のPartで満点なら金のメダルがもらえます。<h3>日本語→英語</h3>メニューで切り替えると、日本語を見て英語を選ぶ問題になります。<h3>記録のバックアップ</h3>記録はこの端末の中だけにあります。メニューの「記録のバックアップ」で、コードやファイルに保存して、機種変更のときにもどせます。",
-  src:"<p><b>単元の並びと名前</b>：文部科学省「中学校学習指導要領（平成29年告示）解説 外国語編」第2章第2節「英語」2 内容 の項目に合わせています。学習指導要領は文法事項を3学年まとめて示しているため、「学年の目安」は一般的な学習の順をもとにしたものです。</p><p><b>問題文</b>：伊先生Labのオリジナルです（教科書の文章は使っていません）。名言・ことわざは出典を表示しています。</p><p><b>音声</b>：Microsoft Edge の読み上げ音声で作った、動画と同じ音声です。</p><p><b>数学</b>：単元の並びは「中学校学習指導要領（平成29年告示）」数学 第1学年・第2学年（それぞれ A 数と式・B 図形・C 関数・D データの活用）に合わせています。問題はアプリがその場で作るオリジナルです。</p><p><b>理科</b>：単元の並びは「中学校学習指導要領（平成29年告示）」理科 第1学年（第1分野(1)(2)・第2分野(1)(2)）に合わせ、教科書でよく使われる順（生物→物質→光・音・力→大地）にしています。問題と図はアプリがその場で作るオリジナルです。</p><p><b>国語</b>：単元の並びは「中学校学習指導要領（平成29年告示）」国語 第1学年〔知識及び技能〕(1)・(3) に合わせています。教科書の文章は使っていません。古典の書き出しは、作品そのもの（著作権の保護期間が終わったもの）から短く引いています。文法は学校文法（文節・単語・品詞）によります。</p><p><b>社会</b>：単元の並びは「中学校学習指導要領（平成29年告示）」社会 地理的分野 A(1)・B(1)(2)、歴史的分野 B(1)(2) に合わせています（中1でよく学ぶ範囲）。領土については、学習指導要領と教科書に示された日本政府の立場で出題しています。雨温図は各気候の典型的な形を示したもので、実在の都市のデータではありません。</p><p><a href=\"https://www.mext.go.jp/content/20210531-mxt_kyoiku01-100002608_010.pdf\" target=\"_blank\" rel=\"noopener\">学習指導要領 解説 外国語編（PDF）</a></p>",
+  src:"<p><b>小学校の漢字</b>：字は小学校学習指導要領（平成29年告示）の学年別漢字配当表1,026字、読みは文部科学省「音訓の小・中・高等学校段階別割り振り表」に合わせています。例文はオリジナルです。</p><p><b>漢字の形と筆順のデータ</b>：<a href='https://kanjivg.tagaini.net/' target='_blank' rel='noopener'>KanjiVG</a> © Ulrich Apel（<a href='https://creativecommons.org/licenses/by-sa/3.0/deed.ja' target='_blank' rel='noopener'>CC BY-SA 3.0</a>）を点の列に加工して使っています。加工したデータ（kanst.js）も同じ条件です。書き取りの判定はこの端末の中だけで行い、書いた線はどこにも送りません。</p><p><b>単元の並びと名前</b>：文部科学省「中学校学習指導要領（平成29年告示）解説 外国語編」第2章第2節「英語」2 内容 の項目に合わせています。学習指導要領は文法事項を3学年まとめて示しているため、「学年の目安」は一般的な学習の順をもとにしたものです。</p><p><b>問題文</b>：伊先生Labのオリジナルです（教科書の文章は使っていません）。名言・ことわざは出典を表示しています。</p><p><b>音声</b>：Microsoft Edge の読み上げ音声で作った、動画と同じ音声です。</p><p><b>数学</b>：単元の並びは「中学校学習指導要領（平成29年告示）」数学 第1学年・第2学年（それぞれ A 数と式・B 図形・C 関数・D データの活用）に合わせています。問題はアプリがその場で作るオリジナルです。</p><p><b>理科</b>：単元の並びは「中学校学習指導要領（平成29年告示）」理科 第1学年（第1分野(1)(2)・第2分野(1)(2)）に合わせ、教科書でよく使われる順（生物→物質→光・音・力→大地）にしています。問題と図はアプリがその場で作るオリジナルです。</p><p><b>国語</b>：単元の並びは「中学校学習指導要領（平成29年告示）」国語 第1学年〔知識及び技能〕(1)・(3) に合わせています。教科書の文章は使っていません。古典の書き出しは、作品そのもの（著作権の保護期間が終わったもの）から短く引いています。文法は学校文法（文節・単語・品詞）によります。</p><p><b>社会</b>：単元の並びは「中学校学習指導要領（平成29年告示）」社会 地理的分野 A(1)・B(1)(2)、歴史的分野 B(1)(2) に合わせています（中1でよく学ぶ範囲）。領土については、学習指導要領と教科書に示された日本政府の立場で出題しています。雨温図は各気候の典型的な形を示したもので、実在の都市のデータではありません。</p><p><a href=\"https://www.mext.go.jp/content/20210531-mxt_kyoiku01-100002608_010.pdf\" target=\"_blank\" rel=\"noopener\">学習指導要領 解説 外国語編（PDF）</a></p>",
   bkTitle:"記録のバックアップ",bkSave:"記録を保存する",bkLoad:"保存した記録をもどす",bkCopy:"コードをコピー",bkFileBtn:"ファイルに保存",bkOpen:"ファイルを開く",bkRestore:"もどす",bkInfo:"<p>記録はこの端末のブラウザの中だけにあります（サーバーには送りません）。<b>機種変更・ブラウザのデータ消去</b>で消えるので、ときどき保存しておきましょう。コードはメモやLINEの自分あてなどに貼っておけます。</p>",bkHome:"<p class=\"hint\">iPhoneのSafariは、7日間開かないと記録を消すことがあります。共有ボタン →「ホーム画面に追加」から開くと消えにくくなります。</p>",bkPersist:"この端末の「消えにくい設定」：{v}",bkLast:"前回の保存：{d}",bkNever:"まだ保存していません",bkCopied:"コードをコピーしました",bkBad:"記録のコードではないようです",bkAsk:"今の記録を、保存した記録（{d}）に置きかえます。もう一度「もどす」を押してください",bkDone:"記録をもどしました",bkRemind:"記録のバックアップ",bkRemindSub:"{n}日保存していません（機種変更などにそなえて）",bkGo:"保存",homeHint:"ホーム画面に追加すると、記録が消えにくくなります",
   shareTxt:"45 Study {u} {s}",
  },
- en:{mdTitle:"Medals",mdAll:"See all",mdB:"Bronze",mdS:"Silver",mdG:"Gold",mdg1:"Grade 7",mdg2:"Grade 8",mdg3:"Grade 9",mdgx:"All grades",mdTalk:"Conversation",mdNextS:"{g} {m}: {n} more ★",mdNextG:"{g} Gold: {n} more perfect scores",mdSubjAll:"You have every medal in this subject!",mdRuleB:"★ (80%+) in half of the Parts",mdRuleS:"★ (80%+) in every Part",mdRuleG:"Perfect score in every Part",mdOf:"{n} more to complete",mdDone:"Complete! You have every medal",mdGet:"{g}: {m} medal!",mdPast:"{n} medals from your past records!",mdKeep:"Medals you earn never disappear. Play Parts from the Progress tiles or Choose by unit.",todayTitle:"Today's minute",moreTitle:"Study more",moreNext:"Next up",moreWeak:"Retry a weak Part",streak:"Streak",days:"d",progTitle:"Progress",progSum:"★{a}/{b} · played {c}",infBest:"∞ Best",gQuiz:"2-sec Quiz",gListen:"Listen & Fill",gMemo:"Opposites",
+ en:{misT:"Review mistakes",misN:"{n} ({s})",misNext:"Next: {n} on {d}",misNone:"No mistakes to review",mdTitle:"Medals",mdAll:"See all",mdB:"Bronze",mdS:"Silver",mdG:"Gold",mdg1:"Grade 7",mdg2:"Grade 8",mdg3:"Grade 9",mdgx:"All grades",mdTalk:"Conversation",mdNextS:"{g} {m}: {n} more ★",mdNextG:"{g} Gold: {n} more perfect scores",mdSubjAll:"You have every medal in this subject!",mdRuleB:"★ (80%+) in half of the Parts",mdRuleS:"★ (80%+) in every Part",mdRuleG:"Perfect score in every Part",mdOf:"{n} more to complete",mdDone:"Complete! You have every medal",mdGet:"{g}: {m} medal!",mdPast:"{n} medals from your past records!",mdKeep:"Medals you earn never disappear. Play Parts from the Progress tiles or Choose by unit.",todayTitle:"Today's minute",moreTitle:"Study more",moreNext:"Next up",moreWeak:"Retry a weak Part",streak:"Streak",days:"d",progTitle:"Progress",progSum:"★{a}/{b} · played {c}",infBest:"∞ Best",gQuiz:"2-sec Quiz",gListen:"Listen & Fill",gMemo:"Opposites",
   byUnit:"Choose a unit",mix:"Exam mix",free:"No sign-up · no ads · records stay on this device",byUnitTab:"By unit",byPartTab:"By video Part",
   sEn:"English",sMath:"Math",sSci:"Science",gLife:"Life (biology)",gPart:"Particles (matter)",gEne:"Energy (light, sound, force)",gEarth:"Earth (geology)",gSort:"Sort it!",sJpn:"Japanese",sMus:"Music",sArt:"Art",sHpe:"PE",sTec:"Tech",fullOn:"Early access on",fullOff:"Early access off",gKotoba:"Kanji & words",gBunpo:"Grammar",gKoten:"Classics",gY1:"Grade 7",gY2:"Grade 8",gY3:"Grade 9",gKana:"Kana spelling",unitLeadJpn:"Wrong answers explain why. Japanese words stay in Japanese; instructions and explanations are in English.",unitLeadKana:"Cards show old (historical) and modern kana spellings, all face up. Tap two that go together (pick a Part to start).",sSoc:"Social studies",gGeo:"Geography",gHist:"History",gPair:"Match pairs",gKaruta:"Karuta",unitLeadKaruta:"Read the calling card at the top, then grab the matching card below as fast as you can. A wrong tap is a fault (pick a Part to start).",karRead:"Calling card",karTap:"Tap the card that matches",karNo:"Fault! “{a}” goes with “{b}”",karMiss:"Faults",karN:"Cards",unitLeadSoc:"Wrong answers explain why. Numbers in time-zone problems change every time.",unitLeadPair:"All cards are face up. Tap two cards that go together (pick a Part to start). A miss shows the right pair.",pairTap:"Tap two cards that go together",pairNo:"Not a pair. “{a}” goes with “{b}”",pairMiss:"Misses",pairN:"Pairs",unitLeadSci:"Many questions use figures. Wrong answers explain why. Numbers in calculations change every time.",unitLeadSort:"Sort each word into one of the two groups, fast (6 seconds each).",qk_sort:"Which group?",gA1:"Numbers & algebra (G1)",gB1:"Geometry (G1)",gC1:"Functions (G1)",gD1:"Data (G1)",gA2:"Numbers & algebra (G2)",gB2:"Geometry (G2)",gC2:"Functions (G2)",gD2:"Data (G2)",gA3:"Numbers & algebra (G3)",gB3:"Geometry (G3)",gC3:"Functions (G3)",gD3:"Data (G3)",gTf:"True / False",gMc:"Choose",modeMc:"Choose the answer",modeTf:"True or false",unitLeadMath:"Numbers are small enough to solve in your head (no paper). Wrong answers show where the mistake is. Numbers change every time.",qkM:"Choose the answer",qk_calc:"Calculate",qk_expr:"Simplify",qk_note:"Write it as an expression",qk_sub:"Find the value",qk_eq:"Solve for x",qk_word:"Choose the answer",qk_sys:"Solve the system",qk_trans:"Rearrange the formula",qk_fig:"Look at the figure",qkTf:"True?",tfTrue:"This is correct.",ansIs2:"Answer: ",how2:"How: ",
   gVoc:"Vocabulary",gGram:"Grammar",gTalk:"Conversation",grade:"Grade {g} (guide)",grade13:"Grades 1–3",parts:"Part {a}–{b}",stamps:"Stamps {a}/{b}",acc:"Accuracy",best:"Best",
@@ -525,7 +541,7 @@ const I18N={
   bkTitle:"Back up records",bkSave:"Save your records",bkLoad:"Restore saved records",bkCopy:"Copy code",bkFileBtn:"Save file",bkOpen:"Open file",bkRestore:"Restore",bkInfo:"<p>Records live only in this browser (nothing is sent to a server). They are lost if you <b>change phones or clear browser data</b>, so save them now and then. You can paste the code into a note or a message to yourself.</p>",bkHome:"<p class=\"hint\">Safari on iPhone may erase records if the site is not opened for 7 days. Open it from the Home Screen (Share → Add to Home Screen) to keep them safer.</p>",bkPersist:"Keep-data setting on this device: {v}",bkLast:"Last saved: {d}",bkNever:"Not saved yet",bkCopied:"Code copied",bkBad:"This does not look like a records code",bkAsk:"Replace current records with the saved ones ({d})? Tap Restore again",bkDone:"Records restored",bkRemind:"Back up records",bkRemindSub:"Not saved for {n} days",bkGo:"Save",homeHint:"Add to Home Screen to keep your records safer",
   shareTxt:"45 Study {u} {s}",
  },
- "zh-Hant":{mdTitle:"獎牌",mdAll:"看全部",mdB:"銅",mdS:"銀",mdG:"金",mdg1:"國一",mdg2:"國二",mdg3:"國三",mdgx:"共通",mdTalk:"會話",mdNextS:"{g}{m}牌：還差★{n}個",mdNextG:"{g}金牌：還差滿分{n}個",mdSubjAll:"這一科的獎牌全部到手！",mdRuleB:"一半的Part拿到★（8成以上）",mdRuleS:"全部的Part拿到★（8成以上）",mdRuleG:"全部的Part拿到滿分",mdOf:"離全部收集還差{n}面",mdDone:"全部收集完成！",mdGet:"{g} 獲得{m}牌！",mdPast:"依照過去的紀錄，獲得{n}面獎牌！",mdKeep:"拿到的獎牌不會消失。可從「進度」的方塊或「依單元選擇」開始玩。",todayTitle:"今天的1分鐘",moreTitle:"一次多學一點",moreNext:"接著做",moreWeak:"再練一次弱點",streak:"連續",days:"天",progTitle:"進度",progSum:"★{a}/{b}・玩過{c}",infBest:"∞ 最高",gQuiz:"2秒測驗",gListen:"聽音填空",gMemo:"反義詞翻牌",
+ "zh-Hant":{misT:"錯題複習",misN:"{n}題（{s}）",misNext:"下次：{d}有{n}題",misNone:"沒有需要複習的錯題",mdTitle:"獎牌",mdAll:"看全部",mdB:"銅",mdS:"銀",mdG:"金",mdg1:"國一",mdg2:"國二",mdg3:"國三",mdgx:"共通",mdTalk:"會話",mdNextS:"{g}{m}牌：還差★{n}個",mdNextG:"{g}金牌：還差滿分{n}個",mdSubjAll:"這一科的獎牌全部到手！",mdRuleB:"一半的Part拿到★（8成以上）",mdRuleS:"全部的Part拿到★（8成以上）",mdRuleG:"全部的Part拿到滿分",mdOf:"離全部收集還差{n}面",mdDone:"全部收集完成！",mdGet:"{g} 獲得{m}牌！",mdPast:"依照過去的紀錄，獲得{n}面獎牌！",mdKeep:"拿到的獎牌不會消失。可從「進度」的方塊或「依單元選擇」開始玩。",todayTitle:"今天的1分鐘",moreTitle:"一次多學一點",moreNext:"接著做",moreWeak:"再練一次弱點",streak:"連續",days:"天",progTitle:"進度",progSum:"★{a}/{b}・玩過{c}",infBest:"∞ 最高",gQuiz:"2秒測驗",gListen:"聽音填空",gMemo:"反義詞翻牌",
   byUnit:"選擇單元",mix:"考試綜合",free:"免註冊・無廣告・紀錄只存在這台裝置",byUnitTab:"依單元",byPartTab:"依影片Part",
   sEn:"英文",sMath:"數學",sSci:"自然",gLife:"生命（生物）",gPart:"粒子（物質）",gEne:"能量（光、聲、力）",gEarth:"地球（地科）",gSort:"分類遊戲",sJpn:"國語",sMus:"音樂",sArt:"美術",sHpe:"保體",sTec:"技・家",fullOn:"已開啟搶先顯示",fullOff:"已關閉搶先顯示",gKotoba:"漢字、語句",gBunpo:"文法",gKoten:"古典",gY1:"國一",gY2:"國二",gY3:"國三",gKana:"假名拼法轉換",unitLeadJpn:"答錯會說明為什麼不對。日文的詞句保留日文，題目說明與解說以中文顯示。",unitLeadKana:"歷史假名拼法與現代假名拼法的卡片全部正面朝上。連續點選可以配對的兩張（選擇Part開始）。",sSoc:"社會",gGeo:"地理",gHist:"歷史",gPair:"配對卡",gKaruta:"歌留多",unitLeadKaruta:"看上方的讀牌，從下方排列的取牌中快速拿出配對的那一張。拿錯就是犯規（選擇Part開始）。",karRead:"讀牌",karTap:"點選與讀牌配對的取牌",karNo:"犯規！「{a}」的牌是「{b}」",karMiss:"犯規次數",karN:"牌數",unitLeadSoc:"答錯會說明為什麼不對。時差等計算題的數字每次都會變。",unitLeadPair:"卡片全部正面朝上。連續點選可以配對的兩張（選擇Part開始）。配錯會顯示正確的配對。",pairTap:"點選可以配對的兩張卡",pairNo:"不對。與「{a}」配對的是「{b}」",pairMiss:"配錯次數",pairN:"配對數",unitLeadSci:"很多題目要看圖作答。答錯會說明為什麼不對。計算題的數字每次都會變。",unitLeadSort:"把出現的詞語快速分到兩類中的一類（每題6秒）。",qk_sort:"屬於哪一類？",gA1:"數與式（1年級）",gB1:"圖形（1年級）",gC1:"函數（1年級）",gD1:"資料的運用（1年級）",gA2:"數與式（2年級）",gB2:"圖形（2年級）",gC2:"函數（2年級）",gD2:"資料的運用（2年級）",gA3:"數與式（3年級）",gB3:"圖形（3年級）",gC3:"函數（3年級）",gD3:"資料的運用（3年級）",gTf:"○×判斷",gMc:"四選一",modeMc:"四選一作答",modeTf:"用○×作答",unitLeadMath:"數字都能心算（不需要紙）。答錯會顯示錯在哪裡。題目數字每次都會變。",qkM:"選出答案",qk_calc:"計算看看",qk_expr:"化簡",qk_note:"用文字式表示",qk_sub:"求式子的值",qk_eq:"解方程式（x 是多少？）",qk_word:"選出正確的答案",qk_sys:"解聯立方程式",qk_trans:"等式變形",qk_fig:"看圖表作答",qkTf:"正確嗎？",tfTrue:"這是正確的。",ansIs2:"答案：",how2:"解法：",
   gVoc:"單字",gGram:"文法",gTalk:"會話",grade:"參考年級 {g}年級",grade13:"參考年級 1〜3年級",parts:"Part {a}〜{b}",stamps:"印章 {a}/{b}",acc:"正確率",best:"最高",
@@ -625,7 +641,7 @@ if(PREVIEW){ UNITS.push(EKAR); U[EKAR.id]=EKAR; }  // 英語のカルタは本�
 // 先行表示：公開日の前の単元も全部出す。版の番号を5回続けてタップ、または ?full=1 でオン（?full=0 でオフ）。
 // 公開日の前の単元をもう遊んだ端末は、記録が見えなくならないように自動でオンにする
 const REL={ y:{sci:"2027-01-10T07:00:00+09:00",soc:"2027-01-17T07:00:00+09:00",jpn:"2027-01-24T07:00:00+09:00"}, kiso:"2027-01-31T07:00:00+09:00" };
-const early=u=>u.vk==="kiso"?REL.kiso:/^y[123]$/.test(u.g)?REL.y[u.s]||"full":null;
+const early=u=>u.lv==="es"?"full":u.vk==="kiso"?REL.kiso:/^y[123]$/.test(u.g)?REL.y[u.s]||"full":null;
 const FULL=(()=>{ try{ const q=new URLSearchParams(location.search).get("full"); if(q!=null) store.set("s_full",q!=="0"); }catch(e){}
   if(store.get("s_full",null)==null){ const ids=Object.keys(store.get("s_part",{})).map(k=>k.split(":")[0]).concat(Object.keys(store.get("s_it",{})).map(k=>{ const m=/^m-(.+)-\d+-\d+$/.exec(k); if(m) return m[1]; const g=/^g(\d+)-/.exec(k); return g&&+g[1]>=55?"be1":""; }));
     const pre=new Set([...SCI.units,...SOC.units,...JPN.units,...UNITS].filter(early).map(u=>u.id)); if(ids.some(i=>pre.has(i))) store.set("s_full",true); }
@@ -634,17 +650,24 @@ const unitOpen=u=>{ const e=early(u); return !e||PREVIEW||FULL||(e!=="full"&&Dat
 for(let i=UNITS.length-1;i>=0;i--) if(!unitOpen(UNITS[i])){ const u=UNITS[i]; for(let k=G.length-1;k>=0;k--) if(u.parts.includes(G[k].p)){ delete IT[G[k].id]; G.splice(k,1); } delete U[u.id]; UNITS.splice(i,1); }
 // 教科：公開日が決まるまでは先行表示とプレビューだけで表示
 const SUBJECTS=[{id:"en",n:"sEn",rel:null},{id:"math",n:"sMath",rel:"2026-12-06T07:00:00+09:00"},{id:"sci",n:"sSci",rel:"2026-12-13T07:00:00+09:00"},{id:"soc",n:"sSoc",rel:"2026-12-20T07:00:00+09:00"},{id:"jpn",n:"sJpn",rel:"2026-12-27T07:00:00+09:00"},
-  ...(SKL.units.length?[["mus","sMus"],["art","sArt"],["hpe","sHpe"],["tec","sTec"]]:[]).map(([id,n])=>({id,n,rel:"full"}))];   // 実技4教科は公開日が決まるまで先行表示だけ（日本語のみ）
+  ...(SKL.units.length?[["mus","sMus"],["art","sArt"],["hpe","sHpe"],["tec","sTec"]]:[]).map(([id,n])=>({id,n,rel:"full"})),
+  ...(ELE.units.length?[{id:"ekan",n:"sEkan",rel:"full",lv:"es"}]:[])];   // 実技4教科は公開日が決まるまで先行表示だけ（日本語のみ）
 const subjOpen=x=>!x.rel||PREVIEW||FULL||(x.rel!=="full"&&Date.now()>=Date.parse(x.rel));
 UNITS.forEach(u=>u.s=u.s||"en");
 for(const mu of [...MATH.units,...SCI.units,...SOC.units,...JPN.units,...SKL.units]){ if(!unitOpen(mu)) continue; UNITS.push(mu); U[mu.id]=mu; for(const p of mu.parts) mu.sk[p].forEach((fn,i)=>{ const id=`m-${mu.id}-${p}-${i}`; IT[id]={id,k:"math",u:mu.id,p,fn}; }); }
+for(const u of ELE.units){ if(!unitOpen(u)) continue; UNITS.push(u); U[u.id]=u; for(const p of u.parts) u.it[p].forEach(o=>IT[o.id]=o); }
+/* 学校の切りかえ：小学校は先行表示のときだけ選べる（日本語だけ） */
+const ESOPEN=SUBJECTS.some(x=>x.lv==="es"&&subjOpen(x));
+const LV=()=>ESOPEN&&store.get("s_lv","jh")==="es"?"es":"jh", lvOf=x=>x.lv||"jh", subjVis=x=>subjOpen(x)&&lvOf(x)===LV();
+const EG=()=>{ const g=+store.get("s_eg",1); return String(g>=1&&g<=6?g:1); };   // 小学校の学年
+const homeUnits=()=>UNITS.filter(u=>u.s===SUBJ()&&(u.lv!=="es"||u.gr===EG()));
 const SKS=["mus","art","hpe","tec"];   // 実技4教科
-const SUBJ=()=>{ const v=store.get("s_subj","en"); const x=SUBJECTS.find(z=>z.id===v); return x&&subjOpen(x)?v:"en"; };
+const SUBJ=()=>{ if(LV()==="es") return "ekan"; const v=store.get("s_subj","en"); const x=SUBJECTS.find(z=>z.id===v); return x&&subjOpen(x)&&!x.lv?v:"en"; };
 const subjOf=o=>{ const u=unitOfItem(o); return u?u.s:"en"; };
 const MM=()=>store.get("s_mm","mc");   // 数学：4択(mc) か ○×(tf)
 const rep10=a=>{ const out=[]; while(out.length<10) out.push(...shuffle(a.slice())); return out.slice(0,10); };
-function unitItems(u,p){ if(u.k==="ant") return []; if(u.k==="math") return Object.values(IT).filter(o=>o.k==="math"&&o.u===u.id&&(p==null||o.p===p)); const src=u.k==="gram"?G:V[u.k]; return src.filter(o=>u.parts.includes(o.p)&&(p==null||o.p===p)); }
-const unitOfItem=o=>o.k==="math"?U[o.u]:o.k==="gram"?UNITS.find(u=>u.k==="gram"&&u.parts.includes(o.p)):U[o.k];
+function unitItems(u,p){ if(u.k==="ant") return []; if(u.k==="kan") return p!=null?u.it[p]:u.parts.flatMap(q=>u.it[q]); if(u.k==="math") return Object.values(IT).filter(o=>o.k==="math"&&o.u===u.id&&(p==null||o.p===p)); const src=u.k==="gram"?G:V[u.k]; return src.filter(o=>u.parts.includes(o.p)&&(p==null||o.p===p)); }
+const unitOfItem=o=>o.k==="math"||o.k==="kan"?U[o.u]:o.k==="gram"?UNITS.find(u=>u.k==="gram"&&u.parts.includes(o.p)):U[o.k];
 const unitOfPart=(vk,p)=>UNITS.find(u=>u.vk===vk&&u.k!=="ant"&&u.parts.includes(p));
 
 /* ===== 記録 =====
@@ -666,14 +689,14 @@ const REC={ it:store.get("s_it",{}), part:store.get("s_part",{}), inf:store.get(
   s_medal {組:{b:日付,s:日付,g:日付}}。一度とったメダルは、あとでPartが増えても消さない。組の名前と条件は公開後に変えない */
 const MEDAL={ T:["b","s","g"], got:store.get("s_medal",{}),
   key:u=>u.gr==="1-3"?u.s+(u.s==="en"?"-"+(u.g==="talk"?"talk":u.id):"-x"):u.s+"-"+u.gr,
-  groups(sj){ const m=new Map(); for(const u of UNITS){ if(u.id==="ekaruta"||(sj&&u.s!==sj)) continue; const x=SUBJECTS.find(z=>z.id===u.s); if(!x||!subjOpen(x)) continue; const k=this.key(u); if(!m.has(k)) m.set(k,{k,s:u.s,u,st:0,pf:0,of:0}); const g=m.get(k);
+  groups(sj,every){ const m=new Map(); for(const u of UNITS){ if(u.id==="ekaruta"||(sj&&u.s!==sj)) continue; const x=SUBJECTS.find(z=>z.id===u.s); if(!x||!subjOpen(x)||(!sj&&!every&&!subjVis(x))) continue; const k=this.key(u); if(!m.has(k)) m.set(k,{k,s:u.s,u,st:0,pf:0,of:0}); const g=m.get(k);
       for(const p of u.parts){ g.of++; if(REC.stamped(u,p)) g.st++; if(u.k==="ant"?REC.memo[p]!=null:(REC.part[u.id+":"+p]||0)>=1) g.pf++; } }
-    const o=k=>/-[123]$/.test(k)?0:1; return [...m.values()].sort((a,b)=>o(a.k)-o(b.k)||(o(a.k)?0:a.k<b.k?-1:1)); },
-  label(g){ const e=g.k.split("-")[1]; return /^[123x]$/.test(e)?t("mdg"+e):e==="talk"?t("mdTalk"):uname(g.u); },
+    const o=k=>/-[1-6]$/.test(k)?0:1; return [...m.values()].sort((a,b)=>o(a.k)-o(b.k)||(o(a.k)?0:a.k<b.k?-1:1)); },
+  label(g){ const e=g.k.split("-")[1]; if(g.u.lv==="es") return "小"+e; return /^[123x]$/.test(e)?t("mdg"+e):e==="talk"?t("mdTalk"):uname(g.u); },
   full(g){ return t(SUBJECTS.find(x=>x.id===g.s).n)+" "+this.label(g); },
   has(g,m){ return !!(this.got[g.k]&&this.got[g.k][m]); },
   need(g){ return {b:Math.ceil(g.of/2)-g.st,s:g.of-g.st,g:g.of-g.pf}; },
-  check(){ const out=[]; for(const g of this.groups()){ const n=this.need(g); for(const m of this.T) if(n[m]<=0&&!this.has(g,m)){ (this.got[g.k]=this.got[g.k]||{})[m]=today(); out.push({g,m}); } } if(out.length) store.set("s_medal",this.got); return out; },
+  check(){ const out=[]; for(const g of this.groups(null,true)){ const n=this.need(g); for(const m of this.T) if(n[m]<=0&&!this.has(g,m)){ (this.got[g.k]=this.got[g.k]||{})[m]=today(); out.push({g,m}); } } if(out.length) store.set("s_medal",this.got); return out; },
   count(gs){ return gs.reduce((a,g)=>a+this.T.filter(m=>this.has(g,m)).length,0); },
   next(gs){ let best=null; for(const g of gs){ const m=this.T.find(x=>!this.has(g,x)); if(!m) continue; const n=this.need(g)[m]; if(n>0&&(!best||n<best.n)) best={g,m,n}; } return best; },
   name:m=>t("md"+m.toUpperCase()),
@@ -682,21 +705,22 @@ const MEDAL={ T:["b","s","g"], got:store.get("s_medal",{}),
   grid(gs){ return `<div class="mgs">${gs.map(g=>`<button class="mg${this.T.every(m=>this.has(g,m))?" full":""}" data-mg="${g.k}"><span>${esc(this.label(g))}</span><span class="mds">${this.T.map(m=>this.svg(m,this.has(g,m))).join("")}</span><small class="num">★${g.st}/${g.of}</small></button>`).join("")}</div>`; },
   hint(gs){ const x=this.next(gs); return x?t(x.m==="g"?"mdNextG":"mdNextS",{g:this.label(x.g),m:this.name(x.m),n:x.n}):t("mdSubjAll"); },
   home(){ const gs=this.groups(SUBJ()), el=$("#mdHome"); el.innerHTML=`<h3><i class="ic" data-ic="medal"></i>${esc(t("mdTitle"))} <span class="num">${this.count(gs)}/${gs.length*3}</span><small><button class="btn" id="mdAllBtn" style="min-height:36px;padding:0 12px;font-size:12px">${esc(t("mdAll"))}</button></small></h3>${this.grid(gs)}<p class="mnext">${esc(this.hint(gs))}</p>`;
-    paintIcons(el); $("#mdAllBtn").onclick=()=>this.open(); $$("#mdHome [data-mg]").forEach(b=>b.onclick=()=>openUnits()); },
+    paintIcons(el); $("#mdAllBtn").onclick=()=>this.open(); $$("#mdHome [data-mg]").forEach(b=>b.onclick=()=>LV()==="es"?pickMg(b.dataset.mg):openUnits()); },
   open(){ this.render(); show("medal",t("mdTitle")); $("#mdBody").scrollTop=0; },
   render(){ const all=this.groups(), n=this.count(all), N=all.length*3;
     $("#mdBody").innerHTML=`<div class="card"><div class="mall"><b class="num">${n}</b> <span class="num">/ ${N}</span></div><div class="mbar"><i style="width:${n/N*100}%"></i></div><p class="mnext" style="${n===N?"color:var(--ink)":""}">${esc(n===N?t("mdDone"):t("mdOf",{n:N-n}))}</p>
       <div class="mrule">${this.T.map(m=>`${this.svg(m,true)}<span>${esc(t("mdRule"+m.toUpperCase()))}</span>`).join("")}</div><p class="mnext" style="text-align:left;font-weight:500">${esc(t("mdKeep"))}</p></div>`
-      +SUBJECTS.filter(subjOpen).map(x=>{ const gs=all.filter(g=>g.s===x.id); return gs.length?`<div class="card mcard"><h3>${esc(t(x.n))}<small class="num">${this.count(gs)}/${gs.length*3}</small></h3>${this.grid(gs)}<p class="mnext">${esc(this.hint(gs))}</p></div>`:""; }).join("");
-    $$("#mdBody [data-mg]").forEach(b=>b.onclick=()=>{ store.set("s_subj",b.dataset.mg.split("-")[0]); openUnits(); }); },
+      +SUBJECTS.filter(subjVis).map(x=>{ const gs=all.filter(g=>g.s===x.id); return gs.length?`<div class="card mcard"><h3>${esc(t(x.n))}<small class="num">${this.count(gs)}/${gs.length*3}</small></h3>${this.grid(gs)}<p class="mnext">${esc(this.hint(gs))}</p></div>`:""; }).join("");
+    $$("#mdBody [data-mg]").forEach(b=>b.onclick=()=>pickMg(b.dataset.mg)); },
   result(){ const nw=this.check(), el=$("#resMedal"); el.hidden=!nw.length; el.innerHTML=nw.map(({g,m})=>`<div>${this.svg(m,true)}${esc(t("mdGet",{g:this.full(g),m:this.name(m)}))}</div>`).join(""); if(nw.length) sfx.win(); } };
+function pickMg(k){ const [s,g]=k.split("-"); if(LV()==="es") store.set("s_eg",+g); else store.set("s_subj",s); openUnits(); }
 const heat=a=>!a||a.n<3?"":a.p<50?"h1":a.p<70?"h2":a.p<85?"h3":"h4";
 
 /* ===== 画面の切り替え ===== */
 const NAV=[]; let pane="home";
 function show(p,title,push=true){ if(push&&pane!==p) NAV.push([pane,$("#barTitle").textContent]); pane=p;
   $$("#wrap > [data-pane]").forEach(s=>s.classList.toggle("act",s.dataset.pane===p));
-  const home=p==="home"||p==="notyet"; $("#brand").hidden=!home; $("#backBtn").hidden=home||p==="quiz"||p==="memo"; $("#barTitle").textContent=home?"":(title||""); }
+  const home=p==="home"||p==="notyet"; $("#brand").hidden=!home; $("#lvSeg").hidden=!(p==="home"&&ESOPEN); $("#backBtn").hidden=home||p==="quiz"||p==="memo"; $("#barTitle").textContent=home?"":(title||""); }
 function back(){ hush(); const x=NAV.pop(); if(!x){ goHome(); return; } if(x[0]==="home") return goHome(); if(x[0]==="units") renderUnits(); if(x[0]==="medal") MEDAL.render(); if(x[0]==="unit"&&curUnit) renderUnit(curUnit); show(x[0],x[1],false); }
 function goHome(){ NAV.length=0; document.body.dataset.g="quiz"; renderHome(); show("home","",false); }
 
@@ -704,17 +728,27 @@ function goHome(){ NAV.length=0; document.body.dataset.g="quiz"; renderHome(); s
 function todayVideos(){ const d=dayN(nowDay()), out=[]; if(SUBJ()!=="en") return out;
   for(const s of SCHED){ const i=d-dayN(s.from); if(i>=0&&i<s.n){ const p=s.p0+i; const u=unitOfPart(s.vk,p); if(u) out.push({u,p,at:s.at,key:`${s.vk}_${String(p).padStart(2,"0")}`}); } } return out; }
 function examInfo(){ const e=store.get("s_exam",EXAMS[0][0]); const left=dayN(e)-dayN(nowDay()); return {e,left}; }
-function planToday(){ const {left}=examInfo(); if(left<=0) return [];
+function planToday(){ if(LV()==="es") return planEs(); const {left}=examInfo(); if(left<=0) return [];
   const tracks=SUBJ()==="en"?[UNITS.filter(u=>u.k==="gram"), UNITS.filter(u=>u.g==="voc"&&u.k!=="ant")]:[UNITS.filter(u=>u.s===SUBJ()&&!u.kar)]; const out=[];
   const done=store.get("s_plan",{}); const td=today();
   for(const us of tracks){ const rest=[]; for(const u of us) for(const p of u.parts) if(!REC.stamped(u,p)||done[u.id+":"+p]===td) rest.push({u,p});
     const per=Math.max(1,Math.ceil(rest.length/left)); out.push(...rest.slice(0,per)); }
   return out.slice(0,3); }
-function renderHome(){ const sj=SUBJ(); document.body.dataset.g=sj==="en"?"quiz":sj;
-  const vis=SUBJECTS.filter(subjOpen); const seg=$("#subjSeg"); seg.hidden=vis.length<2; seg.classList.toggle("many",vis.length>5);
+/* 小学校の「今日の1分」：書きと読みの つぎのPartを1つずつ（入試までの日数は使わない） */
+function planEs(){ const done=store.get("s_plan",{}), td=today(), out=[]; for(const u of homeUnits()) if(!u.kar){ const p=u.parts.find(p=>!REC.stamped(u,p)||done[u.id+":"+p]===td); if(p) out.push({u,p}); } return out; }
+/* まちがい復習：今の学校の全部の教科から、今日の番の問題を出す */
+const dueAll=()=>REC.due().filter(id=>(ITLV(id))===LV());
+const ITLV=id=>lvOf(SUBJECTS.find(x=>x.id===subjOf(IT[id]))||{});
+function paintMis(){ const b=$("#misBtn"), ids=dueAll(); let s; if(ids.length){ const c={}; ids.forEach(id=>{ const k=subjOf(IT[id]); c[k]=(c[k]||0)+1; }); s=t("misN",{n:ids.length,s:SUBJECTS.filter(x=>c[x.id]).map(x=>t(x.n)+c[x.id]).join(lang==="en"?", ":"・")}); }
+  else { const d0=dayN(today()); let d=0,n=0; for(const id in REC.it){ const r=REC.it[id][2]; if(!r||r<=d0||!IT[id]||ITLV(id)!==LV()) continue; if(!d||r<d){ d=r; n=1; } else if(r===d) n++; } const x=new Date(d*864e5); s=d?t("misNext",{d:lang==="ja"?`${x.getUTCMonth()+1}月${x.getUTCDate()}日`:`${x.getUTCMonth()+1}/${x.getUTCDate()}`,n}):t("misNone"); }
+  b.classList.toggle("none",!ids.length); b.innerHTML=`<i class="ic" data-ic="repeat"></i><span>${esc(t("misT"))}<br><small>${esc(s)}</small></span>`; paintIcons(b); b.onclick=()=>ids.length?startReview(true):toast(s); }
+function paintLv(){ $("#lvSeg").hidden=!ESOPEN; $$("#lvSeg button").forEach(b=>{ b.classList.toggle("on",b.dataset.lv===LV()); b.onclick=()=>{ store.set("s_lv",b.dataset.lv); renderHome(); $(".home").scrollTop=0; }; });
+  const es=LV()==="es", g=$("#egSeg"); g.hidden=!es; g.innerHTML=es?[1,2,3,4,5,6].map(n=>`<button data-eg="${n}" class="${EG()===String(n)?"on":""}">小${n}</button>`).join(""):""; $$("#egSeg [data-eg]").forEach(b=>b.onclick=()=>{ store.set("s_eg",+b.dataset.eg); renderHome(); }); $("#mixLbl").textContent=t(es?"mixEs":"mix"); }
+function renderHome(){ paintLv(); paintMis(); const sj=SUBJ(); document.body.dataset.g=sj==="en"?"quiz":sj;
+  const vis=SUBJECTS.filter(subjVis); const seg=$("#subjSeg"); seg.hidden=vis.length<2; seg.classList.toggle("many",vis.length>5);
   seg.innerHTML=vis.map(x=>`<button data-sj="${x.id}" class="${x.id===sj?"on":""}">${esc(t(x.n))}</button>`).join("");
   $$("#subjSeg [data-sj]").forEach(b=>b.onclick=()=>{ store.set("s_subj",b.dataset.sj); renderHome(); });
-  const GM=sj!=="en"?[["tf",sj==="sci"?"--c-sci":sj==="soc"?"--c-soc":sj==="jpn"?"--c-jpn":SKS.includes(sj)?"--c-"+sj:"--c-math","bolt","gTf"],["mc","--c-listen","check","gMc"],...(sj==="sci"?[["sort","--c-memo","cards","gSort"]]:sj==="soc"?[["pair","--c-memo","cards","gPair"],["karuta","--c-quiz","cards","gKaruta"]]:sj==="jpn"?[["kana","--c-memo","cards","gKana"],["karuta","--c-quiz","cards","gKaruta"]]:[])]:[["quiz","--c-quiz","bolt","gQuiz"],["listen","--c-listen","ear","gListen"],["memo","--c-memo","cards","gMemo"],...(PREVIEW?[["karuta","--c-math","cards","gKaruta"]]:[])];
+  const GM=sj==="ekan"?[["ekw","--c-ekan","write","gKaki"],["ekr","--c-listen","check","gYomi"],["karuta","--c-quiz","cards","gKaruta"]]:sj!=="en"?[["tf",sj==="sci"?"--c-sci":sj==="soc"?"--c-soc":sj==="jpn"?"--c-jpn":SKS.includes(sj)?"--c-"+sj:"--c-math","bolt","gTf"],["mc","--c-listen","check","gMc"],...(sj==="sci"?[["sort","--c-memo","cards","gSort"]]:sj==="soc"?[["pair","--c-memo","cards","gPair"],["karuta","--c-quiz","cards","gKaruta"]]:sj==="jpn"?[["kana","--c-memo","cards","gKana"],["karuta","--c-quiz","cards","gKaruta"]]:[])]:[["quiz","--c-quiz","bolt","gQuiz"],["listen","--c-listen","ear","gListen"],["memo","--c-memo","cards","gMemo"],...(PREVIEW?[["karuta","--c-math","cards","gKaruta"]]:[])];
   $("#games").innerHTML=GM.map(([g,c,ic,k])=>`<button class="game" data-go="${g}"><span class="gi" style="--c:var(${c})"><i class="ic" data-ic="${ic}"></i></span><b>${esc(t(k))}</b></button>`).join("");
   paintIcons($("#games")); $$("#games [data-go]").forEach(b=>b.onclick=()=>goGame(b.dataset.go));
   const rows=[]; const vids=todayVideos();
@@ -722,9 +756,9 @@ function renderHome(){ const sj=SUBJ(); document.body.dataset.g=sj==="en"?"quiz"
     rows.push(`<div class="trow"><div class="tl">${esc(uname(v.u))} <span class="num">Part ${v.p}</span><small>${esc(t("vidAt",{t:v.at}))}${REC.stamped(v.u,v.p)?' <span class="done">★</span>':""}</small></div>
       <a class="btn" href="${url}" target="_blank" rel="noopener"><i class="ic" data-ic="video"></i>${esc(t("vid"))}</a><button class="btn primary" data-pp="${v.u.id}:${v.p}">${esc(t("vidPlay"))}</button></div>`); }
   for(const x of planToday()){ if(vids.some(v=>v.u===x.u&&v.p===x.p)) continue;
-    rows.push(`<div class="trow"><div class="tl">${esc(uname(x.u))} <span class="num">${x.u.k==="ant"?esc(t("memoSet",{n:x.p})):"Part "+x.p}</span><small>${esc(t("planTitle"))}・${esc(t("planSub"))}${REC.stamped(x.u,x.p)?' <span class="done">★</span>':""}</small></div>
+    rows.push(`<div class="trow"><div class="tl">${esc(uname(x.u))} <span class="num">${x.u.k==="ant"?esc(t("memoSet",{n:x.p})):"Part "+x.p}</span><small>${x.u.lv==="es"?`${esc(t("planEs"))}・${x.u.pn[x.p]}`:`${esc(t("planTitle"))}・${esc(t("planSub"))}`}${REC.stamped(x.u,x.p)?' <span class="done">★</span>':""}</small></div>
       <button class="btn primary" data-pp="${x.u.id}:${x.p}">${esc(t("vidPlay"))}</button></div>`); }
-  const due=dueNow().length;
+  const due=LV()==="es"?0:dueNow().length;
   if(due) rows.push(`<div class="trow"><div class="tl">${esc(t("review"))} <span class="num">${esc(t("reviewN",{n:due}))}</span><small>${esc(t("reviewSub"))}</small></div><button class="btn primary" id="revGo">${esc(t("vidPlay"))}</button></div>`);
   const bk=BK.remindDays(); if(bk) rows.push(`<div class="trow"><div class="tl">${esc(t("bkRemind"))}<small>${esc(t("bkRemindSub",{n:bk}))}</small></div><button class="btn" id="bkGoHome"><i class="ic" data-ic="save"></i>${esc(t("bkGo"))}</button></div>`);
   if(!rows.length) rows.push(`<div class="trow"><div class="tl" style="font-weight:700">${esc(t("allDone"))}</div></div>`);
@@ -736,22 +770,23 @@ function renderHome(){ const sj=SUBJ(); document.body.dataset.g=sj==="en"?"quiz"
   $("#stInf").textContent=infBest()||"—"; MEDAL.home(); renderProg(); }
 /* すすみ具合：Partごとのタイル。色＝そのPartの最高の正答率（まだ／〜49／50〜69／70〜84／85〜）。タップでそのPartを遊ぶ */
 /* まとめて勉強：今日のぶんとは別に、続き（まだ★のないPart）と苦手なPartを出す */
-function renderMore(vids){ const us=UNITS.filter(u=>u.s===SUBJ()); const skip=new Set([...vids,...planToday()].map(x=>x.u.id+":"+x.p)); let next=null,weak=null;
+function renderMore(vids){ const us=homeUnits(); const skip=new Set([...vids,...planToday()].map(x=>x.u.id+":"+x.p)); let next=null,weak=null;
   for(const u of us) for(const p of u.parts){ const k=u.id+":"+p; if(skip.has(k)) continue; if(!next&&!REC.stamped(u,p)&&REC.part[k]==null&&!(u.k==="ant"&&REC.memo[p]!=null)) next={u,p};
     const v=REC.part[k]; if(u.k!=="ant"&&v!=null&&v<.8&&(!weak||v<weak.v)) weak={u,p,v}; }
   const pn=x=>x.u.k==="ant"?esc(t("memoSet",{n:x.p})):"Part "+x.p;
   const row=(lab,x,sub)=>`<div class="trow"><div class="tl">${esc(uname(x.u))} <span class="num">${pn(x)}</span><small>${[x.u.pn&&x.u.pn[x.p],lab,sub].filter(Boolean).map(esc).join("・")}</small></div><button class="btn primary" data-pp="${x.u.id}:${x.p}">${esc(t("vidPlay"))}</button></div>`;
   const rows=[]; if(next) rows.push(row(t("moreNext"),next)); if(weak) rows.push(row(t("moreWeak"),weak,Math.round(weak.v*100)+"%"));
-  $("#moreList").innerHTML=rows.join(""); $$("#moreList [data-pp]").forEach(b=>b.onclick=()=>{ const [id,p]=b.dataset.pp.split(":"); playPart(U[id],+p); }); }
+  if(LV()==="es") rows.push(ELE.souRow());
+  $("#moreList").innerHTML=rows.join(""); const sg=$("#souGo"); if(sg) sg.onclick=ELE.openSou; $$("#moreList [data-pp]").forEach(b=>b.onclick=()=>{ const [id,p]=b.dataset.pp.split(":"); playPart(U[id],+p); }); }
 function partHeat(u,p){ if(u.k==="ant") return REC.memo[p]!=null?"h4":""; const v=REC.part[u.id+":"+p]; return v==null?"":v<.5?"h1":v<.7?"h2":v<.85?"h3":"h4"; }
-function renderProg(){ const us=UNITS.filter(u=>u.s===SUBJ()); let all=0,st=0,tried=0;
+function renderProg(){ const us=homeUnits(); let all=0,st=0,tried=0;
   const rows=us.map(u=>`<div class="pgr"><span class="pgn">${esc(uname(u))}</span><span class="pgt">${u.parts.map(p=>{ const h=partHeat(u,p); all++; if(h) tried++; if(REC.stamped(u,p)) st++;
     return `<button class="pt ${h}" data-pp="${u.id}:${p}" aria-label="${esc(uname(u))} ${p}"></button>`; }).join("")}</span></div>`).join("");
   $("#prog").innerHTML=`<h3><i class="ic" data-ic="map"></i>${esc(t("progTitle"))}<small>${esc(t("progSum",{a:st,b:all,c:tried}))}</small></h3>${rows}
     <div class="legend"><span><i></i>${esc(t("lgNone"))}</span><span><i class="h1"></i>${t("lg1")}</span><span><i class="h2"></i>${t("lg2")}</span><span><i class="h3"></i>${t("lg3")}</span><span><i class="h4"></i>${t("lg4")}</span></div>`;
   paintIcons($("#prog")); $$("#prog [data-pp]").forEach(b=>b.onclick=()=>{ const [id,p]=b.dataset.pp.split(":"); playPart(U[id],+p); }); }
-function infBest(){ const sj=SUBJ(); return Math.max(0,...Object.entries(REC.inf).filter(([k])=>k===(sj==="en"?"mix":"mix-"+sj)||(U[k]&&U[k].s===sj)).map(([,v])=>v)); }
-function goGame(g){ if(g==="memo") return openUnit(U.ant); if(g==="sort") return openUnit(U.sort); if(g==="pair") return openUnit(U.pair); if(g==="karuta") return openUnit(UNITS.find(u=>u.kar&&u.s===SUBJ())); if(g==="kana") return openUnit(U.kana); if(g==="tf"||g==="mc"){ store.set("s_mm",g); return openUnits(); }
+function infBest(){ const sj=SUBJ(); return Math.max(0,...Object.entries(REC.inf).filter(([k])=>k===(sj==="en"?"mix":"mix-"+sj)||(sj==="ekan"&&k.startsWith("mix-ekan"))||(U[k]&&U[k].s===sj)).map(([,v])=>v)); }
+function goGame(g){ if(g==="ekw"||g==="ekr") return openUnit(U["ek"+EG()+g[2]]); if(g==="memo") return openUnit(U.ant); if(g==="sort") return openUnit(U.sort); if(g==="pair") return openUnit(U.pair); if(g==="karuta") return openUnit(homeUnits().find(u=>u.kar)); if(g==="kana") return openUnit(U.kana); if(g==="tf"||g==="mc"){ store.set("s_mm",g); return openUnits(); }
   uTab="unit"; renderUnits(); show("units",t(g==="quiz"?"gQuiz":"gListen")); const first=$(g==="quiz"?'#uList [data-u="adj"]':'#uList [data-u="cmp"]'); if(first) first.scrollIntoView({block:"start"}); }
 
 /* ===== 単元で選ぶ ===== */
@@ -760,9 +795,9 @@ function unitStat(u){ if(u.k==="ant"){ const n=u.parts.filter(p=>REC.stamped(u,p
   const items=unitItems(u); return {st:u.parts.filter(p=>REC.stamped(u,p)).length,of:u.parts.length,acc:REC.acc(items)}; }
 function renderUnits(){ const sj=SUBJ(); $("#uSeg").hidden=sj!=="en"; if(sj!=="en") uTab="unit"; $$("#uSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===uTab)); const el=$("#uList");
   if(uTab==="unit"){ const html=[]; let g="";
-    for(const u of UNITS.filter(u=>u.s===sj)){ if(u.g!==g){ g=u.g; html.push(`<div class="grp">${esc(t({voc:"gVoc",gram:"gGram",talk:"gTalk",A1:"gA1",B1:"gB1",C1:"gC1",D1:"gD1",A2:"gA2",B2:"gB2",C2:"gC2",D2:"gD2",A3:"gA3",B3:"gB3",C3:"gC3",D3:"gD3",life:"gLife",part:"gPart",ene:"gEne",earth:"gEarth",sort:"gSort",geo:"gGeo",hist:"gHist",pair:"gPair",karuta:"gKaruta",kotoba:"gKotoba",bunpo:"gBunpo",koten:"gKoten",kana:"gKana",y1:"gY1",y2:"gY2",y3:"gY3"}[g]))}</div>`); }
+    for(const u of homeUnits()){ if(u.g!==g){ g=u.g; html.push(`<div class="grp">${esc(t({voc:"gVoc",gram:"gGram",talk:"gTalk",A1:"gA1",B1:"gB1",C1:"gC1",D1:"gD1",A2:"gA2",B2:"gB2",C2:"gC2",D2:"gD2",A3:"gA3",B3:"gB3",C3:"gC3",D3:"gD3",life:"gLife",part:"gPart",ene:"gEne",earth:"gEarth",sort:"gSort",geo:"gGeo",hist:"gHist",pair:"gPair",karuta:"gKaruta",kotoba:"gKotoba",bunpo:"gBunpo",koten:"gKoten",kana:"gKana",ekan:"gEkan",y1:"gY1",y2:"gY2",y3:"gY3"}[g]))}</div>`); }
       const s=unitStat(u); const inf=REC.inf[u.id];
-      const sub=(u.gr==="1-3"?t("grade13"):t("grade",{g:u.gr}))+"・"+(u.k==="ant"?t("memoSet",{n:"1〜"+u.parts.length}):t("parts",{a:u.parts[0],b:u.parts[u.parts.length-1]}));
+      const sub=(u.lv==="es"?"小"+u.gr:u.gr==="1-3"?t("grade13"):t("grade",{g:u.gr}))+"・"+(u.k==="ant"?t("memoSet",{n:"1〜"+u.parts.length}):t("parts",{a:u.parts[0],b:u.parts[u.parts.length-1]}));
       html.push(`<button class="unit" data-u="${u.id}"><span class="hm ${heat(s.acc)}"></span><span class="un">${esc(uname(u))}<small>${esc(sub)}</small></span>
         <span class="ur">${s.acc&&s.acc.n>=3?`<b class="num">${s.acc.p}%</b><br>`:""}★ ${s.st}/${s.of}${inf?` ・ ∞${inf}`:""}</span></button>`); }
     html.push(`<div class="legend"><span style="width:100%">${esc(t("lgTitle"))}</span><span><i></i>${esc(t("lgNone"))}</span><span><i class="h1"></i>${t("lg1")}</span><span><i class="h2"></i>${t("lg2")}</span><span><i class="h3"></i>${t("lg3")}</span><span><i class="h4"></i>${t("lg4")}</span></div>`);
@@ -774,7 +809,7 @@ function renderUnits(){ const sj=SUBJ(); $("#uSeg").hidden=sj!=="en"; if(sj!=="e
   el.scrollTop=0; }
 function openUnits(filter){ uTab="unit"; renderUnits(); show("units",t("byUnit")); if(filter){ const f=$(`#uList .grp:nth-of-type(1)`); } }
 function openUnit(u){ curUnit=u; renderUnit(u); show("unit",uname(u)); }
-function renderUnit(u){ if(u.k==="math") return renderMathUnit(u); $("#uBody").classList.remove("kar"); const memo=u.k==="ant"; document.body.dataset.g=memo?"memo":u.k==="gram"?"listen":"quiz"; const s=unitStat(u);
+function renderUnit(u){ if(u.k==="kan"||u.k==="sou") return ELE.renderUnit(u); if(u.k==="math") return renderMathUnit(u); $("#uBody").classList.remove("kar"); const memo=u.k==="ant"; document.body.dataset.g=memo?"memo":u.k==="gram"?"listen":"quiz"; const s=unitStat(u);
   const lead=memo?t("unitLeadM"):u.k==="gram"?t("unitLeadG"):t("unitLeadV");
   const th=p=>{ const o=G.find(x=>x.p===p); return o?o.th:""; };
   const grid=u.k==="gram"?`<div>${u.parts.map(p=>`<button class="unit" data-p="${p}"><span class="hm${REC.stamped(u,p)?" h4":""}"></span><span class="un"><span class="num">Part ${p}</span>　<span style="font-weight:700">${esc(th(p))}</span><small>${esc(G.find(x=>x.p===p&&x.ty==="名言")?.en||"")}</small></span><span class="ur">${REC.stamped(u,p)?"★":""}${REC.part[u.id+":"+p]!=null?`<br>${Math.round(REC.part[u.id+":"+p]*100)}%`:""}</span></button>`).join("")}</div>`
@@ -801,12 +836,13 @@ function renderMathUnit(u){ document.body.dataset.g=u.s; $("#uBody").classList.t
   $("#uPrac").onclick=()=>startQuiz({u,items:rep10(unitItems(u)),title:uname(u)});
   $("#uInf").onclick=()=>startInf({scope:u.id,items:unitItems(u),title:uname(u)}); }
 function memoLabel(i){ const ps=[...new Set(ANT[i].map(x=>x[0].p))]; return ps.length>1?t("memoFrom",{a:ps[0],b:ps[ps.length-1]}):t("memoFrom1",{a:ps[0]}); }
-function playPart(u,p){ if(u.k==="ant") return startMemo(p); if(u.kar) return startKaruta(u,p); if(u.pair) return startPair(u,p); if(u.k==="math") return startQuiz({u,p,items:rep10(unitItems(u,p)),title:`${uname(u)} Part ${p}`}); startQuiz({u,p,items:unitItems(u,p),title:`${uname(u)} Part ${p}`}); }  // Partは動画と同じ順番（前回の○×と同じ問題で比べられる）
+function playPart(u,p){ if(u.k==="ant") return startMemo(p); if(u.kar) return startKaruta(u,p); if(u.pair) return startPair(u,p); if(u.k==="kan") return startQuiz({u,p,items:ELE.pick(u,p),title:`${uname(u)} Part ${p}`}); if(u.k==="math") return startQuiz({u,p,items:rep10(unitItems(u,p)),title:`${uname(u)} Part ${p}`}); startQuiz({u,p,items:unitItems(u,p),title:`${uname(u)} Part ${p}`}); }  // Partは動画と同じ順番（前回の○×と同じ問題で比べられる）
 
 /* ===== 問題を作る ===== */
 const REV=()=>store.get("s_rev",false);
 function mkQ(o){ const rev=REV();
-  if(o.k==="math"){ const g=({sci:SCI,soc:SOC,jpn:JPN,mus:SKL,art:SKL,hpe:SKL,tec:SKL}[U[o.u].s]||MATH).make(o.fn); const tf=MM()==="tf";
+  if(o.k==="kan"&&o.m==="w") return {o,kind:"w"};
+  if(o.k==="math"||o.k==="kan"){ const g=o.k==="kan"?ELE.make(o):({sci:SCI,soc:SOC,jpn:JPN,mus:SKL,art:SKL,hpe:SKL,tec:SKL}[U[o.u].s]||MATH).make(o.fn); const tf=MM()==="tf";
     if(tf){ const w=Math.random()<.5?null:g.wrongs[rnd(g.wrongs.length)]; const v=w?w.v:g.ans; return {o,kind:"m",tf:true,g,stmt:g.tf(v),fwhy:w?w.why:"",ch:[{t:"○",ok:!w},{t:"×",ok:!!w}]}; }
     if(g.opts) return {o,kind:"m",tf:false,g,ch:g.opts.map(x=>x===g.ans?{t:x,ok:true}:{t:x,ok:false,why:g.wrongs[0].why})};   // なかま分け：左右の位置は固定
     return {o,kind:"m",tf:false,g,ch:shuffle([{t:g.ans,ok:true},...g.wrongs.slice(0,3).map(w=>({t:w.v,ok:false,why:w.why}))])}; }
@@ -821,14 +857,14 @@ const sentHTML=(o,filled)=>{ const i=o.en.indexOf(o.b); return esc(o.en.slice(0,
 /* ===== クイズ（10問・復習・無限） ===== */
 let Z=null;   // いま進めているクイズ
 function startQuiz(cfg){ if(!cfg.items.length) return; Z={...cfg,mode:"set",i:0,marks:[],miss:[],t0:Date.now(),id:Math.random()};
-  const gk=cfg.u&&cfg.p!=null?`${cfg.u.id}:${cfg.p}:${cfg.u.k==="math"?MM():REV()?1:0}`:null; Z.gk=gk; Z.ghost=gk?REC.gh[gk]:null;
-  document.body.dataset.g=cfg.u&&cfg.u.k==="math"?cfg.u.s:!cfg.u&&SUBJ()!=="en"?SUBJ():cfg.u&&cfg.u.k==="gram"?"listen":"quiz"; show("quiz",cfg.title); ask(); }
+  const gk=cfg.u&&cfg.p!=null?`${cfg.u.id}:${cfg.p}:${cfg.u.k==="math"?MM():cfg.u.k==="kan"?(cfg.u.m==="r"?MM():"w"):REV()?1:0}`:null; Z.gk=gk; Z.ghost=gk?REC.gh[gk]:null;
+  document.body.dataset.g=cfg.u&&(cfg.u.k==="math"||cfg.u.k==="kan")?cfg.u.s:!cfg.u&&SUBJ()!=="en"?SUBJ():cfg.u&&cfg.u.k==="gram"?"listen":"quiz"; show("quiz",cfg.title); ask(); }
 function dueNow(){ return REC.due().filter(id=>subjOf(IT[id])===SUBJ()); }
-function startReview(){ const ids=shuffle(dueNow()).slice(0,10); startQuiz({items:ids.map(i=>IT[i]),title:t("review"),review:true}); }
+function startReview(every){ const ids=shuffle(every?dueAll():dueNow()).slice(0,10); if(every&&!ids.length) return goHome(); startQuiz({items:ids.map(i=>IT[i]),title:t(every?"misT":"review"),review:true,every}); }
 function startInf(cfg){ if(!cfg.items.length) return; Z={...cfg,mode:"inf",i:0,marks:[],miss:[],t0:Date.now(),id:Math.random(),bag:shuffle(cfg.items.slice())};
   document.body.dataset.g="inf"; show("quiz",cfg.title); ask(); }
-function startMix(){ const sj=SUBJ(), base=UNITS.filter(u=>u.s===sj&&u.k!=="ant"); const played=base.filter(u=>unitItems(u).some(o=>REC.it[o.id]));
-  const us=played.length>=2?played:base; startInf({scope:sj==="en"?"mix":"mix-"+sj,items:us.flatMap(u=>unitItems(u)),title:t("mix")}); }
+function startMix(){ const sj=SUBJ(), base=homeUnits().filter(u=>u.k!=="ant"); const played=base.filter(u=>unitItems(u).some(o=>REC.it[o.id]));
+  const us=played.length>=2?played:base; startInf({scope:sj==="en"?"mix":"mix-"+sj+(sj==="ekan"?"-"+EG():""),items:us.flatMap(u=>unitItems(u)),title:t(sj==="ekan"?"mixEs":"mix")}); }
 function curItem(){ if(Z.mode==="inf"){ if(!Z.bag.length) Z.bag=shuffle(Z.items.slice()); return Z.bag.pop(); } return Z.items[Z.i]; }
 function headQ(){ if(Z.mode==="inf"){ $("#qProg").textContent=""; $("#qStk").textContent=Z.marks.length?`${Z.marks.filter(Boolean).length}`:"0"; $("#qGhost").innerHTML=""; return; }
   $("#qProg").textContent=t("qOf",{i:Math.min(Z.i+1,Z.items.length),n:Z.items.length}); $("#qStk").textContent="";
@@ -850,8 +886,8 @@ const chLong=q=>q.ch.some(c=>plain(c.t).length>(subjOf(q.o)==="math"?9:8));
 const brk=h=>/[<&]/.test(h)?h:h.replace(/（[^（）]{1,14}）/g,m=>`<span class="nb">${m}</span>`);
 /* ○×の制限時間：文を読む時間（日本語・中国語は1文字0.15秒、英語は0.07秒）＋考える4秒。図や表があれば＋2秒。7〜15秒 */
 const tfSec=q=>{ const s=plain(q.stmt), cjk=(s.match(/[\u3040-\u30ff\u3400-\u9fff]/g)||[]).length; return Math.min(15,Math.max(7,Math.ceil(4+cjk*.15+(s.length-cjk)*.07+(/<svg|<table/.test(q.stmt)?2:0)))); };
-async function ask(){ const o=curItem(); const q=mkQ(o); Z.q=q; Z.qt=Date.now(); headQ(); const body=$("#qBody");
-  if(q.kind==="m"){ body.innerHTML=`<div class="qcard"><div class="qk">${esc(t(q.tf?"qkTf":"qk_"+q.g.kind))}</div><div class="qm${q.tf||q.g.kind!=="calc"?" st":""}${/word|fig|sys|trans/.test(q.g.kind)?" wd":""}">${q.tf?q.stmt:q.g.q}</div></div>
+async function ask(){ const o=curItem(); const q=mkQ(o); Z.q=q; Z.qt=Date.now(); headQ(); const body=$("#qBody"); if(q.kind==="w") return ELE.askW(q);
+  if(q.kind==="m"){ body.innerHTML=`<div class="qcard"><div class="qk">${esc(t(q.tf?"qkTf":"qk_"+q.g.kind))}</div><div class="qm${q.tf||q.g.kind!=="calc"?" st":""}${/word|fig|sys|trans|yomi/.test(q.g.kind)?" wd":""}">${q.tf?q.stmt:q.g.q}</div></div>
       <div class="chs ${q.tf?"tf":q.g.opts?"v srt2":chLong(q)?"one":"v"}">${q.ch.map((c,i)=>`<button class="ch m${!q.tf&&!q.g.opts&&(chLong(q)||subjOf(o)!=="math")?" tx":""}" data-c="${i}">${q.tf?c.t:brk(c.t)}</button>`).join("")}</div><div id="qFb"></div>`; }
   else if(q.kind==="v"){ body.innerHTML=`<div class="qcard"><div class="qk">${esc(t(q.rev?"qkVr":"qkV"))}</div><div class="qw">${esc(q.rev?o.ja:o.w)}</div>${q.rev?"":`<button class="btn icon replay" id="qRe" aria-label="${esc(t("replay"))}"><i class="ic" data-ic="speaker"></i></button>`}</div>
       <div class="chs v">${q.ch.map((c,i)=>`<button class="ch" data-c="${i}">${esc(c.t)}</button>`).join("")}</div><div id="qFb"></div>`; }
@@ -904,7 +940,7 @@ function finish(){ if(!Z) return; hush(); const z=Z; Z=null; const sec=Math.roun
     const ghostC=z.ghost?z.ghost.filter(Boolean).length:null;
     showResult({title:z.title,big:`${c}/${n}`,bigLbl:t("resScore"),isNew:stamp,newLbl:t("stampGet"),marks:z.marks,
       stats:[[t("resScore"),`${Math.round(c/n*100)}%`],[t("ghostPrev"),ghostC==null?"—":`${ghostC}/${z.ghost.length}`],[t("resTime"),sec+"s"]],miss:z.miss,share:`${c}/${n}`,
-      retry:()=>z.review?startReview():z.p!=null?playPart(z.u,z.p):startQuiz({...z,items:z.u.k==="math"?rep10(unitItems(z.u)):shuffle(unitItems(z.u)).slice(0,10)})}); } }
+      retry:()=>z.re?z.re():z.review?startReview(z.every):z.p!=null?playPart(z.u,z.p):startQuiz({...z,items:z.u.k==="kan"?ELE.pick(z.u):z.u.k==="math"?rep10(unitItems(z.u)):shuffle(unitItems(z.u)).slice(0,10)})}); } }
 function quitQuiz(){ if(Z){ clearTimeout(Z.tt); } hush(); Z=null; back(); }
 
 /* ===== 結果 ===== */
@@ -971,7 +1007,7 @@ async function pairDone(){ const z=P; clearInterval(memoTick); const sec=Math.ro
 let K=null;
 function startKaruta(u,p){ const rows=u.pairs[p]; if(!rows) return; const pk=[],sa=new Set(),sb=new Set();
   for(const r of shuffle(rows.slice())){ if(pk.length>=8) break; if(sa.has(r[0])||sb.has(r[1])) continue; sa.add(r[0]); sb.add(r[1]); pk.push(r); }
-  M=null; P=null; K={u,p,pk,order:shuffle(pk.map((_,i)=>i)),cur:0,got:0,miss:0,marks:[],bad:[],t0:Date.now(),lock:false,id:Math.random()}; document.body.dataset.g=u.s; show("memo",`${u.pn[p]}`);
+  M=null; P=null; K={u,p,pk,order:shuffle(pk.map((_,i)=>i)),cur:0,got:0,miss:0,marks:[],bad:[],t0:Date.now(),lock:false,id:Math.random()}; document.body.dataset.g=u.s; show("memo",u.k==="kan"?`${uname(u)} Part ${p}`:`${u.pn[p]}`);
   const cards=shuffle(pk.map((r,i)=>({t:r[1],pi:i})));
   $("#mGrid").innerHTML=cards.map(c=>`<button class="mc kc" data-k="${c.pi}"><span>${brk(esc(c.t))}</span></button>`).join("");
   $("#mGrid").style.gridTemplateColumns="repeat(2,minmax(0,1fr))";
@@ -987,7 +1023,7 @@ async function karTap(pi,b){ if(!K||K.lock||b.classList.contains("got")) return;
 async function karDone(){ const z=K; clearInterval(memoTick); const sec=Math.round((Date.now()-z.t0)/1000),acc=z.got/(z.got+z.miss),k=z.u.id+":"+z.p,before=REC.stamped(z.u,z.p);
   REC.part[k]=Math.max(REC.part[k]||0,acc); const stamp=!before&&REC.stamped(z.u,z.p); if(stamp){ const pl=store.get("s_plan",{}); pl[k]=today(); store.set("s_plan",pl); }
   REC.touchDay(); REC.save(); sfx.win(); await wait(700); if(K!==z) return; K=null; const pc=Math.round(acc*100)+"%";
-  showResult({title:`${t("gKaruta")}・${z.u.pn[z.p]}`,big:pc,bigLbl:t("resScore"),isNew:stamp,newLbl:t("stampGet"),marks:z.marks,
+  showResult({title:z.u.k==="kan"?`${uname(z.u)} Part ${z.p}`:`${t("gKaruta")}・${z.u.pn[z.p]}`,big:pc,bigLbl:t("resScore"),isNew:stamp,newLbl:t("stampGet"),marks:z.marks,
     stats:[[t("karMiss"),z.miss],[t("resTime"),sec+"s"],[t("karN"),z.pk.length]],miss:z.bad.map(i=>({k:"mq",h:esc(z.pk[i][0]),ans:esc(z.pk[i][1])})),share:pc,retry:()=>startKaruta(z.u,z.p)}); }
 
 /* ===== メニュー・設定 ===== */
@@ -1004,7 +1040,7 @@ let resetArmed=0;
 /* ===== 記録のバックアップ =====
   コード＝「45S1:」＋記録（s_ で始まるキー）をJSONにしてbase64。ファイルも同じ中身 */
 const STANDALONE=(()=>{ try{ return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true; }catch(e){ return false; } })();
-const BK={ KEYS:["s_it","s_part","s_inf","s_gh","s_day","s_memo","s_plan","s_exam","s_rev","s_tm","s_tl","s_tli","s_snd","s_lang","s_subj","s_mm","s_full","s_medal","s_bk"],
+const BK={ KEYS:["s_it","s_part","s_inf","s_gh","s_day","s_memo","s_plan","s_exam","s_rev","s_tm","s_tl","s_tli","s_snd","s_lang","s_subj","s_mm","s_full","s_medal","s_lv","s_eg","s_ks","s_self","s_bk"],
   asked:false, pers:null, armed:0, pending:null,
   persist(){ if(this.asked) return; this.asked=true; try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist().then(v=>this.pers=v).catch(()=>{}); }catch(e){} },
   dump(){ const o={v:1,at:new Date().toISOString(),app:"45study",d:{}}; for(const k of this.KEYS){ const v=localStorage.getItem(k); if(v!=null&&k!=="s_bk") o.d[k]=v; } return o; },

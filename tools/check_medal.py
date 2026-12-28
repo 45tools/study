@@ -16,8 +16,8 @@ with sync_playwright() as p:
         g.goto(U+"?full=1")
         g.evaluate("""()=>{let i=0;for(const u of UNITS)for(const q of u.parts){if(u.k==="ant"){REC.memo[q]=9;continue}for(const o of unitItems(u,q).slice(0,3))REC.mark(o,i++%4>0);
           const v=u.s==="jpn"&&u.gr==="1"?1:u.s==="math"&&u.gr==="1"?.8:u.s==="sci"&&u.gr==="1"?(q%2?.9:.5):.6;REC.part[u.id+":"+q]=v}REC.touchDay();REC.save()}""")
-        get=lambda:g.evaluate("k=>k.map(x=>localStorage.getItem(x))",K);a=get();tiles=g.evaluate("UNITS.map(u=>[u.id,...u.parts.map(p=>partHeat(u,p))])")
-        root["d"]=NEW;g.goto(U);g.wait_for_timeout(900);ok("前の版の記録が1文字も変わらない",get()==a and tiles==g.evaluate("UNITS.map(u=>[u.id,...u.parts.map(p=>partHeat(u,p))])"))
+        get=lambda:g.evaluate("k=>k.map(x=>localStorage.getItem(x))",K);a=get();tiles=g.evaluate("UNITS.filter(u=>u.lv!=='es').map(u=>[u.id,...u.parts.map(p=>partHeat(u,p))])")
+        root["d"]=NEW;g.goto(U);g.wait_for_timeout(900);ok("前の版の記録が1文字も変わらない",get()==a);ok("前の版の★の色が同じ",tiles==g.evaluate("UNITS.filter(u=>u.lv!=='es').map(u=>[u.id,...u.parts.map(p=>partHeat(u,p))])"))
         m=g.evaluate("MEDAL.got");print("  もらったメダル",{k:"".join(v) for k,v in m.items()})
         ok("国語中1=銅銀金・数学中1=銅銀",list(m.get("jpn-1",{}))==["b","s","g"] and list(m.get("math-1",{}))==["b","s"]);ok("数学中2・英語中1はなし",not any(k in m for k in("math-2","en-1")))
         ok("お知らせが出る","メダル" in g.inner_text("#toast"));G=g.evaluate("MEDAL.groups().map(x=>[x.k,MEDAL.full(x),x.st,x.of])");print("  組",len(G),[(x[1],x[3]) for x in G])

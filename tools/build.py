@@ -124,8 +124,18 @@ open(S("jpn.js"), "w", encoding="utf-8").write(jpn)
 # 実技4教科：src/skl/*.js をつなげる（日本語だけ）
 skl = "/* 45 Study 実技4教科（tools/build.py が src/skl/*.js から作る。直接編集しない） */\n" + "".join(open(f, encoding="utf-8").read() for f in sorted(glob.glob(S("src", "skl", "*.js"))))
 open(S("skl.js"), "w", encoding="utf-8").write(skl)
+# 小学校：src/ele/*.js ＋ 漢字（src/kan）→ ele.js。漢字の形のデータは別ファイル kanst.js（CC BY-SA 3.0 なので分けて置く）
+ym = json.load(open(S("src", "kan", "yomi.json"), encoding="utf-8")); kan = []
+for g in range(1, 7):
+    for ln in open(S("src", "kan", f"g{g}.txt"), encoding="utf-8").read().split("\n"):
+        if ln.strip():
+            c, *ps = ln.split("|"); assert len(ps) == len(ym[c][0]), ln
+            kan.append([c, g, ym[c][0], ym[c][1], ps])
+open(S("ele.js"), "w", encoding="utf-8").write("/* 45 Study 小学校（tools/build.py が src/ele/*.js と src/kan から作る。直接編集しない） */\nconst KAN=" + json.dumps(kan, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    + "".join(open(f, encoding="utf-8").read() for f in sorted(glob.glob(S("src", "ele", "*.js")))))
+open(S("kanst.js"), "w", encoding="utf-8").write("/* 漢字の形と筆順：KanjiVG © Ulrich Apel, CC BY-SA 3.0, https://kanjivg.tagaini.net/ を1画16点に加工（45tools）。\n   このファイルも CC BY-SA 3.0（https://creativecommons.org/licenses/by-sa/3.0/deed.ja）で配布します。 */\nvar KST=" + open(S("src", "kan", "strokes.json"), encoding="utf-8").read() + ";\n")
 # 国語は簡体字に変換しない（問題の日本語の漢字まで簡体字になってしまうため）。簡体字の人にも繁体字の説明が出る
-files = ["./", "index.html", "data.js", "math_i18n.js", "math.js", "sci.js", "sci_zh.js", "soc.js", "soc_zh.js", "jpn.js", "skl.js", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png"]
+files = ["./", "index.html", "data.js", "math_i18n.js", "math.js", "sci.js", "sci_zh.js", "soc.js", "soc_zh.js", "jpn.js", "skl.js", "ele.js", "kanst.js", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png"]
 sw = f'''const C="study-{ver}";
 const FILES={json.dumps(files)};
 self.addEventListener("install",e=>{{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(u=>new Request(u,{{cache:"reload"}})))).catch(()=>{{}}));self.skipWaiting();}});
